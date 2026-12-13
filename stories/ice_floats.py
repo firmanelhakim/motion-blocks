@@ -1,6 +1,6 @@
 """WHY DOES ICE FLOAT? - science explainer.
 
-Batch story: video 3 of 7.
+Batch of 7 (the maintainer, 2026-11-23): video 3 of 7.
 Structure is a "why" explainer (question -> test -> answer), NOT another
 "what if": the opening line IS the title question ("Why does ice float?"),
 as the sky-blue and stars-twinkle Shorts did, then the setup follows.
@@ -15,7 +15,7 @@ would have nowhere left to swim. All plain-language, standard physics,
 simplified for a Short.
 
 Lead: ClassicNoob (kit {"kit": "classicnoob"}) - fresh lead for variety
-(Bolt Boy led an earlier Short, Wingo led the cheese-moon Short). His friend is a
+(Bolt Boy led 15 Dec, Wingo led the cheese-moon Short). His friend is a
 kid_girl; the teacher explains the mechanism in the classroom.
 
 Assets: NO glass / ice-cube component exists in the engine (checked
@@ -129,9 +129,19 @@ def scenes(T):
     # FIX ROUND 2: v2 still clipped the tail at the left (the fish is
     # ~3.5 studs long at scale 1.2 and the portrait frame is only ~10.5
     # wide at its depth). v3: path -3.5..4.5, cameras pulled back a little.
-    fish_kf = [{"frame": S4, "position": [-3.5, 5.5, -4]},
+    # FIX ROUND 1 (batch fix round, parent-verified): v3 STILL clipped -
+    # tail at the undersea entrance (f1014-1024) and the head/nose out the
+    # right edge through shots 17-18 (f1260-1423, only the tail left by
+    # f1339). Exact three.js projection model (validated against all four
+    # observed frames) shows the fish spans mouth +1.96 / tail -2.83 from
+    # its position, and camera B's target x=-2 puts the right edge too
+    # far left. v4: path -2.8..3.0 (start -2.8, not -3.0: the model gives
+    # the tail only 1px clearance at -3.0, 20px at -2.8) and camera B
+    # target x -2 -> 0 (reviewer-sanctioned "shift target right").
+    # Model predicts tail >= 20px and mouth <= 1023px through f1014-1423.
+    fish_kf = [{"frame": S4, "position": [-2.8, 5.5, -4]},
                {"frame": B["b9b"], "position": [0.5, 5.5, -4]},
-               {"frame": S5, "position": [4.5, 5.5, -4]}]
+               {"frame": S5, "position": [3.0, 5.5, -4]}]
     fish_fx = [{"id": "fish", "shape": "fish", "scale": 1.2, "color": "#df6414",
                 "rotation": [0, HALF, 0], "keyframes": fish_kf}]
     # The ice roof over the lake, seen from underneath: a wide pale slab.
@@ -196,7 +206,9 @@ def scenes(T):
         "id": "underice", "location": "undersea", "skyColor": "#1D6FB8",
         "startFrame": S4, "endFrame": S5,
         "cameraShots": cover(S4, S5, [lambda a, b: shot(a, b, [0, 5, 16], [0, 5.5, 15], [0, 7, -4], [0, 7, -4], 55),
-                                       lambda a, b: shot(a, b, [7, 4.5, 14], [6, 5, 14], [-2, 6, -4], [-2, 6, -4], 55)]),
+                                       # FIX ROUND 1 (batch fix round): camera B target x -2 -> 0,
+                                       # so the fish (path end 3.0) stays whole through shots 17-18.
+                                       lambda a, b: shot(a, b, [7, 4.5, 14], [6, 5, 14], [0, 6, -4], [0, 6, -4], 55)]),
         "fx": fish_fx + roof_fx + bubbles_fx,
         "characters": {},
     })

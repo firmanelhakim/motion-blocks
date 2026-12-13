@@ -127,6 +127,7 @@ Every actor id used in a scene must be in `CAST`, or be a preset name. A cast en
 | **face** | `facialHair`: `mustache` / `beard` / `stubble`, `facialHairColor`, `freckles`, `blush` |
 | **cloth colours** | `white`, `cream`, `lightGray`, `gray`, `charcoal`, `black`, `red`, `darkRed`, `maroon`, `pink`, `rose`, `orange`, `mustard`, `yellow`, `lime`, `green`, `darkGreen`, `olive`, `teal`, `cyan`, `sky`, `blue`, `royal`, `navy`, `purple`, `lavender`, `brown`, `tan`, `khaki`, `denim`, `darkDenim` (or hex) |
 
+- **Animals are real assets, never scaled kids** (2026-12-13): cast `"cat": {"kit": "cat"}`, `"dog": {"kit": "dog"}`, `"bird": {"kit": "bird"}` (tabby cat, brown dog, bluebird; optional `"scale"`). Anim `walk`/`sprint` walks (bird hops), bird anim `fly` flies, anything else idles (tail wag/sway, ear twitch, head turns). Speech bubbles anchor on the real head. Animal close-ups: `close_up` with dist ≈ 6–7 (cat/bird) or ≈ 7 (dog) — tighter fills the frame and drops the caption over the ears. Same route casts kit heroes (`{"kit": "boltboy"}` etc.) and the T. rex (`{"kit": "trex", "scale": 1.8}`).
 - **One look per hero** and keep it for the whole video. Every hero must be recognisable by hair colour and outfit.
 - **Changing a look mid-story** (dyed hair, a crown, new clothes) means a second cast entry, e.g. `hero_mayor = {**HERO, "accessories": ["crown"]}`. Swap the two with the parking trick in section 6.
 - **Check all parts visually** with the lineup render:

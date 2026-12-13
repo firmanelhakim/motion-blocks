@@ -15,6 +15,7 @@ import { BlankMonitor } from '../components/BlankMonitor';
 import { LightningBolt } from '../components/LightningBolt';
 import { Rainfall } from '../components/Rainfall';
 import { BlockyRobot } from '../components/BlockyRobot';
+import { RoundTree } from './town/props';
 
 /** Linear interpolation of an fx prop's position at a frame (clamped at the ends). */
 export function fxPositionAt(fx: ScienceFx, frame: number): V3 {
@@ -87,6 +88,26 @@ export const ScienceFxMesh: React.FC<{ fx: ScienceFx }> = ({ fx }) => {
   }
   if (fx.shape === 'rain') {
     return <Rainfall t={t} duration={3} position={p} rotation={rotation} scale={scale} />;
+  }
+  if (fx.shape === 'falling-tree') {
+    // Tree ripped out by wind (earth_stops_5s, 2026-12-03): a RoundTree
+    // tipping about its base. Tilt is driven by frame progress across the
+    // keyframe span — upright at the first keyframe, ~78° at the last,
+    // accelerating (progress², like a real fall gathering speed). Keyframes
+    // pin the position (usually the same spot twice); only the tilt animates.
+    // A dirt root ball at the base rotates with the tip so it reads as
+    // uprooted, not just leaning. `scale` sizes the whole tree (default 1).
+    const kfs = fx.keyframes;
+    const start = kfs[0]?.frame ?? 0;
+    const end = kfs[kfs.length - 1]?.frame ?? start;
+    const prog = end > start ? Math.min(1, Math.max(0, (frame - start) / (end - start))) : 0;
+    const tilt = prog * prog * (Math.PI * 0.43);
+    return (
+      <group position={p} rotation={[0, 0, -tilt]}>
+        <RoundTree p={[0, 0, 0]} scale={scale} />
+        <Ball p={[0, 0.35, 0]} rad={0.7} sc={[1.2, 0.6, 1.2]} c="#5D3A1A" rough={0.95} />
+      </group>
+    );
   }
   if (fx.shape === 'box') {
     return (

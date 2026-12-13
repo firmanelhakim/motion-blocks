@@ -19,6 +19,9 @@ import {GiantFerns} from './components/GiantFerns';
 import {BlockyVolcano} from './components/BlockyVolcano';
 import {BlockyTRex} from './components/BlockyTRex';
 import {BlockyRobot} from './components/BlockyRobot';
+import {BlockyCat} from './components/BlockyCat';
+import {BlockyDog} from './components/BlockyDog';
+import {BlockyBird} from './components/BlockyBird';
 import {IceStreetEnvironment, SlidingBoy} from './environments/ice-street';
 import {R6Character} from './components/R6Character';
 import {lookForActor} from './characters/look';
@@ -29,11 +32,12 @@ export interface AssetCheckProps {
   camLook?: V3;
   fov?: number;
   walk?: number;
+  fly?: number;
   bg?: string;
   shadows?: boolean;
 }
 
-export const AssetCheck: React.FC<AssetCheckProps> = ({asset = 'fish', camPos = [4.8, 1.6, 7.6], camLook = [0, 0.1, 0], fov = 34, walk = 0, bg, shadows = true}) => {
+export const AssetCheck: React.FC<AssetCheckProps> = ({asset = 'fish', camPos = [4.8, 1.6, 7.6], camLook = [0, 0.1, 0], fov = 34, walk = 0, fly = 0, bg, shadows = true}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -51,6 +55,24 @@ export const AssetCheck: React.FC<AssetCheckProps> = ({asset = 'fish', camPos = 
         {asset === 'volcano' && <BlockyVolcano {...p} />}
         {asset === 'trex' && <BlockyTRex {...p} walk={walk} />}
         {asset === 'robot' && <BlockyRobot {...p} />}
+        {asset === 'cat' && <BlockyCat {...p} walk={walk} />}
+        {asset === 'dog' && <BlockyDog {...p} walk={walk} />}
+        {asset === 'bird' && <BlockyBird {...p} walk={walk} fly={fly} />}
+        {asset === 'animals' && (
+          <>
+            {/* Scale lineup: R6 kid beside dog, cat, bird (2026-12-13) */}
+            <R6Character
+              look={lookForActor('kid_boy', {kid_boy: {extends: 'kid_boy'}})}
+              position={[-3.6, 0, 0]}
+              rotationY={0.35}
+              anim="idle"
+              expression="smile"
+            />
+            <BlockyDog {...p} position={[-1.15, 0, 0]} rotation={[0, 0.35, 0]} walk={walk} />
+            <BlockyCat {...p} position={[1.45, 0, 0]} rotation={[0, 0.35, 0]} walk={walk} />
+            <BlockyBird {...p} position={[3.35, 0, 0]} rotation={[0, 0.35, 0]} walk={walk} fly={fly} />
+          </>
+        )}
         {asset === 'ice-street' && <IceStreetEnvironment />}
         {asset === 'sliding-boy' && <SlidingBoy t={t} duration={3} />}
         {asset === 'gills' && (

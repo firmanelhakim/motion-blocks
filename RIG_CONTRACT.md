@@ -407,3 +407,28 @@ the same spot (Invisible Day drifts the orange ball fx to the anchor's
 feet) so the viewer connects the floating words to a place. A close-up
 on another character still hides it, so the camera during an anchored
 bubble must frame the anchor — check the stills.
+
+## Animal actors (the maintainer, 2026-12-13 — "Build cat, dog and bird")
+
+Real animal assets, modelled from photo references (silver tabby cat,
+reddish-brown Ridgeback-type dog, eastern bluebird), cast as story actors
+like the T. rex: `"cat": {"kit": "cat"}`, `"dog": {"kit": "dog"}`,
+`"bird": {"kit": "bird"}` (optional `"scale"` multiplier, feet stay on
+the ground). Components: `src/components/BlockyCat.tsx` / `BlockyDog.tsx`
+/ `BlockyBird.tsx` — facing +z, feet on y = 0, pure functions of `t`.
+
+- Anim mapping in `MotionBlocksComposition`: `walk`/`sprint` → walk cycle
+  (bird hops); bird `fly` → flight (body horizontal, wings flap, feet
+  tuck — position/rotation still come from story keyframes); everything
+  else → idle (cat ear twitch + tail sway, dog tail wag, bird head turns
+  + tail flick). No V3 pose, no expressions, no props on animals.
+- Chat bubbles work: `HEAD_HEIGHT` in `ShortsHUD.tsx` carries cat 2.35,
+  dog 2.9, bird 1.95, trex 4.9 (× cast scale + lift), so bubbles sit on
+  the real head, including a flying bird.
+- Camera: animal close-ups need more distance than the head height
+  suggests — `close_up(..., scale=0.45, dist=4.5)` on the cat filled the
+  frame and put the caption over its ears (animal_test, 2026-12-13).
+  Use dist ≈ 6–7 for cat/bird, ≈ 7 for dog, and check the stills.
+- Proof story: `stories/animal_test.py` (idle, bubbles, walk, hop, fly).
+  `scripts/animal-stills.mjs` re-renders the asset stills into
+  `out/animal-stills/`.

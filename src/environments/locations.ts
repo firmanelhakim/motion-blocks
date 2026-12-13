@@ -100,8 +100,8 @@ export const LOCATION_INFO: Record<LocationId, LocationInfo> = {
   tunnel: {
     exterior: true,
     label: 'Tunnel shaft',
-    camera: { pos: [0, 2, 12], target: [0, 12, -2], fov: 58 },
-    notes: 'Vertical shaft of stacked dark blocks; sky disc overhead, lava floor below. Camera sits inside the shaft; use look-up / look-down shots. Use skyColor #1E293B.',
+    camera: { pos: [1, 30, 2], target: [0, -12, -1], fov: 55 },
+    notes: 'Vertical shaft of stacked dark blocks; sky disc overhead, glowing core sphere below. Camera MUST sit INSIDE the shaft (x,z within ±8) — the walls are solid, any camera outside sees only the brown outer wall. Default is the look-down opening shot (actor falling centre, core below). Look-up shots (camera low, target y≈30) show the sky disc. Use skyColor #1E293B.',
   },
   undersea: {
     exterior: true,

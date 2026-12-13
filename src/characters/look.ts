@@ -221,7 +221,7 @@ export type CharacterLookInput = PresetName | CharacterLookOverride | KitCharact
  * story's `anim` is mapped to a kit clip. All four kit characters can lead
  * a story (2026-11-21).
  */
-export type KitCharacterId = 'boltboy' | 'casualman' | 'wingedboy' | 'classicnoob' | 'trex'; // 'trex' (2026-11-22): BlockyTRex, walk + idle only — no V3 pose port yet
+export type KitCharacterId = 'boltboy' | 'casualman' | 'wingedboy' | 'classicnoob' | 'trex' | 'cat' | 'dog' | 'bird'; // 'trex' (2026-11-22): BlockyTRex, walk + idle only — no V3 pose port yet. 'cat'/'dog'/'bird' (2026-12-13): BlockyCat/BlockyDog/BlockyBird from real photo references; walk + idle (bird also hop + fly via anim 'fly')
 
 export interface KitCharacterInput {
   kit: KitCharacterId;

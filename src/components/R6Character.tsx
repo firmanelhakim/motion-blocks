@@ -890,6 +890,34 @@ export const R6Character: React.FC<R6CharacterProps> = ({
             </group>
           )}
 
+          {/* Juice cup, held upright in the right hand (earth_stops_5s,
+              2026-12-03): short translucent glass + orange juice inside +
+              white straw. Upright (no rotation) unlike bloxy_cola, so it
+              reads as a cup, not a can. The juice flying out is NOT part of
+              this prop — the story keys a separate orange ScienceFx sphere
+              ('sphere', color #F97316) flying horizontally from the cup. */}
+          {prop === 'juice_cup' && (
+            <group position={[0, -1.55, 0.45]}>
+              {/* glass */}
+              <mesh castShadow>
+                <cylinderGeometry args={[0.28, 0.24, 0.72, 16]} />
+                <meshStandardMaterial color="#BAE6FD" roughness={0.1} metalness={0} transparent opacity={0.45} />
+              </mesh>
+              {/* orange juice, lower two-thirds of the glass — deepened
+                  2026-12-03: the pale-blue glass washed #F97316 out to milky
+                  peach in stills, so the juice is darker + more emissive */}
+              <mesh position={[0, -0.08, 0]}>
+                <cylinderGeometry args={[0.22, 0.2, 0.45, 16]} />
+                <meshStandardMaterial color="#EA580C" roughness={0.3} emissive="#C2410C" emissiveIntensity={0.5} />
+              </mesh>
+              {/* straw — red, so it reads against white (white was invisible) */}
+              <mesh position={[0.12, 0.48, 0]} rotation={[0, 0, -0.3]}>
+                <cylinderGeometry args={[0.04, 0.04, 0.5, 8]} />
+                <meshStandardMaterial color="#EF4444" roughness={0.4} />
+              </mesh>
+            </group>
+          )}
+
           {prop === 'hammer' && (
             <group position={[0, -1.45, 0.55]} rotation={[Math.PI / 3, 0, 0]}>
               {/* Wooden handle */}

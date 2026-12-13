@@ -192,13 +192,28 @@ def scenes(T):
             "startFrame": S_NET, "endFrame": S_CLASS2,
             "cameraShots": cover(S_NET, S_CLASS2, [
                 lambda a, b: wide(a, b, [-0.25, 0, 0], dist=24),
-                lambda a, b: medium(a, b, [0, 0, 1.5]),
+                # FIX1 (round-0 defect f407-482: Sam's left eye cut, Max's
+                # head cut — dist 12 half-width ~3.1 vs heroes at +/-2.5
+                # with arms reaching +/-4.6): medium pulled back to dist 19.
+                # FIX1b (preview round 1): dist 19 alone still left Sam's
+                # right arm touching/cut at the left edge AND the teacher's
+                # face half-in at the left edge at shot start — so the
+                # medium is re-centred on the pair [0, 0, 1.5] (the +0.5
+                # shift had pushed Sam's arm out) with drift killed
+                # (the -1.2 push ate the end-of-shot margin), and the
+                # teacher moved to x -7 (see below) so she stays out.
+                lambda a, b: medium(a, b, [0, 0, 1.5], dist=19, drift=(0, 0, 0)),
                 lambda a, b: close_up(a, b, [-2.5, 0, 1.5], scale=1.5),
             ]),
             "characters": {
-                "teacher": [kf(S_NET, [-5.5, 0, -2], face([-5.5, 0, -2], [0, 0, 1.5]), "idle", "smile"),
-                            kf(B["b3"] + 30, [-5.5, 0, -2], face([-5.5, 0, -2], [0, 0, 1.5]), "point", "smile"),
-                            kf(S_CLASS2, [-5.5, 0, -2], face([-5.5, 0, -2], [0, 0, 1.5]), "idle", "smile")],
+                # FIX1b: teacher moved [-5.5, 0, -2] -> [-7, 0, -2] — at
+                # -5.5 her face + pointing arm intruded at the left edge
+                # of the dist-19 medium. At -7 she stands at the board's
+                # left end, in front of her desk, clear of the medium;
+                # spacing to Sam is 6.0 studs (>= 4.5 rule holds).
+                "teacher": [kf(S_NET, [-7, 0, -2], face([-7, 0, -2], [0, 0, 1.5]), "idle", "smile"),
+                            kf(B["b3"] + 30, [-7, 0, -2], face([-7, 0, -2], [0, 0, 1.5]), "point", "smile"),
+                            kf(S_CLASS2, [-7, 0, -2], face([-7, 0, -2], [0, 0, 1.5]), "idle", "smile")],
                 "hero": hold(S_NET, S_CLASS2, [-2.5, 0, 1.5], 0, "idle", "smile"),
                 "friend": hold(S_NET, S_CLASS2, [2.5, 0, 1.5], 0, "idle", "smile"),
             },
@@ -216,13 +231,17 @@ def scenes(T):
             # of frame.
             "cameraShots": split_shots(S_CLASS2, S_MAPS, [
                 lambda a, b: wide(a, b, [-0.25, 0, 0], dist=24),
-                lambda a, b: medium(a, b, [0, 0, 1.5]),
+                # FIX1 (round-0 defect f693-751: same dist-12 two-shot crop
+                # as the network medium): dist 19. FIX1b: re-centred on
+                # the pair [0, 0, 1.5] with drift killed, same as network.
+                lambda a, b: medium(a, b, [0, 0, 1.5], dist=19, drift=(0, 0, 0)),
                 lambda a, b: shot(a, b, [7.0, 4.6, 9.0], [6.9, 4.4, 8.6],
                                   [5.5, 3.9, 0.5], [5.5, 3.9, 0.5], 50),
             ]),
             "fx": _monitor(S_CLASS2, S_MAPS),
             "characters": {
-                "teacher": hold(S_CLASS2, S_MAPS, [-5.5, 0, -2], face([-5.5, 0, -2], [0, 0, 1.5]), "idle", "deadpan"),
+                # FIX1b: teacher moved to x -7 (see network scene).
+                "teacher": hold(S_CLASS2, S_MAPS, [-7, 0, -2], face([-7, 0, -2], [0, 0, 1.5]), "idle", "deadpan"),
                 "hero": hold(S_CLASS2, S_MAPS, [-2.5, 0, 1.5], 0, "idle", "shocked"),
                 "friend": hold(S_CLASS2, S_MAPS, [2.5, 0, 1.5], 0, "idle", "shocked"),
             },
@@ -231,18 +250,26 @@ def scenes(T):
             # The grandpa points the way, with a chat bubble.
             "id": "maps", "location": "crossroads",
             "startFrame": S_MAPS, "endFrame": S_PLAY,
-            # Third shot is a close-up on the GRANDPA, shot from the
-            # NORTHWEST with an explicit shot(): the grandpa faces west
-            # (toward Sam), so close_up — whose camera always sits due
-            # south (+z) of its target — shows the BACK of his head (his
-            # white horseshoe hair; verified in the f902 still). From the
-            # northwest his face is visible in 3/4. Sam sits behind the
-            # grandpa from this angle, not between camera and subject.
+            # Third shot was a medium on the GRANDPA alone, from the south
+            # (the same proven angle as shot 2): the grandpa faces west
+            # (toward Sam), so any tight close-up shows the side/back of
+            # his head — close_up (due-south camera) showed his white
+            # horseshoe hair, and a northwest shot() put a traffic light
+            # across the top half. FIX1: the dist-13 grandpa medium
+            # severed Sam's pointing arm at the left edge (Sam himself
+            # out of frame), so it is now a dist-19 two-shot centred
+            # between them — pointing arm, profile face, and bubble all
+            # in frame, Sam whole at the left.
             "cameraShots": split_shots(S_MAPS, S_PLAY, [
                 lambda a, b: wide(a, b, [1, 0, 0]),
-                lambda a, b: medium(a, b, [1, 0, 0], dist=15),
-                lambda a, b: shot(a, b, [-1.0, 6.2, -5.5], [-0.8, 6.0, -5.0],
-                                  [3.5, 5.4, -1.5], [3.5, 5.4, -1.5], 44),
+                # FIX1 (round-0 defect f810-920, arms severed at edges):
+                # both maps mediums pulled back so the pointing arms stay
+                # whole. Shot 2: dist 15 -> 19 (grandpa's left arm was cut
+                # at the right edge). Shot 3: dist 13 -> 19 and re-centred
+                # on the pair [1, 0, -0.5] — Sam's pointing arm was severed
+                # at the left edge with Sam himself out of frame.
+                lambda a, b: medium(a, b, [1, 0, 0], dist=19),
+                lambda a, b: medium(a, b, [1, 0, -0.5], dist=19),
             ]),
             "characters": {
                 "hero": [kf(S_MAPS, [-1.5, 0, 0.5], face([-1.5, 0, 0.5], [3.5, 0, -1.5]), "idle", "shocked"),
@@ -262,7 +289,16 @@ def scenes(T):
             "startFrame": S_PLAY, "endFrame": S_OUT,
             "cameraShots": split_shots(S_PLAY, S_OUT, [
                 lambda a, b: close_up(a, b, [-2.5, 0, 1.0], scale=1.5, shake=0.08),
-                lambda a, b: medium(a, b, [0, 0, 1.0]),
+                # FIX1 (round-0 defect ~f1000-1060: both faces cut at the
+                # edges in the two-shot): dist 12 -> 19.
+                # FIX1b (preview round 1): dist 19 still severed BOTH
+                # outer arms — Sam's celebrate fist (up-left) and Max's
+                # dance arm (out-right) reach ~+/-5.0, past any fov-50
+                # medium. Replaced with a wide at dist 24 (proven: the
+                # v1 playground wide at dist 20 held the same dancing
+                # arms whole; dist 24 adds margin and reads as a cut
+                # from shot 3's dist-20 wide).
+                lambda a, b: wide(a, b, [0, 0, 1.0], dist=24),
                 lambda a, b: wide(a, b, [0, 0, 1.0]),
             ]),
             "characters": {
@@ -278,13 +314,20 @@ def scenes(T):
             # The outro medium was pulled back to dist 17 (friction
             # lesson): at dist 12 the half-width shrinks to ~2.8 while
             # Sam and Max stand at ±2.5, so BOTH faces were cropped at
-            # the frame edges. At dist 17 the half-width is ~4.4 and
-            # both faces stay whole.
+            # the frame edges. FIX1: dist 17 STILL severed the outer
+            # arms at the edges (f1230-1266, f1468) — hanging arms angle
+            # outward and reach ~±4.6, past the drifted half-width at
+            # dist 17. FIX1b (preview round 1): dist 19 still left the
+            # outer hands touching/cut at the edges by shot end (f1265,
+            # f1468) — the -1.2 drift ate the margin. Drift killed, so
+            # the framing stays at the clean start framing (f1205: ~35px
+            # margin each side). The cover() list cycles, so this one
+            # medium lambda serves both outro medium shots.
             "id": "outro", "location": "street",
             "startFrame": S_OUT, "endFrame": END,
             "cameraShots": cover(S_OUT, END, [
                 lambda a, b: wide(a, b, [0, 0, 0.5], dist=18),
-                lambda a, b: medium(a, b, [0, 0, 0.5], dist=17),
+                lambda a, b: medium(a, b, [0, 0, 0.5], dist=19, drift=(0, 0, 0)),
                 lambda a, b: close_up(a, b, [-2.5, 0, 0.5], scale=1.5),
             ]),
             "characters": {

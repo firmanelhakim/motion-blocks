@@ -196,7 +196,14 @@ def scenes(T):
             "startFrame": S_B1, "endFrame": S_B3,
             "fx": fish_fx(S_B1, S_B3, END) + bubbles_fx(S_B1, S_B3, -4),
             "cameraShots": cover(S_B1, S_B3, [
-                lambda a, b: medium(a, b, HERO_P),
+                # FIX ROUND 1: was medium(HERO_P) — frame spanned x -7.15..-0.85,
+                # so the hero's pointing hand (past -0.85) was sliced at the right
+                # edge and the girl at x=1 was ~95% out of frame (f100).
+                # Now a 2-shot on the heroes' midpoint. dist 15 still sliced
+                # BOTH outer arms at the edges (f100 preview); dist 18 / fov 55
+                # spans -6.42..+3.42 at the tightest (end) — hero body + pointing
+                # arm + girl + both outer arms inside with margin.
+                lambda a, b: medium(a, b, [-1.5, 0, 2.5], dist=18, fov=55),
                 lambda a, b: close_up(a, b, HERO_P, scale=1.5),
                 lambda a, b: wide(a, b, [-1.5, 0, 1]),
             ]),

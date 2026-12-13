@@ -1,6 +1,6 @@
 """WHAT MAKES A RAINBOW? - science explainer.
 
-Batch story: video 4 of 7.
+Batch of 7 (the maintainer, 2026-11-23): video 4 of 7.
 Structure is a "why" explainer (question -> rain + sun -> classroom
 mechanism -> aerial arc -> closer), like sky_blue / stars_twinkle. No
 "What if" — the opening asks the "What...?" question itself.
@@ -29,6 +29,11 @@ back so nobody is cut at the frame edge; aerial shot 2 replaced (the old
 [8,6,26] camera sat inside a building); raindrop demo sphere made solid
 (the translucent one showed the wall clock through it); closer close-ups
 use side offsets so the facing-each-other pair show their faces.
+FIX ROUND 2 (preview stills, 2026-11-23): dist=10 still put the hero's big
+head dead-centre, so the caption at 68% height covered his eyes — hero
+close-ups now dist=13; hook shot 4 camera raised (y 6->8, target 12->14)
+so the caption clears the friend's mouth; raindrop demo raised 1.5 studs
+(the solid sphere still showed the wall clock's rim arcing over its top).
 
 Build:   python scripts/make_short.py stories/rainbow.py --stills
 Render:  node scripts/render.mjs story rainbow --port 3051 (stills+ffmpeg)
@@ -119,8 +124,16 @@ def _rainbow(a, b):
                    "roughness": 0.9,
                    "keyframes": [{"frame": a, "position": [x + 1, y + 1.6, z]},
                                  {"frame": b, "position": [x + 1, y + 1.6, z]}]})
-    fx.append({"id": "sun", "shape": "box", "size": [5, 5, 0.5], "color": "#FEF3C7",
-               "emissive": "#FDE68A", "emissiveIntensity": 2.5, "roughness": 0.4,
+    # FIX ROUND 1 (2026-11-24): the box sun read as a flat pale-cream rectangle
+    # with hard edges, not a sun. Now a sphere core + translucent halo (both
+    # 'sphere' fx -> Ball branch, opacity supported); same position [0,13,-30].
+    fx.append({"id": "sun", "shape": "sphere", "radius": 2.5, "color": "#FACC15",
+               "emissive": "#EAB308", "emissiveIntensity": 1.2, "roughness": 0.4,
+               "keyframes": [{"frame": a, "position": [0, 13, -30]},
+                            {"frame": b, "position": [0, 13, -30]}]})
+    fx.append({"id": "sun-halo", "shape": "sphere", "radius": 4.2, "color": "#FEF3C7",
+               "emissive": "#FDE68A", "emissiveIntensity": 0.6, "roughness": 0.4,
+               "opacity": 0.3,
                "keyframes": [{"frame": a, "position": [0, 13, -30]},
                             {"frame": b, "position": [0, 13, -30]}]})
     for i, (x, y, z, w, h, d) in enumerate([
@@ -164,12 +177,12 @@ def _raindrop_demo(a, b):
     fx = [
         {"id": "drop", "shape": "sphere", "radius": 1.4, "color": "#BFDBFE",
          "emissive": "#60A5FA", "emissiveIntensity": 0.35, "roughness": 0.15,
-         "keyframes": [{"frame": a, "position": [0, 9.5, -2]},
-                      {"frame": b, "position": [0, 9.5, -2]}]},
+         "keyframes": [{"frame": a, "position": [0, 11.0, -2]},
+                      {"frame": b, "position": [0, 11.0, -2]}]},
         {"id": "beam-in", "shape": "box", "size": [5.0, 0.35, 0.35], "color": "#FFFFFF",
          "emissive": "#FFFFFF", "emissiveIntensity": 1.4, "roughness": 0.3,
-         "keyframes": [{"frame": a, "position": [-4.5, 9.5, -2]},
-                      {"frame": b, "position": [-4.5, 9.5, -2]}]},
+         "keyframes": [{"frame": a, "position": [-4.5, 11.0, -2]},
+                      {"frame": b, "position": [-4.5, 11.0, -2]}]},
     ]
     # red bends least (shallowest fan), violet bends most (steepest fan)
     for i, (col, dy, rz) in enumerate([
@@ -177,8 +190,8 @@ def _raindrop_demo(a, b):
         fx.append({"id": f"beam-out{i}", "shape": "box", "size": [4.5, 0.3, 0.3],
                    "color": col, "emissive": col, "emissiveIntensity": 1.2,
                    "roughness": 0.3, "rotation": [0, 0, rz],
-                   "keyframes": [{"frame": a, "position": [3.6, 9.5 + dy, -2]},
-                                 {"frame": b, "position": [3.6, 9.5 + dy, -2]}]})
+                   "keyframes": [{"frame": a, "position": [3.6, 11.0 + dy, -2]},
+                                 {"frame": b, "position": [3.6, 11.0 + dy, -2]}]})
     return fx
 
 
@@ -202,7 +215,7 @@ def scenes(T):
             lambda a, b: shot(a, b, [0, 4, 22], [0, 5, 20], [0, 13, -28], [0, 13, -28], 58),
             lambda a, b: low_angle(a, b, [-4, 0, 0.5], dist=12, eye_height=1.2, scale=1.5),
             lambda a, b: close_up(a, b, [1, 0, 0.5]),
-            lambda a, b: shot(a, b, [-1, 6, 17], [-1, 6, 16], [0, 12, -28], [0, 12, -28], 58),
+            lambda a, b: shot(a, b, [-1, 8, 17], [-1, 8, 16], [0, 14, -28], [0, 14, -28], 58),
         ]),
         "fx": _rainbow(0, S_RAIN),
         "characters": {
@@ -216,7 +229,7 @@ def scenes(T):
         "id": "rain", "location": "street", "skyColor": "#94A3B8",
         "startFrame": S_RAIN, "endFrame": S_CLASS,
         "cameraShots": cover(S_RAIN, S_CLASS, [lambda a, b: wide(a, b, [0, 0, 0.5], 24),
-                                                lambda a, b: close_up(a, b, [-4, 0, 0.5], scale=1.5, dist=10),
+                                                lambda a, b: close_up(a, b, [-4, 0, 0.5], scale=1.5, dist=13),
                                                 lambda a, b: low_angle(a, b, [1, 0, 0.5], dist=12, eye_height=1.2)]),
         "fx": _rain(S_RAIN, S_CLASS),
         "characters": {
@@ -231,7 +244,7 @@ def scenes(T):
         "boardText": ["SUNLIGHT = ALL COLOURS", "RAINDROP BENDS LIGHT", "RED OUTSIDE, VIOLET INSIDE"],
         "startFrame": S_CLASS, "endFrame": S_AERIAL,
         "cameraShots": cover(S_CLASS, S_AERIAL, [lambda a, b: shot(a, b, [0, 7.4, 23], [0, 7.4, 23], [0, 4.8, -1], [0, 4.8, -1], 58),
-                                                  lambda a, b: close_up(a, b, [-0.5, 0, 0.5], scale=1.5, dist=10),
+                                                  lambda a, b: close_up(a, b, [-0.5, 0, 0.5], scale=1.5, dist=13),
                                                   lambda a, b: close_up(a, b, [-3.0, 0, -4.5])]),
         "fx": _raindrop_demo(S_CLASS, S_AERIAL),
         "characters": {
@@ -259,7 +272,7 @@ def scenes(T):
         "id": "both", "location": "street", "skyColor": "#38BDF8",
         "startFrame": S_STREET2, "endFrame": S_CLOSE,
         "cameraShots": cover(S_STREET2, S_CLOSE, [lambda a, b: shot(a, b, [0, 4, 22], [0, 5, 20], [0, 13, -28], [0, 13, -28], 58),
-                                                   lambda a, b: close_up(a, b, [-4, 0, 0.5], scale=1.5, dist=10),
+                                                   lambda a, b: close_up(a, b, [-4, 0, 0.5], scale=1.5, dist=13),
                                                    lambda a, b: close_up(a, b, [1, 0, 0.5])]),
         "fx": _rainbow(S_STREET2, S_CLOSE),
         "characters": {
@@ -273,7 +286,7 @@ def scenes(T):
         "id": "closer", "location": "living_room", "variant": "blue", "isNight": True,
         "startFrame": S_CLOSE, "endFrame": END,
         "cameraShots": cover(S_CLOSE, END, [lambda a, b: wide(a, b, [0, 0, 0.4], 24),
-                                             lambda a, b: close_up(a, b, [-4.0, 0, 0.4], scale=1.5, dist=10, side=2.5),
+                                             lambda a, b: close_up(a, b, [-4.0, 0, 0.4], scale=1.5, dist=13, side=2.5),
                                              lambda a, b: close_up(a, b, [4.0, 0, 0.4], side=-2.5)]),
         "characters": {
             "hero": [kf(S_CLOSE, [-4.0, 0, 0.4], 0.9, "idle", "deadpan"),

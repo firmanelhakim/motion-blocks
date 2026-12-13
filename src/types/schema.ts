@@ -39,6 +39,7 @@ export type PropId =
   | 'none'
   | 'backpack'
   | 'bloxy_cola'
+  | 'juice_cup'
   | 'pointer'
   | 'pointer_draw'
   | 'pan'
@@ -127,11 +128,15 @@ export interface FxKeyframe {
  *  robot_homework): 'robot' (BlockyRobot — white/blue boxy robot holding
  *  books). Blank screens (2026-11-23, no_internet): 'blank-phone'
  *  (BlankPhone — big blocky phone, dead-black screen) and 'blank-monitor'
- *  (BlankMonitor — desktop monitor, dead-black screen). For those, `scale` sizes the
+ *  (BlankMonitor — desktop monitor, dead-black screen). Falling tree
+ *  (2026-12-03, earth_stops_5s): 'falling-tree' (RoundTree tipping about
+ *  its base; tilt 0 → ~78° across the keyframe span, accelerating —
+ *  keyframes pin the position, only the tilt animates; a dirt root ball
+ *  lifts with the tip so it reads as uprooted). For those, `scale` sizes the
  *  whole component (default 1); `radius` is ignored. */
 export interface ScienceFx {
   id: string;
-  shape: 'sphere' | 'box' | 'ring' | 'facet' | 'dome' | 'crescent' | 'fish' | 'bubbles' | 'brain' | 'clock' | 'blue-sun' | 'plant' | 'ferns' | 'volcano' | 'lightning' | 'rain' | 'robot' | 'blank-phone' | 'blank-monitor'; // ring = flat torus (accretion disc); facet = low-poly icosahedron (rocks, ice)
+  shape: 'sphere' | 'box' | 'ring' | 'facet' | 'dome' | 'crescent' | 'fish' | 'bubbles' | 'brain' | 'clock' | 'blue-sun' | 'plant' | 'ferns' | 'volcano' | 'lightning' | 'rain' | 'robot' | 'blank-phone' | 'blank-monitor' | 'falling-tree'; // ring = flat torus (accretion disc); facet = low-poly icosahedron (rocks, ice)
   radius?: number; // sphere / facet
   scale?: number; // ported-asset shapes: uniform scale of the whole component (default 1)
   detail?: number; // facet: icosahedron detail (0 = 20 faces, 1 = 80 faces)

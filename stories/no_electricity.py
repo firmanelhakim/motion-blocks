@@ -1,8 +1,11 @@
 """NO ELECTRICITY FOR A DAY — "What If There Was No Electricity for a Day?"
 
-Science explainer, lead: CasualMan
+Batch of 7. Science explainer, lead: CasualMan
 (`{"kit": "casualman"}` — "Cas", the family's dad figure, ~7 studs tall,
-head 6.6: kit close-ups use close_up(..., scale=1.5) and kit mediums use
+head 6.6: kit close-ups use close_up(..., scale=1.3, dist=13) — dist 13, not
+the 7 default: at dist 7 the caption band crosses Cas's eyes/forehead.
+dist 13 alone still grazed his chin/mouth, so scale 1.3 (aim 5.7, not 6.6)
+lifts the head ~8% so the chin clears the caption band — and kit mediums use
 explicit static_shot targets at y ~5.5-6). Max (R6 kid_boy, blue spiky
 hair, royal hoodie) and Lily (R6 kid_girl, blonde ponytail, pink hoodie)
 are the kids.
@@ -33,8 +36,9 @@ Filmable-limits notes (honest):
 - `sit` is NOT used for Cas: kit characters fall back to idle for sit
   (MotionBlocksComposition.tsx). R6 `sit` is procedural and fine for Max,
   but this story never needs it.
-- Kit characters are ~7 studs tall: keep kit close-ups at scale=1.5
-  (head 6.6) and kit mediums as static_shot with target y ~5.5.
+- Kit characters are ~7 studs tall: keep kit close-ups at scale=1.3,
+  dist=13 (aim 5.7 lifts the head so the chin clears the caption band)
+  and kit mediums as static_shot with target y ~5.5.
 
 Build:   python scripts/make_short.py stories/no_electricity.py --stills
 Render:  node scripts/render.mjs story no_electricity --port 3051
@@ -162,7 +166,7 @@ def scenes(T):
         "cameraShots": cover(0, S_SWITCH, [
             lambda a, b: wide(a, b, [0, 0, 0.5], dist=22),
             # kit close-up: head 6.6 -> scale 1.5 (h = 4.4 * 1.5)
-            lambda a, b: close_up(a, b, HERO_P, scale=1.5),
+            lambda a, b: close_up(a, b, HERO_P, scale=1.3, dist=13),
             lambda a, b: close_up(a, b, KID_P),
         ]),
         "characters": {
@@ -181,7 +185,7 @@ def scenes(T):
             # left edge AND Max at the right edge (5 studs apart, portrait
             # frame too narrow at dist 13). Pull back to 17 + fov 55.
             lambda a, b: static_shot(a, b, [-2.5, 6.5, 17], [-2.5, 5, 0], 55),
-            lambda a, b: close_up(a, b, HERO_P, scale=1.5),
+            lambda a, b: close_up(a, b, HERO_P, scale=1.3, dist=13),
             lambda a, b: close_up(a, b, KID_P),
         ]),
         "characters": {
@@ -197,7 +201,7 @@ def scenes(T):
         "startFrame": S_FRIDGE, "endFrame": S_PHONE,
         "cameraShots": cover(S_FRIDGE, S_PHONE, [
             lambda a, b: static_shot(a, b, [-3, 6, 13], [-7, 4.5, -4], 52),
-            lambda a, b: close_up(a, b, [-8.5, 0, -3.0], scale=1.5),
+            lambda a, b: close_up(a, b, [-8.5, 0, -3.0], scale=1.3, dist=13),
             lambda a, b: close_up(a, b, [-3.5, 0, -2.0]),
         ], target_sec=2.0),  # 110f scene: default 2.5s target rounds to ONE 3.7s shot (>3.5s max); 2.0s -> 2 x 1.8s cuts
         "characters": {
@@ -247,12 +251,25 @@ def scenes(T):
     })
 
     # 6. THE TOWN GOES DARK — street, night. All three look around. ------------
+    # FIX ROUND 1 (2026-11-24): the v1 wide + hero CU showed the blackout
+    # BROKEN — house windows glowing yellow, the red traffic light lit, a
+    # street lamp lit, car headlights on — while the narration says "the
+    # streets go dark". A story-level low-angle re-stage was tried first
+    # (camera near the ground, sky as background): the hero CU worked, but
+    # the trio wide failed — the low camera sat behind a picket fence that
+    # blocked the trio, and the traffic light + lamp still glowed at the
+    # frame's top edge. Every street-level sightline in the town map has a
+    # glowing element in frame, so the fix is the engine `blackout` flag
+    # (scene prop, TownMap: windows/lamps/headlights/traffic lights/signs
+    # all dark; sky and scene lighting stay night). No other scene uses it.
     scenes.append({
-        "id": "dark", "location": "street", "isNight": True,
+        "id": "dark", "location": "street", "isNight": True, "blackout": True,
         "startFrame": S_DARK, "endFrame": S_CANDLE,
         "cameraShots": cover(S_DARK, S_CANDLE, [
-            lambda a, b: wide(a, b, [0, 0, 0.5], dist=22),
-            lambda a, b: close_up(a, b, HERO_P, scale=1.5),
+            # Wide pulled back to dist 24 / fov 60: the v1 dist-22 wide
+            # also cropped Cas's + Lily's outer arms at the frame edges.
+            lambda a, b: wide(a, b, [0, 0, 0.5], dist=24, fov=60),
+            lambda a, b: close_up(a, b, HERO_P, scale=1.3, dist=13),
             lambda a, b: close_up(a, b, KID_P),
         ]),
         "characters": {
@@ -272,10 +289,12 @@ def scenes(T):
             # Medium centred between Max and the candle (-1.5, 3.8, 1.9) so
             # the flame reads as held, not floating off-frame left.
             lambda a, b: medium(a, b, [-0.8, 0, 1.0], dist=11),
-            # Was close_up([0,0,0], dist 7): the candle sat outside the
-            # frame entirely. Aim at the candle; Max's face stays in frame
-            # right of centre at dist 8.
-            lambda a, b: close_up(a, b, [-1.5, 0, 1.9], dist=8),
+            # FIX ROUND 1 (2026-11-24): was close_up([-1.5, 0, 1.9], dist 8):
+            # Max's face was cropped at the right edge (his head sits 1.5
+            # studs right of the candle aim, and dist 8 is too narrow).
+            # Aim between the candle and Max and pull back to dist 11, so
+            # the flame stays the hero and Max's head is whole.
+            lambda a, b: close_up(a, b, [-0.75, 0, 1.0], dist=11),
             # Was static [-4,5,12]->[-1,4,0]: Cas half-cropped at the left
             # edge. Reframed to exclude him; the shot is Max + candle.
             lambda a, b: static_shot(a, b, [-2.5, 5, 12], [0.5, 4, 0], 50),
@@ -294,8 +313,12 @@ def scenes(T):
         "id": "powerback", "location": "living_room", "variant": "blue",
         "startFrame": S_BACK, "endFrame": END,
         "cameraShots": cover(S_BACK, END, [
-            lambda a, b: wide(a, b, [0, 0, 0.5], dist=20),
-            lambda a, b: close_up(a, b, HERO_P, scale=1.5),
+            # FIX ROUND 1 (2026-11-24): was wide(dist=20): the push-in ends
+            # at ~17.5, where the portrait frame is only ~11 studs wide for
+            # a 10-stud trio — the final frame cropped both outer faces.
+            # dist 24 + fov 60 keeps both outer faces whole through the push.
+            lambda a, b: wide(a, b, [0, 0, 0.5], dist=24, fov=60),
+            lambda a, b: close_up(a, b, HERO_P, scale=1.3, dist=13),
             lambda a, b: close_up(a, b, KID_P),
             lambda a, b: medium(a, b, [0, 0, 0.5], dist=12),
         ]),

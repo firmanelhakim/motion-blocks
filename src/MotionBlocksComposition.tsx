@@ -10,6 +10,9 @@ import { CasualMan } from './components/CasualMan';
 import { WingedBoy } from './components/WingedBoy';
 import { ClassicNoob } from './components/ClassicNoob';
 import { BlockyTRex } from './components/BlockyTRex';
+import { BlockyCat } from './components/BlockyCat';
+import { BlockyDog } from './components/BlockyDog';
+import { BlockyBird } from './components/BlockyBird';
 import { clipPose, ClipName, Pose } from './kit/kit';
 import { EnvironmentSwitch } from './environments/Environments';
 import { ShortsHUD } from './components/ShortsHUD';
@@ -256,18 +259,24 @@ export const MotionBlocksComposition: React.FC<{
             // (the hero in bolt_boy_first holds none).
             const kitId = kitForActor(charId, story.cast);
             if (kitId) {
-              if (kitId === 'trex') {
-                return (
-                  <BlockyTRex
-                    key={charId}
-                    t={frame / story.fps}
-                    duration={3}
-                    position={state.position}
-                    rotation={[state.rotationX ?? 0, state.rotationY, state.rotationZ ?? 0]}
-                    scale={kitScaleForActor(charId, story.cast)}
-                    walk={state.anim === 'walk' || state.anim === 'sprint' ? 1 : 0}
-                  />
-                );
+              // Animals (trex/cat/dog/bird): hand-built components with
+              // their own idle/walk, no V3 pose. Story anim 'walk'/'sprint'
+              // walks (bird hops); bird anim 'fly' flies. Position and
+              // rotation come from the story keyframes as usual.
+              if (kitId === 'trex' || kitId === 'cat' || kitId === 'dog' || kitId === 'bird') {
+                const animalProps = {
+                  t: frame / story.fps,
+                  duration: 3,
+                  position: state.position,
+                  rotation: [state.rotationX ?? 0, state.rotationY, state.rotationZ ?? 0] as [number, number, number],
+                  scale: kitScaleForActor(charId, story.cast),
+                  walk: state.anim === 'walk' || state.anim === 'sprint' ? 1 : 0,
+                };
+                if (kitId === 'bird') {
+                  return <BlockyBird key={charId} {...animalProps} fly={state.anim === 'fly' ? 1 : 0} />;
+                }
+                const Animal = kitId === 'trex' ? BlockyTRex : kitId === 'cat' ? BlockyCat : BlockyDog;
+                return <Animal key={charId} {...animalProps} />;
               }
               const KitComponent =
                 kitId === 'boltboy' ? BoltBoy

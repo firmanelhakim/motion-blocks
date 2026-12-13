@@ -124,14 +124,30 @@ def scenes(T):
                                {"frame": b, "position": pos}]}]
 
     # THE BRAIN — fx shape 'brain' (BlockyBrain), floating above Max's head
-    # for the science + shout beats. Scale 0.45 (~1.5 studs wide).
-    # above Max's head (was [0, 7.2, 0.5] — dead-centre on the board,
-    # covering "ROBOTS FOLLOW" / "PROGRAMS" in every science shot;
-    # was [-5, 7.0, 1.5] — only a pink sliver at the left edge in the
-    # science wides, so nudged +0.5 in to sit fully in frame).
-    brain_fx = [{"id": "brain", "shape": "brain", "color": "#E07A96", "scale": 0.45,
-                 "keyframes": [{"frame": S_SCI, "position": [-4.5, 7.0, 1.5]},
-                               {"frame": S_OUT, "position": [-4.5, 7.0, 1.5]}]}]
+    # for the science + shout beats.
+    # FIX ROUND 1 (2026-11-24): scale 0.45 -> 0.75 (~2.8 studs wide, reads
+    # as a brain instead of a pink sliver) and per-shot keyframes so it is
+    # fully in frame in every science shot: wides/medium sit at x -4.2
+    # (right edge ~347px in the wide, clear of the board text which starts
+    # ~368px+); the 942-1015 medium has it BESIDE Max's head at [-2.4, 5.1]
+    # (see the jump-cut note in the keyframes). Was [-4.5, 7.0, 1.5]
+    # scale 0.45: a left-edge sliver in the wides, a huge half-cut blob
+    # in the close-up.
+    brain_fx = [{"id": "brain", "shape": "brain", "color": "#E07A96", "scale": 0.75,
+                 "keyframes": [{"frame": S_SCI, "position": [-4.2, 7.2, 1.5]},
+                               {"frame": S_SCI + 72, "position": [-4.2, 7.0, 1.5]},
+                               # Jump-cut staging: the brain teleports at the
+                               # shot cuts (941->942, 1014->1015) so it never
+                               # drifts across a shot. In the 942-1015 medium
+                               # it sits BESIDE Max's head at [-2.4, 5.1, 1.5]
+                               # (head height, ~17px clear of his hair) —
+                               # above his head it filled the top of the
+                               # frame, half-cut (f978 fix-1a).
+                               {"frame": S_SCI + 143, "position": [-4.2, 7.0, 1.5]},
+                               {"frame": S_SCI + 144, "position": [-2.4, 5.1, 1.5]},
+                               {"frame": S_SCI + 216, "position": [-2.4, 5.1, 1.5]},
+                               {"frame": S_SCI + 217, "position": [-4.2, 7.2, 1.5]},
+                               {"frame": S_OUT, "position": [-4.2, 7.2, 1.5]}]}]
 
     HERO_P, FRIEND_P = [-5, 0, 1.5], [5, 0, 1.5]
     # Teacher stands centre-back, in front of the board (was [-5.5, 0, -2]:
@@ -158,7 +174,7 @@ def scenes(T):
             "startFrame": S_MEET, "endFrame": S_HW,
             "fx": robot_fx(S_MEET, S_HW, [0, 0, 1.5]),
             "cameraShots": cover(S_MEET, S_HW, [
-                lambda a, b: wide(a, b, [0, 0, 1.5], dist=20),
+                lambda a, b: wide(a, b, [0, 0, 1.5], dist=27, fov=62),
                 lambda a, b: medium(a, b, [0, 0, 1.5]),
                 lambda a, b: close_up(a, b, [-5, 0, 1.5]),
             ]),
@@ -176,7 +192,7 @@ def scenes(T):
             "startFrame": S_HW, "endFrame": S_STREET,
             "fx": robot_fx(S_HW, S_STREET, [0, 0, 1.5]),
             "cameraShots": cover(S_HW, S_STREET, [
-                lambda a, b: wide(a, b, [0, 0, 1.5], dist=20),
+                lambda a, b: wide(a, b, [0, 0, 1.5], dist=27, fov=62),
                 lambda a, b: close_up(a, b, [0, 0, 1.5], scale=0.9),
                 lambda a, b: medium(a, b, [0, 0, 1.5]),
             ]),
@@ -211,7 +227,7 @@ def scenes(T):
             "boardText": ["TEST DAY", "NO ROBOTS", "IN THE EXAM HALL"],
             "startFrame": S_TEST, "endFrame": S_SCI,
             "cameraShots": cover(S_TEST, S_SCI, [
-                lambda a, b: wide(a, b, [0, 0, 1.5], dist=20),
+                lambda a, b: wide(a, b, [0, 0, 1.5], dist=27, fov=62),
                 lambda a, b: medium(a, b, [-5, 0, 1.5]),
                 lambda a, b: close_up(a, b, [-5, 0, 1.5]),
             ]),
@@ -236,13 +252,38 @@ def scenes(T):
             "boardText": ["ROBOTS FOLLOW", "PROGRAMS", "COPY + CALCULATE", "NO UNDERSTANDING"],
             "startFrame": S_SCI, "endFrame": S_OUT,
             "fx": brain_fx,
-            "cameraShots": cover(S_SCI, S_OUT, [
-                lambda a, b: wide(a, b, [0, 0, 1.5], dist=20),
+            # FIX ROUND 1 (2026-11-24): explicit split_shots, NOT cover(),
+            # so shot 3 (942-1015) is a medium on Max + the brain instead of
+            # a close_up on Max — a scale-0.75 brain cannot fit inside a
+            # dist-7 CU (it filled the top of the frame, half-cut), and
+            # above his head in a dist-10 medium it still filled the top,
+            # half-cut. The medium is centred between Max [-5,0,1.5] and
+            # the beside-head brain [-2.4,5.1,1.5] at dist 13: both fully
+            # in frame, brain at head height just clear of his hair. Edges
+            # are identical to cover()'s (798/870/942/1015/1087), so no
+            # timing changes. The wides use the pulled-back wide (dist 27,
+            # fov 62) — Max's head was sliced at the left edge in the
+            # 1015-1087 wide at dist 20.
+            "cameraShots": split_shots(S_SCI, S_OUT, [
+                lambda a, b: wide(a, b, [0, 0, 1.5], dist=27, fov=62),
                 lambda a, b: medium(a, b, [-5, 0, 1.5]),
-                lambda a, b: close_up(a, b, [-5, 0, 1.5]),
+                lambda a, b: medium(a, b, [-3.8, 0, 1.5], dist=13),
+                lambda a, b: wide(a, b, [0, 0, 1.5], dist=27, fov=62),
             ]),
             "characters": {
+                # FIX ROUND 1: the teacher steps aside (2.5 studs right) for
+                # the 942-1015 medium only — at [0,0,-2.5] his face was
+                # sliced in half at the frame's right edge (he is 3.8 studs
+                # right of the shot centre but further from the camera, so
+                # his angular offset is inside the frame). The jumps land
+                # exactly on the shot cuts (941->942, 1014->1015), where he
+                # is off-frame in both adjacent shots, so the teleport is
+                # invisible. He is back at centre for the 1015-1087 wide.
                 "teacher": [kf(S_SCI, TEACHER_P, face(TEACHER_P, [0, 0, 1.5]), "point", "smile"),
+                            kf(S_SCI + 143, TEACHER_P, face(TEACHER_P, [0, 0, 1.5]), "idle", "smile"),
+                            kf(S_SCI + 144, [2.5, 0, -2.5], face([2.5, 0, -2.5], [0, 0, 1.5]), "idle", "smile"),
+                            kf(S_SCI + 216, [2.5, 0, -2.5], face([2.5, 0, -2.5], [0, 0, 1.5]), "idle", "smile"),
+                            kf(S_SCI + 217, TEACHER_P, face(TEACHER_P, [0, 0, 1.5]), "idle", "smile"),
                             kf(B["w1"], TEACHER_P, face(TEACHER_P, [0, 0, 1.5]), "idle", "smile"),
                             kf(S_OUT, TEACHER_P, face(TEACHER_P, [0, 0, 1.5]), "idle", "smile")],
                 "hero": [kf(S_SCI, HERO_P, 0, "idle", "smile"),

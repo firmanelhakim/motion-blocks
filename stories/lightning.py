@@ -1,6 +1,6 @@
 """WHY DO WE SEE LIGHTNING BEFORE WE HEAR THUNDER? - science explainer.
 
-Batch story: video 1 of 7.
+Batch of 7 (the maintainer, 2026-11-23): video 1 of 7.
 Structure is a "why" explainer (question -> storm -> answer), like the
 sky-blue and stars-twinkle Shorts: the "Why...?" question itself opens
 the narration, then the setup follows.
@@ -107,6 +107,13 @@ def scenes(T):
          "roughness": 0.9, "keyframes": [{"frame": 0, "position": [-9, 20, -4]}]},
         {"id": "cloud3", "shape": "box", "size": [16, 3, 8], "color": "#1E293B",
          "roughness": 0.9, "keyframes": [{"frame": 0, "position": [10, 19, -10]}]},
+        # Stepped under-slabs: break cloud1's dead-straight bottom edge so the
+        # storm cloud reads as blocky stepped masses (like the reference),
+        # not a flat black ceiling across the wide shots.
+        {"id": "cloud4", "shape": "box", "size": [8, 2, 8], "color": "#0F172A",
+         "roughness": 0.9, "keyframes": [{"frame": 0, "position": [-9, 16, -8]}]},
+        {"id": "cloud5", "shape": "box", "size": [6, 1.5, 8], "color": "#1E293B",
+         "roughness": 0.9, "keyframes": [{"frame": 0, "position": [9, 16.5, -8]}]},
     ]
 
     scenes = []
@@ -149,7 +156,15 @@ def scenes(T):
         "boardText": ["LIGHT = 300,000 KM/S", "SOUND = 343 M/S", "3 SECONDS = 1 KM"],
         "startFrame": S3, "endFrame": S4,
         "cameraShots": cover(S3, S4, [lambda a, b: shot(a, b, [0, 7.4, 23], [0, 7.4, 23], [0, 4.8, -1], [0, 4.8, -1], 58),
-                                       lambda a, b: close_up(a, b, [-0.5, 0, 0.5]),
+                                       # FIX1 (2026-11-24): hero CU side=-4.0 — v1 had the teacher
+                                       # (at [-3,0,-4.5]) half-cut at the left edge in both hero
+                                       # CUs (f624-696, f837-909). Camera moves left, view axis
+                                       # swings right, teacher is fully out of frame; hero stays
+                                       # centred (target unchanged). side=-1.5 cleared the face
+                                       # but left ~170px of her white torso at the edge;
+                                       # side=-2.5 left ~85-100px (measured on 2x left-edge
+                                       # strips, f630/f660/f870/f900); -4.0 clears it with margin.
+                                       lambda a, b: close_up(a, b, [-0.5, 0, 0.5], side=-4.0),
                                        lambda a, b: close_up(a, b, [-3.0, 0, -4.5])]),
         "characters": {
             "teacher": hold(S3, S4, [-3.0, 0, -4.5], 0.5, "point", "deadpan", "pointer"),

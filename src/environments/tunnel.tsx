@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Box, Cyl, V3 } from './kit';
+import { Ball, Box, Cyl, V3 } from './kit';
 import { ScienceFx } from '../types/schema';
 import { ScienceFxMesh } from './fx';
 
@@ -73,9 +73,21 @@ export const TunnelEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => {
       {/* bright disc of daylight at the top opening: blue, not blown white */}
       <Cyl p={[0, 34, 0]} rt={5} rb={5} h={0.6} seg={24} c="#93C5FD" e="#60A5FA" ei={1.2} rough={0.4} />
 
-      {/* lava floor: orange, not blown cream — deeper colours, gentler glow */}
-      <Box p={[0, -12.5, 0]} s={[17.5, 1, 17.5]} c="#EA580C" e="#F97316" ei={1.2} rough={0.4} />
-      <Box p={[0, -11.8, 0]} s={[12, 0.7, 12]} c="#F97316" e="#FB923C" ei={1.5} rough={0.4} />
+      {/* lava floor: DEEP burnt orange, low emissive (2026-12-03 round 3:
+          the pale floor blew out to near-white-yellow and swallowed the
+          core — the floor must stay dark so the bright round core reads
+          against it). */}
+      <Box p={[0, -12.5, 0]} s={[17.5, 1, 17.5]} c="#9A3412" e="#C2410C" ei={0.7} rough={0.4} />
+      <Box p={[0, -11.8, 0]} s={[12, 0.7, 12]} c="#C2410C" e="#EA580C" ei={0.8} rough={0.4} />
+
+      {/* glowing core (2026-12-03, tunnel_earth): a sphere half-sunk in the
+          lava floor, so the glow far below reads as a round core, not a flat
+          floor. Bigger + lower emissive in round 3: outer orange shell,
+          bright yellow-orange heart; the dome rises ~5 studs above the lava
+          surface. From the top of the shaft it reads as a bright disc on a
+          dark floor; from mid-shaft as a sphere. */}
+      <Ball p={[0, -10.8, 0]} rad={5.0} c="#F97316" e="#FB923C" ei={1.3} rough={0.35} />
+      <Ball p={[0, -10.0, 0]} rad={3.0} c="#FDBA74" e="#FDE68A" ei={1.6} rough={0.3} />
 
       {fx?.map((f) => (
         <ScienceFxMesh key={f.id} fx={f} />

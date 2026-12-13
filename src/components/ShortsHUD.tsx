@@ -8,7 +8,7 @@ import { kitForActor, scaleForActor } from '../characters/look';
 // Head-top height in studs, for the bubble anchor above the speaker.
 // Kit characters (BoltBoy) are ~7 studs; R6 presets are ~5.9. These are the
 // head-top heights (measured from the renders), not the total heights.
-const HEAD_HEIGHT: Record<string, number> = { boltboy: 6.6, casualman: 6.6, wingedboy: 6.6, classicnoob: 6.6 };
+const HEAD_HEIGHT: Record<string, number> = { boltboy: 6.6, casualman: 6.6, wingedboy: 6.6, classicnoob: 6.6, cat: 2.35, dog: 2.9, bird: 1.95, trex: 4.9 };
 const DEFAULT_HEAD_HEIGHT = 5.6;
 const BUBBLE_LIFT = 0.6; // studs above the head top
 const MAX_BUBBLE_WIDTH = 520;
