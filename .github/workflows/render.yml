@@ -1,0 +1,217 @@
+# GitHub Actions parallel render — any story with a committed fixture.
+#
+# Renders a Short in ~10 parallel shards on public-repo runners
+# (ubuntu-latest: 4 vCPU / 16 GB, free minutes), then stitches the
+# segments and muxes the fixture soundtrack. Generalised 2026-12-14
+# from the no_friction render test (1,434 frames, ~30 min wall clock).
+#
+# To render a story:
+#   1. Commit tests/fixtures/<slug>/currentStory.ts + soundtrack.wav
+#      (the loaded story + real narration audio; see the no_friction
+#      fixture README for how currentStory.ts is generated).
+#   2. Dispatch this workflow with story=<slug> and frames=<the
+#      story's durationInFrames>. The final MP4 lands as the
+#      <slug>-actions artifact (kept 7 days).
+#
+# How it works:
+#   prepare — computes the shard matrix (frame ranges) from inputs.
+#   bundle  — checkout, npm ci, load the fixture story, build the
+#             Remotion bundle ONCE, upload it as an artifact.
+#   render  — shards in parallel. Each downloads the shared bundle
+#             and renders one frame range to a segment MP4 (video
+#             only), writing JPEG stills (--image-format jpeg
+#             --jpeg-quality 90).
+#   stitch  — downloads the segments, concatenates them with ffmpeg
+#             (no re-encode), muxes the fixture soundtrack once, and
+#             verifies exact frame count / duration / audio present.
+#
+# Notes:
+# - Shards pass --bundle so they reuse the prebuilt bundle instead of
+#   bundling concurrently (parallel bundling into one dir corrupts it).
+# - There is no GPU on Actions runners: Chromium runs on SwiftShader.
+#   Each shard also pays a cold start (npm ci + Chrome download).
+# - Artifacts are kept 1 day (segments + bundle) / 7 days (final video).
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Story slug (fixture dir under tests/fixtures/)"
+        required: true
+        default: "no_friction"
+      frames:
+        description: "Total frames (the story's durationInFrames)"
+        required: true
+        type: number
+        default: 1434
+      shards:
+        description: "Parallel render shards"
+        required: false
+        type: number
+        default: 10
+
+permissions:
+  contents: read
+  actions: write
+
+# One render per story at a time; different stories run in parallel.
+concurrency:
+  group: render-${{ inputs.story }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: compute shard matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - id: matrix
+        env:
+          FRAMES: ${{ inputs.frames }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          frames, shards = int(os.environ["FRAMES"]), int(os.environ["SHARDS"])
+          shards = max(1, min(shards, frames))
+          base, extra = divmod(frames, shards)
+          include, start = [], 0
+          for i in range(shards):
+              size = base + (1 if i < extra else 0)
+              include.append({"shard": f"{i+1:02d}", "start": start, "end": start + size - 1})
+              start += size
+          assert start == frames, (start, frames)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matrix=" + json.dumps({"include": include}) + "\n")
+          print(include)
+          EOF
+
+  bundle:
+    name: bundle once
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Load the fixture story
+        run: cp tests/fixtures/${{ inputs.story }}/currentStory.ts src/story/currentStory.ts
+      - name: Build the shared bundle
+        run: |
+          start=$(date +%s)
+          node scripts/render.mjs bundle --out-dir out/bundle-shared --port 3050
+          echo "bundle_seconds=$(( $(date +%s) - start ))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-shared
+          path: out/bundle-shared
+          retention-days: 1
+
+  render:
+    name: shard ${{ matrix.shard }} (${{ matrix.start }}-${{ matrix.end }})
+    needs: [prepare, bundle]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install ffmpeg (not on the stock runner image; render.mjs assembles with it)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Load the fixture story
+        run: cp tests/fixtures/${{ inputs.story }}/currentStory.ts src/story/currentStory.ts
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle-shared
+          path: out/bundle-shared
+      - name: Render shard
+        run: |
+          start=$(date +%s)
+          node scripts/render.mjs story ${{ inputs.story }} \
+            --start ${{ matrix.start }} --end ${{ matrix.end }} \
+            --out segment-${{ matrix.shard }}.mp4 \
+            --image-format jpeg --jpeg-quality 90 \
+            --no-audio --bundle out/bundle-shared --port 3050
+          echo "shard_seconds=$(( $(date +%s) - start ))"
+      - name: Report stills disk usage
+        run: |
+          dir="out/stills/${{ inputs.story }}"
+          count=$(ls "$dir" | wc -l)
+          bytes=$(du -sb "$dir" | cut -f1)
+          echo "stills_dir=$dir"
+          echo "stills_count=$count"
+          echo "stills_bytes_total=$bytes"
+          echo "still_bytes_avg=$(( bytes / count ))"
+      - name: Verify segment
+        run: |
+          ffprobe -v error -count_frames \
+            -show_entries stream=nb_read_frames,width,height,r_frame_rate \
+            -show_entries format=duration \
+            -of default=noprint_wrappers=1 segment-${{ matrix.shard }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.shard }}
+          path: segment-${{ matrix.shard }}.mp4
+          retention-days: 1
+
+  stitch:
+    name: stitch + verify
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg (concat + mux + ffprobe need it)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segment-*
+          merge-multiple: true
+          path: segments
+      - name: Concatenate segments and mux the soundtrack
+        run: |
+          ls segments/
+          for f in $(ls segments/segment-*.mp4 | sort); do echo "file '$f'"; done > concat.txt
+          cat concat.txt
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy video-only.mp4
+          ffmpeg -y -i video-only.mp4 -i tests/fixtures/${{ inputs.story }}/soundtrack.wav \
+            -c:v copy -c:a aac -b:a 192k ${{ inputs.story }}-actions.mp4
+      - name: Verify the stitched video
+        env:
+          FRAMES: ${{ inputs.frames }}
+          STORY: ${{ inputs.story }}
+        run: |
+          # NB: -of csv=p=0 appends a trailing comma when the video stream
+          # carries ICC side data (JPEG stills embed ICC profiles) — the
+          # default= writer with cut is immune (a test run failed on "1434,").
+          frames=$(ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames -of default=noprint_wrappers=1 "$STORY-actions.mp4" | cut -d= -f2)
+          duration=$(ffprobe -v error -show_entries format=duration \
+            -of default=noprint_wrappers=1 "$STORY-actions.mp4" | cut -d= -f2)
+          audio=$(ffprobe -v error -select_streams a:0 \
+            -show_entries stream=codec_type -of default=noprint_wrappers=1 "$STORY-actions.mp4" | cut -d= -f2)
+          echo "frames=$frames duration=$duration audio=$audio"
+          test "$frames" = "$FRAMES" || { echo "FAIL: expected $FRAMES frames, got $frames"; exit 1; }
+          test "$audio" = "audio" || { echo "FAIL: no audio stream"; exit 1; }
+          python3 -c "import os,sys; d=float('$duration'); e=int(os.environ['FRAMES'])/30; sys.exit(0 if abs(d-e) < 0.15 else 1)" \
+            || { echo "FAIL: expected duration ~$FRAMES/30s, got $duration"; exit 1; }
+          echo "OK: $frames frames, ${duration}s, audio present"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.story }}-actions
+          path: ${{ inputs.story }}-actions.mp4
+          retention-days: 7

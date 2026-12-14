@@ -1,6 +1,6 @@
 # no_friction test fixture
 
-Used by `.github/workflows/render-test.yml` to render the no_friction Short
+Used by `.github/workflows/render.yml` to render the no_friction Short
 ("The Day Friction Disappeared", 1,434 frames, 47.80 s) on GitHub Actions
 and compare it against the v4 ground truth.
 
