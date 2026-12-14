@@ -63,8 +63,17 @@ function verifyLoadedStory(slug) {
     return;
   }
   const current = fs.readFileSync(path.join(REPO_ROOT, 'src', 'story', 'currentStory.ts'), 'utf8');
-  const loadedTitle = /title:\s*['"]([^'"]+)['"]/.exec(current)?.[1];
-  const wantTitle = /^TITLE\s*=\s*['"]([^'"]+)['"]/m.exec(fs.readFileSync(storyFile, 'utf8'))?.[1];
+  // Quoted-string match that tolerates apostrophes inside double quotes
+  // (e.g. "WHY THIS TOWN'S SPACE PROGRAM COSTS $0") and backslash escapes.
+  const quoted = (re, text) => {
+    const m = re.exec(text);
+    return m ? m[1].replace(/\\(.)/g, '$1') : undefined;
+  };
+  const loadedTitle = quoted(/title:\s*"((?:[^"\\]|\\.)*)"/, current)
+    ?? quoted(/title:\s*'((?:[^'\\]|\\.)*)'/, current);
+  const storyText = fs.readFileSync(storyFile, 'utf8');
+  const wantTitle = quoted(/^TITLE\s*=\s*"((?:[^"\\]|\\.)*)"/m, storyText)
+    ?? quoted(/^TITLE\s*=\s*'((?:[^'\\]|\\.)*)'/m, storyText);
   if (loadedTitle && wantTitle && loadedTitle !== wantTitle) {
     console.error(
       `Story mismatch: loaded currentStory.ts is "${loadedTitle}" but stories/${slug}.py is "${wantTitle}". ` +
