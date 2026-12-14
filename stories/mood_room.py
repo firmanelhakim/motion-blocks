@@ -135,12 +135,14 @@ def scenes(T):
 
     WING_P = [0, 0, 1.0]
     CELL_P = [0, 0, -0.4]
-    GUARD_L = [-4.2, 0, 1.8]
-    GUARD_R = [4.2, 0, 1.8]
-    MIS_GUARD_L = [-3.7, 0, 4.8]
+    # Fix round 3 (v4): guards pulled in / stepped back so outer arms stay
+    # whole in frame in miserable (f600-720), joy and ballroom (f840-1020).
+    GUARD_L = [-3.8, 0, 2.4]
+    GUARD_R = [3.8, 0, 2.4]
+    MIS_GUARD_L = [-3.7, 0, 4.8]  # original: clear of the cell-wall boxes
     MIS_GUARD_R = [3.7, 0, 4.8]
-    HALL_GUARD_L = [-4.4, 0, -0.8]
-    HALL_GUARD_R = [4.4, 0, -0.8]
+    HALL_GUARD_L = [-4.1, 0, -1.0]
+    HALL_GUARD_R = [4.1, 0, -1.0]
     HOOK_CAM = lambda a, b: static_shot(a, b, [0, 6.4, 18], [0, 3.7, 0.5], 56)
     scenes = []
 
@@ -271,8 +273,8 @@ def scenes(T):
         "id": "miserable", "location": "bedroom", "variant": "white",
         "startFrame": S5, "endFrame": S6,
         "cameraShots": cover(S5, S6, [
-            lambda a, b: W(a, b, dist=24, h=8.1, ty=4.1, fov=58),
-            lambda a, b: W(a, b, dist=23, h=7.8, ty=4.0, fov=57),
+            lambda a, b: W(a, b, dist=27, h=8.8, ty=4.6, fov=58),
+            lambda a, b: W(a, b, dist=26, h=8.5, ty=4.5, fov=57),
         ]),
         "fx": walls("miswall", [(S5, -3.3), (S6, -3.1)], [(S5, 3.3), (S6, 3.1)],
                     color="#D1D5DB")
@@ -297,8 +299,8 @@ def scenes(T):
         "id": "joy", "location": "bedroom", "variant": "white",
         "startFrame": S6, "endFrame": S7,
         "cameraShots": cover(S6, S7, [
-            lambda a, b: W(a, b, dist=24, h=8.1, ty=4.1, fov=58),
-            lambda a, b: W(a, b, dist=23, h=7.8, ty=4.0, fov=57),
+            lambda a, b: W(a, b, dist=25.5, h=8.4, ty=4.2, fov=58),
+            lambda a, b: W(a, b, dist=24.5, h=8.1, ty=4.1, fov=57),
         ]),
         "fx": walls("joywall",
                     [(S6, -3.1), (B["b8"], -5.0), (S7, -8.2)],
@@ -403,8 +405,8 @@ def scenes(T):
         "id": "ballroom", "location": "studio", "variant": "white",
         "startFrame": S7, "endFrame": S7B,
         "cameraShots": cover(S7, S7B, [
-            lambda a, b: W(a, b, dist=21.5, h=7.4, ty=4.4, fov=57),
-            lambda a, b: W(a, b, dist=20.5, h=7.1, ty=4.3, fov=56),
+            lambda a, b: W(a, b, dist=24, h=7.9, ty=4.7, fov=58),
+            lambda a, b: W(a, b, dist=23, h=7.6, ty=4.6, fov=57),
         ]),
         "fx": hall,
         "characters": {

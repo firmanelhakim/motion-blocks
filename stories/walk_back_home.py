@@ -502,7 +502,7 @@ def scenes(T):
         "characters": {
             "woman": [kf(S5, [-2.8, 0, 1.2], 0.45, "point", "deadpan", bubble="Poor things."),
                       kf(B["b7"], [-2.8, 0, 1.2], 0.45, "point", "shocked",
-                         bubble="LOST CAT", bubble_anchor=[5.0, 4.35, 2.05]),
+                         bubble="LOST CAT"),
                       kf(S6, [-2.8, 0, 1.2], 0.45, "idle", "smile")],
         },
     })

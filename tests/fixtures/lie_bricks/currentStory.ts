@@ -111,7 +111,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 0,
         position: [-3.8, 0.0, 2.2],
         rotationY: 0.3,
-        anim: 'wave',
+        anim: 'idle',
         expression: 'grin',
         chatBubble: 'I\'m fine!',
       }, {
@@ -482,36 +482,36 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 256,
       endFrame: 335,
-      fromPos: [0, 7.6, 30],
-      toPos: [0, 7.2, 28.5],
-      fromTarget: [0, 3.3, 0],
-      toTarget: [0, 3.3, 0],
+      fromPos: [0, 5.6, 24],
+      toPos: [0, 5.2, 22.5],
+      fromTarget: [0, 2.7, 0],
+      toTarget: [0, 2.7, 0],
       fov: 56,
     }],
     characters: {
       honest: [{
         frame: 256,
-        position: [-2.3, 0.28, 2.4],
+        position: [-2.3, 0.28, 3.4],
         rotationY: 0.25,
         anim: 'sit',
         expression: 'deadpan',
         chatBubble: 'No lies. No roof.',
       }, {
         frame: 335,
-        position: [-2.3, 0.28, 2.4],
+        position: [-2.3, 0.28, 3.4],
         rotationY: 0.25,
         anim: 'sit',
         expression: 'deadpan',
       }],
       kid: [{
         frame: 256,
-        position: [2.3, 0.28, 2.4],
+        position: [2.3, 0.28, 3.4],
         rotationY: -0.25,
         anim: 'sit',
         expression: 'shocked',
       }, {
         frame: 335,
-        position: [2.3, 0.28, 2.4],
+        position: [2.3, 0.28, 3.4],
         rotationY: -0.25,
         anim: 'sit',
         expression: 'shocked',
@@ -520,26 +520,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
     fx: [{
       id: 'grass',
       shape: 'box',
-      size: [26, 0.2, 32],
+      size: [26, 0.2, 18],
       color: '#22C55E',
       keyframes: [{
         frame: 256,
-        position: [0, 0.06, 6.0],
+        position: [0, 0.06, -1.0],
       }, {
         frame: 335,
-        position: [0, 0.06, 6.0],
-      }],
-    }, {
-      id: 'grass-dark',
-      shape: 'box',
-      size: [26, 0.06, 14],
-      color: '#16A34A',
-      keyframes: [{
-        frame: 256,
-        position: [0, 0.17, 11.0],
-      }, {
-        frame: 335,
-        position: [0, 0.17, 11.0],
+        position: [0, 0.06, -1.0],
       }],
     }, {
       id: 'dirt-path',
@@ -548,10 +536,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#D6A05A',
       keyframes: [{
         frame: 256,
-        position: [0, 0.18, 4.2],
+        position: [0, 0.18, 3.4],
       }, {
         frame: 335,
-        position: [0, 0.18, 4.2],
+        position: [0, 0.18, 3.4],
       }],
     }, {
       id: 'tent1-l',
@@ -1903,14 +1891,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 892,
         position: [-3.8, 0.0, 2.2],
         rotationY: 0.3,
-        anim: 'wave',
+        anim: 'idle',
         expression: 'grin',
         chatBubble: 'I\'m fine!',
       }, {
         frame: 1008,
         position: [-3.8, 0.0, 2.2],
         rotationY: 0.3,
-        anim: 'wave',
+        anim: 'idle',
         expression: 'grin',
       }],
       kid: [{

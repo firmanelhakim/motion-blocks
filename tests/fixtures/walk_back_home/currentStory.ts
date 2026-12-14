@@ -4504,7 +4504,6 @@ export const CURRENT_STORY: MotionBlocksStory = {
         anim: 'point',
         expression: 'shocked',
         chatBubble: 'LOST CAT',
-        bubbleAnchor: [5.0, 4.35, 2.05],
       }, {
         frame: 629,
         position: [-2.8, 0.0, 1.2],

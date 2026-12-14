@@ -152,7 +152,7 @@ def scenes(T):
             "id": "hook", "location": "house", "variant": "yellow", "startFrame": 0, "endFrame": S2,
             "cameraShots": cover(0, S2, [lambda a, b: cam(a, b, 0, 18, 3.4, static=True, hi=11.5)]),
             "characters": {
-                "mayor": [kf(0, [-3.8, 0, 2.2], 0.3, "wave", "grin", bubble="I'm fine!"),
+                "mayor": [kf(0, [-3.8, 0, 2.2], 0.3, "idle", "grin", bubble="I'm fine!"),
                           kf(S2, [-3.8, 0, 2.2], 0.3, "celebrate", "laugh")],
                 "kid": hold(0, S2, [5.2, 0, 2.2], -0.5, "point", "shocked"),
             },
@@ -173,18 +173,16 @@ def scenes(T):
             # mum + kid sitting whole-body at the entrances
             "id": "tents", "location": "crossroads",
             "startFrame": S3, "endFrame": S4,
-            "cameraShots": cover(S3, S4, [lambda a, b: cam(a, b, 0, 21, 3.3, hi=7.4)]),
+            "cameraShots": cover(S3, S4, [lambda a, b: cam(a, b, 0, 15, 2.7, hi=5.4)]),
             "characters": {
-                "honest": [kf(S3, [-2.3, 0.28, 2.4], 0.25, "sit", "deadpan",
+                "honest": [kf(S3, [-2.3, 0.28, 3.4], 0.25, "sit", "deadpan",
                               bubble="No lies. No roof."),
-                           kf(S4, [-2.3, 0.28, 2.4], 0.25, "sit", "deadpan")],
-                "kid": hold(S3, S4, [2.3, 0.28, 2.4], -0.25, "sit", "shocked"),
+                           kf(S4, [-2.3, 0.28, 3.4], 0.25, "sit", "deadpan")],
+                "kid": hold(S3, S4, [2.3, 0.28, 3.4], -0.25, "sit", "shocked"),
             },
-            "fx": [brick("grass", S3, S4, [0, 0.06, 6.0], size=(26, 0.2, 32),
+            "fx": [brick("grass", S3, S4, [0, 0.06, -1.0], size=(26, 0.2, 18),
                          color="#22C55E"),
-                   brick("grass-dark", S3, S4, [0, 0.17, 11.0], size=(26, 0.06, 14),
-                         color="#16A34A"),
-                   brick("dirt-path", S3, S4, [0, 0.18, 4.2], size=(2.4, 0.06, 9),
+                   brick("dirt-path", S3, S4, [0, 0.18, 3.4], size=(2.4, 0.06, 9),
                          color="#D6A05A")]
                   + tent(S3, S4, -4.3, -2.2, "#F97316", "tent1")
                   + tent(S3, S4, 4.3, -2.2, "#0EA5E9", "tent2"),
@@ -257,13 +255,15 @@ def scenes(T):
             "fx": tower(S8, S9, x=3.9, z=0.2, levels=10, collapse=True),
         },
         {   # LOOP mirrors frame 0 exactly: single foundation brick,
-            # mayor mid-wave with "I'm fine!", kid pointing, same static
+            # mayor idle (2.8s cycle divides 33.6s, so f1007 phase = f0;
+            # wave is a one-shot ending arm-up and snapped at the seam)
+            # with "I'm fine!", kid pointing, same static
             # camera -- growth then replays from the hook, no seam pop
             "id": "loop", "location": "house", "variant": "yellow", "startFrame": S9, "endFrame": END,
             "cameraShots": cover(S9, END, [lambda a, b: cam(a, b, 0, 18, 3.4, static=True, hi=11.5)]),
             "characters": {
-                "mayor": [kf(S9, [-3.8, 0, 2.2], 0.3, "wave", "grin", bubble="I'm fine!"),
-                          kf(END, [-3.8, 0, 2.2], 0.3, "wave", "grin")],
+                "mayor": [kf(S9, [-3.8, 0, 2.2], 0.3, "idle", "grin", bubble="I'm fine!"),
+                          kf(END, [-3.8, 0, 2.2], 0.3, "idle", "grin")],
                 "kid": hold(S9, END, [5.2, 0, 2.2], -0.5, "point", "shocked"),
             },
             "fx": tower(S9, END, x=1.4, z=0.8, levels=1),
