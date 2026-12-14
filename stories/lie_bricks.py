@@ -64,20 +64,41 @@ def brick(fid, a, b, pos, size=(3.2, 1.1, 2.2), color=BRICK, pos2=None, kfs=None
 
 
 def tent(a, b, x, z, color, tag):
-    """A-frame tent: two leaning slabs + dark doorway + ridge pole + pegs."""
-    import math
-    ang = 0.72
+    """Big readable A-frame tent: two leaning canvas slabs, front gable
+    triangles (rotated slabs), dark doorway with a lighter flap, ridge
+    pole, ground mat, sleeping bag and lantern at the entrance."""
+    ang = 0.78
     return [
-        brick(f"{tag}-l", a, b, [x - 1.02, 1.18, z], size=(3.1, 0.18, 3.4),
+        brick(f"{tag}-l", a, b, [x - 1.72, 1.95, z], size=(5.3, 0.26, 5.6),
               color=color, rotation=[0, 0, ang]),
-        brick(f"{tag}-r", a, b, [x + 1.02, 1.18, z], size=(3.1, 0.18, 3.4),
+        brick(f"{tag}-r", a, b, [x + 1.72, 1.95, z], size=(5.3, 0.26, 5.6),
               color=color, rotation=[0, 0, -ang]),
-        brick(f"{tag}-door", a, b, [x, 0.85, z + 1.72], size=(1.15, 1.7, 0.14),
-              color="#1F2937"),
-        brick(f"{tag}-ridge", a, b, [x, 2.42, z], size=(0.22, 0.22, 3.7),
+        # front gable infill either side of the doorway
+        brick(f"{tag}-gable-l", a, b, [x - 1.9, 1.35, z + 2.78], size=(3.3, 0.2, 0.2),
+              color=color, rotation=[0, 0, ang]),
+        brick(f"{tag}-gable-r", a, b, [x + 1.9, 1.35, z + 2.78], size=(3.3, 0.2, 0.2),
+              color=color, rotation=[0, 0, -ang]),
+        brick(f"{tag}-back", a, b, [x, 1.6, z - 2.75], size=(4.4, 3.2, 0.2),
+              color=color),
+        # dark doorway + rolled flap
+        brick(f"{tag}-door", a, b, [x, 1.32, z + 2.82], size=(2.0, 2.65, 0.2),
+              color="#111827"),
+        brick(f"{tag}-flap", a, b, [x + 1.25, 1.45, z + 2.95], size=(0.7, 2.45, 0.14),
+              color="#F8FAFC", rotation=[0, -0.35, 0.08]),
+        brick(f"{tag}-ridge", a, b, [x, 3.98, z], size=(0.32, 0.32, 6.2),
               color="#78350F"),
-        brick(f"{tag}-mat", a, b, [x, 0.07, z + 2.15], size=(2.6, 0.12, 1.1),
+        brick(f"{tag}-mat", a, b, [x, 0.23, z + 3.7], size=(4.3, 0.14, 2.0),
               color="#065F46"),
+        # sleeping bag rolled out at the entrance + lantern
+        brick(f"{tag}-bag", a, b, [x - 1.5, 0.44, z + 3.85], size=(1.25, 0.42, 2.9),
+              color="#7C3AED"),
+        brick(f"{tag}-lantern", a, b, [x + 2.0, 0.58, z + 3.9], size=(0.5, 0.72, 0.5),
+              color="#FEF9C3", emissive="#FDE047"),
+        # guy ropes to pegs
+        brick(f"{tag}-rope-l", a, b, [x - 3.7, 0.95, z + 2.0], size=(2.8, 0.1, 0.1),
+              color="#F8FAFC", rotation=[0, 0.5, 0.62]),
+        brick(f"{tag}-rope-r", a, b, [x + 3.7, 0.95, z + 2.0], size=(2.8, 0.1, 0.1),
+              color="#F8FAFC", rotation=[0, -0.5, -0.62]),
     ]
 
 
@@ -141,30 +162,39 @@ def scenes(T):
             "id": "tower", "location": "crossroads", "startFrame": S2, "endFrame": S3,
             "cameraShots": cover(S2, S3, [lambda a, b: cam(a, b, 0, 21, 5.0)]),
             "characters": {
-                "mayor": [kf(S2, [-1.6, 0, 0.6], 0.3, "celebrate", "cool", bubble="Tallest!"),
-                          kf(S3, [-1.6, 0, 0.6], 0.3, "celebrate", "cool")],
-                "reporter": hold(S2, S3, [-5.9, 0, 2.6], 0.5, "point", "shocked"),
+                "mayor": [kf(S2, [-0.9, 0, 0.6], 0.3, "celebrate", "cool", bubble="Tallest!"),
+                          kf(S3, [-0.9, 0, 0.6], 0.3, "celebrate", "cool")],
+                "reporter": hold(S2, S3, [-5.2, 0, 2.6], 0.5, "point", "shocked"),
             },
             "fx": tower(S2, S3, x=3.9, z=0.2, levels=11),
         },
-        {   # honest tents: A-frame tents on the house lawn, whole in frame
-            "id": "tents", "location": "house", "variant": "yellow",
+        {   # honest tents: NO house/roof behind them -- two big A-frame
+            # tents on a grass field that fills the frame bottom, honest
+            # mum + kid sitting whole-body at the entrances
+            "id": "tents", "location": "crossroads",
             "startFrame": S3, "endFrame": S4,
-            "cameraShots": cover(S3, S4, [lambda a, b: cam(a, b, 0, 20, 3.0, hi=11.5)]),
+            "cameraShots": cover(S3, S4, [lambda a, b: cam(a, b, 0, 21, 3.3, hi=7.4)]),
             "characters": {
-                "honest": [kf(S3, [-1.4, 0, 3.6], 0.3, "idle", "deadpan", bubble="No lies. No roof."),
-                           kf(S4, [-1.4, 0, 3.6], 0.3, "idle", "deadpan")],
-                "kid": hold(S3, S4, [3.2, 0, 3.6], -0.3, "idle", "shocked"),
+                "honest": [kf(S3, [-2.3, 0.28, 2.4], 0.25, "sit", "deadpan",
+                              bubble="No lies. No roof."),
+                           kf(S4, [-2.3, 0.28, 2.4], 0.25, "sit", "deadpan")],
+                "kid": hold(S3, S4, [2.3, 0.28, 2.4], -0.25, "sit", "shocked"),
             },
-            "fx": tent(S3, S4, -4.6, 2.6, "#F97316", "tent1")
-                  + tent(S3, S4, 5.2, 2.6, "#0EA5E9", "tent2"),
+            "fx": [brick("grass", S3, S4, [0, 0.06, 6.0], size=(26, 0.2, 32),
+                         color="#22C55E"),
+                   brick("grass-dark", S3, S4, [0, 0.17, 11.0], size=(26, 0.06, 14),
+                         color="#16A34A"),
+                   brick("dirt-path", S3, S4, [0, 0.18, 4.2], size=(2.4, 0.06, 9),
+                         color="#D6A05A")]
+                  + tent(S3, S4, -4.3, -2.2, "#F97316", "tent1")
+                  + tent(S3, S4, 4.3, -2.2, "#0EA5E9", "tent2"),
         },
         {   # agent hires liar, mansion bricks grow whole in frame
             "id": "agent", "location": "crossroads", "startFrame": S4, "endFrame": S5,
             "cameraShots": cover(S4, S5, [lambda a, b: cam(a, b, 0, 19, 4.6)]),
             "characters": {
-                "agent": [kf(S4, [-3.9, 0, 3.8], 0.5, "point", "smile", bubble="Lie faster!"),
-                          kf(S5, [-3.9, 0, 3.8], 0.5, "celebrate", "laugh")],
+                "agent": [kf(S4, [-3.35, 0, 3.8], 0.5, "point", "smile", bubble="Lie faster!"),
+                          kf(S5, [-3.35, 0, 3.8], 0.5, "celebrate", "laugh")],
                 "liar": [kf(S4, [0.9, 0, 1.4], 0, "dance", "cool"),
                          kf(S5, [0.9, 0, 1.4], 0, "dance", "cool")],
             },
@@ -174,9 +204,9 @@ def scenes(T):
             "id": "sway", "location": "crossroads", "startFrame": S5, "endFrame": S6,
             "cameraShots": cover(S5, S6, [lambda a, b: cam(a, b, 0, 21, 5.0)]),
             "characters": {
-                "mayor": hold(S5, S6, [-1.6, 0, 0.6], 0.3, "idle", "cool"),
-                "reporter": [kf(S5, [-5.9, 0, 2.6], 0.5, "point", "panic", bubble="It'll fall!"),
-                             kf(S6, [-5.9, 0, 2.6], 0.5, "point", "panic")],
+                "mayor": hold(S5, S6, [-0.9, 0, 0.6], 0.3, "idle", "cool"),
+                "reporter": [kf(S5, [-5.2, 0, 2.6], 0.5, "point", "panic", bubble="It'll fall!"),
+                             kf(S6, [-5.2, 0, 2.6], 0.5, "point", "panic")],
             },
             "fx": tower(S5, S6, x=3.9, z=0.2, levels=11, sway=True),
         },
@@ -205,8 +235,8 @@ def scenes(T):
             "id": "foundation", "location": "crossroads", "startFrame": S7, "endFrame": S8,
             "cameraShots": cover(S7, S8, [lambda a, b: cam(a, b, 0, 20, 4.6)]),
             "characters": {
-                "mayor": hold(S7, S8, [-1.6, 0, 0.6], 0.3, "idle", "panic"),
-                "reporter": hold(S7, S8, [-5.9, 0, 2.6], 0.5, "point", "shocked"),
+                "mayor": hold(S7, S8, [-0.9, 0, 0.6], 0.3, "idle", "panic"),
+                "reporter": hold(S7, S8, [-5.2, 0, 2.6], 0.5, "point", "shocked"),
             },
             "fx": [
                 {"id": "first-brick", "shape": "box", "size": [3.2, 1.1, 2.2],
@@ -220,20 +250,22 @@ def scenes(T):
             "id": "collapse", "location": "crossroads", "startFrame": S8, "endFrame": S9,
             "cameraShots": cover(S8, S9, [lambda a, b: cam(a, b, 0, 20, 3.8)]),
             "characters": {
-                "mayor": [kf(S8, [-1.6, 0, 0.6], 0.3, "jump", "panic", bubble="Oh no."),
-                          kf(S9, [-1.6, 0, 0.6], 0.3, "idle", "shocked")],
-                "reporter": hold(S8, S9, [-5.9, 0, 2.6], 0.5, "jump", "shocked"),
+                "mayor": [kf(S8, [-0.9, 0, 0.6], 0.3, "jump", "panic", bubble="Oh no."),
+                          kf(S9, [-0.9, 0, 0.6], 0.3, "idle", "shocked")],
+                "reporter": hold(S8, S9, [-5.2, 0, 2.6], 0.5, "jump", "shocked"),
             },
             "fx": tower(S8, S9, x=3.9, z=0.2, levels=10, collapse=True),
         },
-        {   # LOOP mirror hook
+        {   # LOOP mirrors frame 0 exactly: single foundation brick,
+            # mayor mid-wave with "I'm fine!", kid pointing, same static
+            # camera -- growth then replays from the hook, no seam pop
             "id": "loop", "location": "house", "variant": "yellow", "startFrame": S9, "endFrame": END,
             "cameraShots": cover(S9, END, [lambda a, b: cam(a, b, 0, 18, 3.4, static=True, hi=11.5)]),
             "characters": {
                 "mayor": [kf(S9, [-3.8, 0, 2.2], 0.3, "wave", "grin", bubble="I'm fine!"),
-                          kf(END, [-3.8, 0, 2.2], 0.3, "celebrate", "laugh")],
+                          kf(END, [-3.8, 0, 2.2], 0.3, "wave", "grin")],
                 "kid": hold(S9, END, [5.2, 0, 2.2], -0.5, "point", "shocked"),
             },
-            "fx": tower(S9, END, x=1.4, z=0.8, levels=9, grow=True),
+            "fx": tower(S9, END, x=1.4, z=0.8, levels=1),
         },
     ]

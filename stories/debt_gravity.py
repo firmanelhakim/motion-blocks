@@ -45,17 +45,83 @@ CAST = {
 }
 
 
-def box(fid, a, b, pos, size, color, pos2=None, opacity=None):
+def box(fid, a, b, pos, size, color, pos2=None, opacity=None, rotation=None, kfs=None):
     d = {"id": fid, "shape": "box", "size": size, "color": color,
-         "keyframes": [{"frame": a, "position": pos},
-                       {"frame": b, "position": pos2 or pos}]}
+         "keyframes": kfs or [{"frame": a, "position": pos},
+                              {"frame": b, "position": pos2 or pos}]}
     if opacity is not None:
         d["opacity"] = opacity
+    if rotation:
+        d["rotation"] = rotation
     return d
 
 
-def cam(a, b, cx=0, dist=19, ty=3.4):
+def pavement_crack_fx(a, b, mx=-3.4, mz=0.5):
+    """Light sidewalk slab (top at y=0) with joints + curb, and a jagged
+    multi-segment crack star radiating from the mayor's shoes. The inner
+    star is already visible at frame a; outer segments pop up in the first
+    ~1.2 s so the crack visibly grows under his step."""
+    import math
+    fx = [box("sidewalk", a, b, [0, 0.06, 0.8], [19, 0.2, 7.5], "#E5E7EB"),
+          box("curb", a, b, [0, 0.08, 4.75], [19, 0.4, 0.5], "#6B7280"),
+          box("grass-strip", a, b, [0, 0.08, -3.7], [19, 0.16, 1.7], "#4ADE80")]
+    for i, x in enumerate([-6.5, -2.2, 2.2, 6.5]):
+        fx.append(box(f"joint{i}", a, b, [x, 0.18, 0.8], [0.16, 0.05, 7.5], "#9CA3AF"))
+    fx.append(box("joint-h", a, b, [0, 0.18, 2.9], [19, 0.05, 0.16], "#9CA3AF"))
+    # (angle_deg, radial_distance, length, width, yaw_jitter, lateral_offset)
+    segs = []
+    for ang in (5, 55, 95, 150, 185, 235, 275, 325):
+        segs.append((ang, 0.95, 1.9, 0.46, 0.06, 0.0))          # inner, up at a
+        segs.append((ang + 9, 2.35, 1.7, 0.34, -0.14, 0.18))    # mid, grows
+        segs.append((ang - 7, 3.65, 1.55, 0.24, 0.18, -0.15))   # outer, grows
+    # a few short branch cracks off the main arms
+    segs += [(30, 2.8, 1.2, 0.22, 0.7, 0.5), (120, 2.9, 1.2, 0.22, -0.7, 0.45),
+             (210, 2.8, 1.2, 0.22, 0.65, -0.5), (300, 2.9, 1.2, 0.22, -0.65, -0.45)]
+    for i, (ang, dist, length, width, jit, lat) in enumerate(segs):
+        rad = math.radians(ang)
+        cx = mx + dist * math.cos(rad) - lat * math.sin(rad)
+        cz = mz + dist * math.sin(rad) + lat * math.cos(rad)
+        if i % 3 == 0 and i < 24:
+            kfs = [{"frame": a, "position": [cx, 0.22, cz]},
+                   {"frame": b, "position": [cx, 0.22, cz]}]
+        else:
+            rise = a + 8 + (i % 12) * 3
+            kfs = [{"frame": a, "position": [cx, -0.45, cz]},
+                   {"frame": rise, "position": [cx, -0.45, cz]},
+                   {"frame": rise + 4, "position": [cx, 0.22, cz]},
+                   {"frame": b, "position": [cx, 0.22, cz]}]
+        fx.append(box(f"crack{i}", a, b, [cx, 0.22, cz], [length, 0.12, width],
+                      "#111827", rotation=[0, -rad + jit, 0], kfs=kfs))
+    # dark depression right under the shoes
+    fx.append(box("crack-core", a, b, [mx, 0.2, mz], [3.1, 0.1, 2.6], "#1F2937",
+                  rotation=[0, 0.4, 0]))
+    return fx
+
+
+def cam(a, b, cx=0, dist=19, ty=3.4, static=False):
+    if static:
+        return shot(a, b, [cx, 6.2, dist + 8], [cx, 6.2, dist + 8],
+                    [cx, ty, 0], [cx, ty, 0], 54)
     return shot(a, b, [cx, 6.2, dist + 9], [cx, 5.9, dist + 7.5], [cx, ty, 0], [cx, ty, 0], 54)
+
+
+def hook_scene(sid, start, end, mayor_bubble):
+    """Hook staging, reused verbatim for the loop: static camera, mayor
+    sunk on the cracked sidewalk, kid floating with a bob that returns to
+    its start height, so the final frame matches frame 0."""
+    mid = (start + end) // 2
+    return {
+        "id": sid, "location": "crossroads", "startFrame": start, "endFrame": end,
+        "cameraShots": cover(start, end, [lambda a, b: cam(a, b, 0, 16, 2.9, static=True)]),
+        "characters": {
+            "mayor": [kf(start, [-3.4, 0.04, 0.5], 0.3, "idle", "panic", bubble=mayor_bubble),
+                      kf(end, [-3.4, 0.04, 0.5], 0.3, "idle", "panic")],
+            "kid": [kf(start, [3.4, 1.45, 0.5], -0.3, "jump", "laugh", bubble="$0"),
+                    kf(mid, [3.4, 1.8, 0.5], -0.3, "jump", "laugh"),
+                    kf(end, [3.4, 1.45, 0.5], -0.3, "jump", "laugh")],
+        },
+        "fx": pavement_crack_fx(start, end),
+    }
 
 
 def stage_fx(a, b, split=False):
@@ -84,20 +150,7 @@ def scenes(T):
     S8, S9 = B["b9"] - 1, B["b11"] - 1
     MAYOR_STAGE = [0, 1.2, 0]
     return [
-        {   # HOOK: heavy mayor cracks sidewalk, debt-free kid floats
-            "id": "hook", "location": "crossroads", "startFrame": 0, "endFrame": S2,
-            "cameraShots": cover(0, S2, [lambda a, b: cam(a, b, -0.5, 18)]),
-            "characters": {
-                "mayor": [kf(0, [-4, -0.15, 0.5], 0.3, "idle", "panic", bubble="$900,000"),
-                          kf(S2, [-4, -0.3, 0.5], 0.3, "idle", "panic")],
-                "kid": [kf(0, [3.5, 1.3, 0.5], -0.3, "jump", "laugh", bubble="$0"),
-                        kf(S2, [3.5, 1.7, 0.5], -0.3, "jump", "laugh")],
-            },
-            "fx": [box("crack1", 0, S2, [-4, 0.08, 0.5], [4.4, 0.14, 0.65], "#000000"),
-                   box("crack2", 0, S2, [-4, 0.08, 0.5], [0.65, 0.14, 3.8], "#000000"),
-                   box("crack3", 0, S2, [-2.6, 0.08, 1.6], [2.2, 0.14, 0.5], "#000000"),
-                   box("crack4", 0, S2, [-5.4, 0.08, -0.6], [2.2, 0.14, 0.5], "#000000")],
-        },
+        hook_scene("hook", 0, S2, "$900,000"),
         {   # STAKES: mayor on stage, $0, crowd
             "id": "speech", "location": "crossroads", "startFrame": S2, "endFrame": S3,
             "cameraShots": cover(S2, S3, [lambda a, b: cam(a, b, 0, 22, 3.8)]),
@@ -122,14 +175,45 @@ def scenes(T):
                    box("weight-r", S3, S4, [-1.9, 0.55, 0.5], [0.8, 0.7, 0.8], "#111827",
                        pos2=[-1.9, 0.2, 0.5])],
         },
-        {   # mortgage pins him to couch (sitting low, sunk)
+        {   # mortgage pins him FLAT into the couch: clear of the coffee
+            # table (x=-3.4), he sinks ~1.3 studs into the cushions over
+            # the beat, leaning back, cushion slabs compressing beside him
             "id": "couch", "location": "living_room", "variant": "blue", "startFrame": S4, "endFrame": S5,
-            "cameraShots": cover(S4, S5, [lambda a, b: cam(a, b, -1, 17, 3.0)]),
+            "cameraShots": cover(S4, S5, [lambda a, b: cam(a, b, -0.8, 14, 2.9)]),
             "characters": {
-                "rich": [kf(S4, [-2.5, 0.95, -2.3], 0, "sit", "panic", bubble="$400,000"),
-                         kf(S5, [-2.5, 0.75, -2.3], 0, "sit", "panic")],
-                "kid": hold(S4, S5, [3.5, 0, 1.0], -0.4, "point", "shocked"),
+                "rich": [kf(S4, [-3.4, 1.55, -4.4], 0, "sit", "panic", bubble="$400,000"),
+                         kf(S4 + 18, [-3.4, 1.45, -4.5], 0, "sit", "panic"),
+                         kf(S5 - 16, [-3.4, 0.45, -4.8], 0, "sit", "panic", rx=-0.3, rz=0.12),
+                         # flattened: arms splayed up/out, body sunk into cushions
+                         kf(S5 - 15, [-3.4, -1.05, -4.8], 0, "celebrate", "panic", rx=-0.32, rz=0.12),
+                         kf(S5, [-3.4, -1.1, -4.8], 0, "celebrate", "panic", rx=-0.34, rz=0.13)],
+                "kid": hold(S4, S5, [2.9, 0, 0.6], -0.4, "point", "shocked"),
             },
+            "fx": [
+                # seat cushion under him: starts proud, ends squashed down/out
+                box("cushion-l", S4, S5, [-4.55, 1.95, -4.9], [1.5, 0.55, 2.6], "#2563EB",
+                    kfs=[{"frame": S4, "position": [-4.55, 1.95, -4.9]},
+                         {"frame": S4 + 18, "position": [-4.55, 1.95, -4.9]},
+                         {"frame": S5, "position": [-4.85, 1.25, -4.9]}]),
+                box("cushion-r", S4, S5, [-2.25, 1.95, -4.9], [1.5, 0.55, 2.6], "#2563EB",
+                    kfs=[{"frame": S4, "position": [-2.25, 1.95, -4.9]},
+                         {"frame": S4 + 18, "position": [-2.25, 1.95, -4.9]},
+                         {"frame": S5, "position": [-1.95, 1.25, -4.9]}]),
+                # dark depression that opens under his hips as he sinks
+                box("cushion-dip", S4, S5, [-3.4, 0.6, -4.9], [2.6, 0.5, 2.7], "#172554",
+                    kfs=[{"frame": S4, "position": [-3.4, 0.6, -4.9]},
+                         {"frame": S4 + 18, "position": [-3.4, 0.6, -4.9]},
+                         {"frame": S5, "position": [-3.4, 1.35, -4.9]}]),
+                # downward pressure chevrons above him, dropping as he flattens
+                box("press1", S4, S5, [-4.3, 6.6, -4.6], [1.15, 0.32, 0.32], "#DC2626",
+                    rotation=[0, 0, -0.65],
+                    kfs=[{"frame": S4, "position": [-4.3, 7.4, -4.6]},
+                         {"frame": S5, "position": [-4.3, 5.6, -4.6]}]),
+                box("press2", S4, S5, [-2.5, 6.6, -4.6], [1.15, 0.32, 0.32], "#DC2626",
+                    rotation=[0, 0, 0.65],
+                    kfs=[{"frame": S4, "position": [-2.5, 7.4, -4.6]},
+                         {"frame": S5, "position": [-2.5, 5.6, -4.6]}]),
+            ],
         },
         {   # student loans: crawling up school steps area
             "id": "stairs", "location": "school_exterior", "startFrame": S5, "endFrame": S6,
@@ -181,18 +265,5 @@ def scenes(T):
             },
             "fx": stage_fx(S8, S9, split=True),
         },
-        {   # LOOP: mirror hook framing
-            "id": "loop", "location": "crossroads", "startFrame": S9, "endFrame": END,
-            "cameraShots": cover(S9, END, [lambda a, b: cam(a, b, -0.5, 18)]),
-            "characters": {
-                "mayor": [kf(S9, [-4, -0.15, 0.5], 0.3, "idle", "panic", bubble="-$1,000,000"),
-                          kf(END, [-4, -0.3, 0.5], 0.3, "idle", "panic")],
-                "kid": [kf(S9, [3.5, 1.3, 0.5], -0.3, "jump", "laugh", bubble="$0"),
-                        kf(END, [3.5, 1.7, 0.5], -0.3, "jump", "laugh")],
-            },
-            "fx": [box("crack1", S9, END, [-4, 0.08, 0.5], [4.4, 0.14, 0.65], "#000000"),
-                   box("crack2", S9, END, [-4, 0.08, 0.5], [0.65, 0.14, 3.8], "#000000"),
-                   box("crack3", S9, END, [-2.6, 0.08, 1.6], [2.2, 0.14, 0.5], "#000000"),
-                   box("crack4", S9, END, [-5.4, 0.08, -0.6], [2.2, 0.14, 0.5], "#000000")],
-        },
+        hook_scene("loop", S9, END, "-$1,000,000"),
     ]

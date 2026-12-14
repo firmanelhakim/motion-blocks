@@ -82,24 +82,24 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 0,
       endFrame: 62,
-      fromPos: [0.3, 6.4, 24],
-      toPos: [0.3, 6.1, 22.5],
+      fromPos: [0.3, 6.25, 23.25],
+      toPos: [0.3, 6.25, 23.25],
       fromTarget: [0.3, 3.6, 0],
       toTarget: [0.3, 3.6, 0],
       fov: 54,
     }, {
       startFrame: 62,
       endFrame: 124,
-      fromPos: [0.3, 6.4, 24],
-      toPos: [0.3, 6.1, 22.5],
+      fromPos: [0.3, 6.25, 23.25],
+      toPos: [0.3, 6.25, 23.25],
       fromTarget: [0.3, 3.6, 0],
       toTarget: [0.3, 3.6, 0],
       fov: 54,
     }, {
       startFrame: 124,
       endFrame: 186,
-      fromPos: [0.3, 6.4, 24],
-      toPos: [0.3, 6.1, 22.5],
+      fromPos: [0.3, 6.25, 23.25],
+      toPos: [0.3, 6.25, 23.25],
       fromTarget: [0.3, 3.6, 0],
       toTarget: [0.3, 3.6, 0],
       fov: 54,
@@ -107,14 +107,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
     characters: {
       thief: [{
         frame: 0,
-        position: [-2.7, 0.0, 1.4],
+        position: [-2.5, 0.0, 1.4],
         rotationY: 0.85,
         anim: 'walk',
         expression: 'panic',
         chatBubble: '3%',
       }, {
         frame: 186,
-        position: [-2.3, 0.0, 1.4],
+        position: [-2.5, 0.0, 1.4],
         rotationY: 0.85,
         anim: 'walk',
         expression: 'panic',
@@ -127,84 +127,84 @@ export const CURRENT_STORY: MotionBlocksStory = {
         expression: 'cool',
         chatBubble: '98%',
       }, {
-        frame: 12,
-        position: [8.6, 0.0, -3.2],
-        rotationY: 1.5708,
-        anim: 'sprint',
-        expression: 'cool',
-        chatBubble: '98%',
-      }, {
         frame: 13,
-        position: [-8.6, 0.0, -3.2],
+        position: [8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
-        frame: 43,
-        position: [8.6, 0.0, -3.2],
+        frame: 14,
+        position: [-8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
         frame: 44,
-        position: [-8.6, 0.0, -3.2],
+        position: [8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
-        frame: 74,
-        position: [8.6, 0.0, -3.2],
+        frame: 45,
+        position: [-8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
         frame: 75,
-        position: [-8.6, 0.0, -3.2],
+        position: [8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
-        frame: 105,
-        position: [8.6, 0.0, -3.2],
+        frame: 76,
+        position: [-8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
         frame: 106,
-        position: [-8.6, 0.0, -3.2],
+        position: [8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
-        frame: 136,
-        position: [8.6, 0.0, -3.2],
+        frame: 107,
+        position: [-8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
         frame: 137,
-        position: [-8.6, 0.0, -3.2],
-        rotationY: 1.5708,
-        anim: 'sprint',
-        expression: 'cool',
-        chatBubble: '98%',
-      }, {
-        frame: 167,
         position: [8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
+        frame: 138,
+        position: [-8.6, 0.0, -3.2],
+        rotationY: 1.5708,
+        anim: 'sprint',
+        expression: 'cool',
+        chatBubble: '98%',
+      }, {
         frame: 168,
+        position: [8.6, 0.0, -3.2],
+        rotationY: 1.5708,
+        anim: 'sprint',
+        expression: 'cool',
+        chatBubble: '98%',
+      }, {
+        frame: 169,
         position: [-8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
@@ -212,7 +212,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         chatBubble: '98%',
       }, {
         frame: 186,
-        position: [1.71, 0.0, -3.2],
+        position: [1.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
@@ -228,44 +228,44 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 0,
         position: [-0.4, 2.3, -3.2],
       }, {
-        frame: 12,
-        position: [6.6, 2.3, -3.2],
-      }, {
         frame: 13,
-        position: [-10.6, 2.3, -3.2],
-      }, {
-        frame: 43,
         position: [6.6, 2.3, -3.2],
+      }, {
+        frame: 14,
+        position: [-10.6, 2.3, -3.2],
       }, {
         frame: 44,
-        position: [-10.6, 2.3, -3.2],
-      }, {
-        frame: 74,
         position: [6.6, 2.3, -3.2],
+      }, {
+        frame: 45,
+        position: [-10.6, 2.3, -3.2],
       }, {
         frame: 75,
-        position: [-10.6, 2.3, -3.2],
-      }, {
-        frame: 105,
         position: [6.6, 2.3, -3.2],
+      }, {
+        frame: 76,
+        position: [-10.6, 2.3, -3.2],
       }, {
         frame: 106,
-        position: [-10.6, 2.3, -3.2],
-      }, {
-        frame: 136,
         position: [6.6, 2.3, -3.2],
+      }, {
+        frame: 107,
+        position: [-10.6, 2.3, -3.2],
       }, {
         frame: 137,
-        position: [-10.6, 2.3, -3.2],
-      }, {
-        frame: 167,
         position: [6.6, 2.3, -3.2],
       }, {
+        frame: 138,
+        position: [-10.6, 2.3, -3.2],
+      }, {
         frame: 168,
+        position: [6.6, 2.3, -3.2],
+      }, {
+        frame: 169,
         position: [-10.6, 2.3, -3.2],
       }, {
         frame: 186,
-        position: [-0.29, 2.3, -3.2],
+        position: [-0.4, 2.3, -3.2],
       }],
       emissive: '#E0F2FE',
       emissiveIntensity: 1.0,
@@ -278,44 +278,44 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 0,
         position: [-0.4, 3.7, -3.2],
       }, {
-        frame: 12,
-        position: [6.6, 3.7, -3.2],
-      }, {
         frame: 13,
-        position: [-10.6, 3.7, -3.2],
-      }, {
-        frame: 43,
         position: [6.6, 3.7, -3.2],
+      }, {
+        frame: 14,
+        position: [-10.6, 3.7, -3.2],
       }, {
         frame: 44,
-        position: [-10.6, 3.7, -3.2],
-      }, {
-        frame: 74,
         position: [6.6, 3.7, -3.2],
+      }, {
+        frame: 45,
+        position: [-10.6, 3.7, -3.2],
       }, {
         frame: 75,
-        position: [-10.6, 3.7, -3.2],
-      }, {
-        frame: 105,
         position: [6.6, 3.7, -3.2],
+      }, {
+        frame: 76,
+        position: [-10.6, 3.7, -3.2],
       }, {
         frame: 106,
-        position: [-10.6, 3.7, -3.2],
-      }, {
-        frame: 136,
         position: [6.6, 3.7, -3.2],
+      }, {
+        frame: 107,
+        position: [-10.6, 3.7, -3.2],
       }, {
         frame: 137,
-        position: [-10.6, 3.7, -3.2],
-      }, {
-        frame: 167,
         position: [6.6, 3.7, -3.2],
       }, {
+        frame: 138,
+        position: [-10.6, 3.7, -3.2],
+      }, {
         frame: 168,
+        position: [6.6, 3.7, -3.2],
+      }, {
+        frame: 169,
         position: [-10.6, 3.7, -3.2],
       }, {
         frame: 186,
-        position: [-0.29, 3.7, -3.2],
+        position: [-0.4, 3.7, -3.2],
       }],
       emissive: '#E0F2FE',
       emissiveIntensity: 1.0,
@@ -328,44 +328,44 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 0,
         position: [-0.4, 5.1, -3.2],
       }, {
-        frame: 12,
-        position: [6.6, 5.1, -3.2],
-      }, {
         frame: 13,
-        position: [-10.6, 5.1, -3.2],
-      }, {
-        frame: 43,
         position: [6.6, 5.1, -3.2],
+      }, {
+        frame: 14,
+        position: [-10.6, 5.1, -3.2],
       }, {
         frame: 44,
-        position: [-10.6, 5.1, -3.2],
-      }, {
-        frame: 74,
         position: [6.6, 5.1, -3.2],
+      }, {
+        frame: 45,
+        position: [-10.6, 5.1, -3.2],
       }, {
         frame: 75,
-        position: [-10.6, 5.1, -3.2],
-      }, {
-        frame: 105,
         position: [6.6, 5.1, -3.2],
+      }, {
+        frame: 76,
+        position: [-10.6, 5.1, -3.2],
       }, {
         frame: 106,
-        position: [-10.6, 5.1, -3.2],
-      }, {
-        frame: 136,
         position: [6.6, 5.1, -3.2],
+      }, {
+        frame: 107,
+        position: [-10.6, 5.1, -3.2],
       }, {
         frame: 137,
-        position: [-10.6, 5.1, -3.2],
-      }, {
-        frame: 167,
         position: [6.6, 5.1, -3.2],
       }, {
+        frame: 138,
+        position: [-10.6, 5.1, -3.2],
+      }, {
         frame: 168,
+        position: [6.6, 5.1, -3.2],
+      }, {
+        frame: 169,
         position: [-10.6, 5.1, -3.2],
       }, {
         frame: 186,
-        position: [-0.29, 5.1, -3.2],
+        position: [-0.4, 5.1, -3.2],
       }],
       emissive: '#E0F2FE',
       emissiveIntensity: 1.0,
@@ -395,43 +395,987 @@ export const CURRENT_STORY: MotionBlocksStory = {
     characters: {
       thief: [{
         frame: 186,
-        position: [-4.2, 0.0, 0.8],
+        position: [-4.0, 0.12, 0.8],
         rotationY: 0.6,
         anim: 'point',
         expression: 'cool',
         chatBubble: '1%',
       }, {
         frame: 277,
-        position: [-4.2, 0.0, 0.8],
+        position: [-4.0, 0.12, 0.8],
         rotationY: 0.6,
         anim: 'point',
         expression: 'cool',
       }],
       guard: [{
         frame: 186,
-        position: [4.8, 0.0, 0.8],
+        position: [4.3, 0.12, 0.8],
         rotationY: -0.5,
         anim: 'idle',
         expression: 'cool',
       }, {
         frame: 277,
-        position: [4.8, 0.0, 0.8],
+        position: [4.3, 0.12, 0.8],
         rotationY: -0.5,
         anim: 'idle',
         expression: 'cool',
       }],
     },
     fx: [{
+      id: 'museum-wall',
+      shape: 'box',
+      size: [26, 17.5, 0.6],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [0, 8.5, -5.6],
+      }, {
+        frame: 277,
+        position: [0, 8.5, -5.6],
+      }],
+    }, {
+      id: 'museum-wainscot',
+      shape: 'box',
+      size: [24, 3.2, 0.25],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 186,
+        position: [0, 1.6, -5.25],
+      }, {
+        frame: 277,
+        position: [0, 1.6, -5.25],
+      }],
+    }, {
+      id: 'museum-beam',
+      shape: 'box',
+      size: [26, 1.6, 0.9],
+      color: '#78716C',
+      keyframes: [{
+        frame: 186,
+        position: [0, 14.4, -5.2],
+      }, {
+        frame: 277,
+        position: [0, 14.4, -5.2],
+      }],
+    }, {
+      id: 'museum-cornice',
+      shape: 'box',
+      size: [26, 0.45, 1.0],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 186,
+        position: [0, 13.45, -5.15],
+      }, {
+        frame: 277,
+        position: [0, 13.45, -5.15],
+      }],
+    }, {
+      id: 'win-frame0',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 186,
+        position: [-7.6, 7.6, -5.24],
+      }, {
+        frame: 277,
+        position: [-7.6, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass0',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 186,
+        position: [-7.6, 7.6, -5.1],
+      }, {
+        frame: 277,
+        position: [-7.6, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v0',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 186,
+        position: [-7.6, 7.6, -5.0],
+      }, {
+        frame: 277,
+        position: [-7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h0',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 186,
+        position: [-7.6, 7.6, -5.0],
+      }, {
+        frame: 277,
+        position: [-7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch0',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 186,
+        position: [-7.6, 10.95, -5.18],
+      }, {
+        frame: 277,
+        position: [-7.6, 10.95, -5.18],
+      }],
+    }, {
+      id: 'win-frame1',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 186,
+        position: [-3.8, 7.6, -5.24],
+      }, {
+        frame: 277,
+        position: [-3.8, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass1',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 186,
+        position: [-3.8, 7.6, -5.1],
+      }, {
+        frame: 277,
+        position: [-3.8, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v1',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 186,
+        position: [-3.8, 7.6, -5.0],
+      }, {
+        frame: 277,
+        position: [-3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h1',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 186,
+        position: [-3.8, 7.6, -5.0],
+      }, {
+        frame: 277,
+        position: [-3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch1',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 186,
+        position: [-3.8, 10.95, -5.18],
+      }, {
+        frame: 277,
+        position: [-3.8, 10.95, -5.18],
+      }],
+    }, {
+      id: 'win-frame2',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 186,
+        position: [3.8, 7.6, -5.24],
+      }, {
+        frame: 277,
+        position: [3.8, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass2',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 186,
+        position: [3.8, 7.6, -5.1],
+      }, {
+        frame: 277,
+        position: [3.8, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v2',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 186,
+        position: [3.8, 7.6, -5.0],
+      }, {
+        frame: 277,
+        position: [3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h2',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 186,
+        position: [3.8, 7.6, -5.0],
+      }, {
+        frame: 277,
+        position: [3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch2',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 186,
+        position: [3.8, 10.95, -5.18],
+      }, {
+        frame: 277,
+        position: [3.8, 10.95, -5.18],
+      }],
+    }, {
+      id: 'win-frame3',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 186,
+        position: [7.6, 7.6, -5.24],
+      }, {
+        frame: 277,
+        position: [7.6, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass3',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 186,
+        position: [7.6, 7.6, -5.1],
+      }, {
+        frame: 277,
+        position: [7.6, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v3',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 186,
+        position: [7.6, 7.6, -5.0],
+      }, {
+        frame: 277,
+        position: [7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h3',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 186,
+        position: [7.6, 7.6, -5.0],
+      }, {
+        frame: 277,
+        position: [7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch3',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 186,
+        position: [7.6, 10.95, -5.18],
+      }, {
+        frame: 277,
+        position: [7.6, 10.95, -5.18],
+      }],
+    }, {
+      id: 'panel0',
+      shape: 'box',
+      size: [1.7, 5.6, 0.18],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 186,
+        position: [-5.7, 7.4, -5.22],
+      }, {
+        frame: 277,
+        position: [-5.7, 7.4, -5.22],
+      }],
+    }, {
+      id: 'panel-in0',
+      shape: 'box',
+      size: [1.3, 5.1, 0.12],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 186,
+        position: [-5.7, 7.4, -5.1],
+      }, {
+        frame: 277,
+        position: [-5.7, 7.4, -5.1],
+      }],
+    }, {
+      id: 'panel1',
+      shape: 'box',
+      size: [1.7, 5.6, 0.18],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 186,
+        position: [0, 7.4, -5.22],
+      }, {
+        frame: 277,
+        position: [0, 7.4, -5.22],
+      }],
+    }, {
+      id: 'panel-in1',
+      shape: 'box',
+      size: [1.3, 5.1, 0.12],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 186,
+        position: [0, 7.4, -5.1],
+      }, {
+        frame: 277,
+        position: [0, 7.4, -5.1],
+      }],
+    }, {
+      id: 'panel2',
+      shape: 'box',
+      size: [1.7, 5.6, 0.18],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 186,
+        position: [5.7, 7.4, -5.22],
+      }, {
+        frame: 277,
+        position: [5.7, 7.4, -5.22],
+      }],
+    }, {
+      id: 'panel-in2',
+      shape: 'box',
+      size: [1.3, 5.1, 0.12],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 186,
+        position: [5.7, 7.4, -5.1],
+      }, {
+        frame: 277,
+        position: [5.7, 7.4, -5.1],
+      }],
+    }, {
+      id: 'column0',
+      shape: 'box',
+      size: [1.25, 13.8, 1.25],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 186,
+        position: [-6.4, 6.9, -3.4],
+      }, {
+        frame: 277,
+        position: [-6.4, 6.9, -3.4],
+      }],
+    }, {
+      id: 'column-base0',
+      shape: 'box',
+      size: [1.8, 1.1, 1.8],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 186,
+        position: [-6.4, 0.55, -3.4],
+      }, {
+        frame: 277,
+        position: [-6.4, 0.55, -3.4],
+      }],
+    }, {
+      id: 'column-cap0',
+      shape: 'box',
+      size: [1.9, 0.8, 1.9],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 186,
+        position: [-6.4, 13.55, -3.4],
+      }, {
+        frame: 277,
+        position: [-6.4, 13.55, -3.4],
+      }],
+    }, {
+      id: 'column-flute0',
+      shape: 'box',
+      size: [0.28, 12.6, 0.14],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 186,
+        position: [-6.4, 6.9, -2.72],
+      }, {
+        frame: 277,
+        position: [-6.4, 6.9, -2.72],
+      }],
+    }, {
+      id: 'column1',
+      shape: 'box',
+      size: [1.25, 13.8, 1.25],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 186,
+        position: [6.4, 6.9, -3.4],
+      }, {
+        frame: 277,
+        position: [6.4, 6.9, -3.4],
+      }],
+    }, {
+      id: 'column-base1',
+      shape: 'box',
+      size: [1.8, 1.1, 1.8],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 186,
+        position: [6.4, 0.55, -3.4],
+      }, {
+        frame: 277,
+        position: [6.4, 0.55, -3.4],
+      }],
+    }, {
+      id: 'column-cap1',
+      shape: 'box',
+      size: [1.9, 0.8, 1.9],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 186,
+        position: [6.4, 13.55, -3.4],
+      }, {
+        frame: 277,
+        position: [6.4, 13.55, -3.4],
+      }],
+    }, {
+      id: 'column-flute1',
+      shape: 'box',
+      size: [0.28, 12.6, 0.14],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 186,
+        position: [6.4, 6.9, -2.72],
+      }, {
+        frame: 277,
+        position: [6.4, 6.9, -2.72],
+      }],
+    }, {
+      id: 'museum-floor',
+      shape: 'box',
+      size: [28, 0.22, 32],
+      color: '#292524',
+      keyframes: [{
+        frame: 186,
+        position: [0, 0.01, 6.0],
+      }, {
+        frame: 277,
+        position: [0, 0.01, 6.0],
+      }],
+    }, {
+      id: 'tile-0-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-8.75, 0.135, -3.6],
+      }, {
+        frame: 277,
+        position: [-8.75, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-0-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-3.75, 0.135, -3.6],
+      }, {
+        frame: 277,
+        position: [-3.75, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-0-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [1.25, 0.135, -3.6],
+      }, {
+        frame: 277,
+        position: [1.25, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-0-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [6.25, 0.135, -3.6],
+      }, {
+        frame: 277,
+        position: [6.25, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-1-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-6.25, 0.135, -1.1],
+      }, {
+        frame: 277,
+        position: [-6.25, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-1-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-1.25, 0.135, -1.1],
+      }, {
+        frame: 277,
+        position: [-1.25, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-1-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [3.75, 0.135, -1.1],
+      }, {
+        frame: 277,
+        position: [3.75, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-1-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [8.75, 0.135, -1.1],
+      }, {
+        frame: 277,
+        position: [8.75, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-2-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-8.75, 0.135, 1.4],
+      }, {
+        frame: 277,
+        position: [-8.75, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-2-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-3.75, 0.135, 1.4],
+      }, {
+        frame: 277,
+        position: [-3.75, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-2-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [1.25, 0.135, 1.4],
+      }, {
+        frame: 277,
+        position: [1.25, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-2-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [6.25, 0.135, 1.4],
+      }, {
+        frame: 277,
+        position: [6.25, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-3-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-6.25, 0.135, 3.9],
+      }, {
+        frame: 277,
+        position: [-6.25, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-3-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-1.25, 0.135, 3.9],
+      }, {
+        frame: 277,
+        position: [-1.25, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-3-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [3.75, 0.135, 3.9],
+      }, {
+        frame: 277,
+        position: [3.75, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-3-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [8.75, 0.135, 3.9],
+      }, {
+        frame: 277,
+        position: [8.75, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-4-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-8.75, 0.135, 6.4],
+      }, {
+        frame: 277,
+        position: [-8.75, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-4-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-3.75, 0.135, 6.4],
+      }, {
+        frame: 277,
+        position: [-3.75, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-4-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [1.25, 0.135, 6.4],
+      }, {
+        frame: 277,
+        position: [1.25, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-4-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [6.25, 0.135, 6.4],
+      }, {
+        frame: 277,
+        position: [6.25, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-5-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-6.25, 0.135, 8.9],
+      }, {
+        frame: 277,
+        position: [-6.25, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-5-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-1.25, 0.135, 8.9],
+      }, {
+        frame: 277,
+        position: [-1.25, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-5-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [3.75, 0.135, 8.9],
+      }, {
+        frame: 277,
+        position: [3.75, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-5-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [8.75, 0.135, 8.9],
+      }, {
+        frame: 277,
+        position: [8.75, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-6-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-8.75, 0.135, 11.4],
+      }, {
+        frame: 277,
+        position: [-8.75, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-6-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-3.75, 0.135, 11.4],
+      }, {
+        frame: 277,
+        position: [-3.75, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-6-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [1.25, 0.135, 11.4],
+      }, {
+        frame: 277,
+        position: [1.25, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-6-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [6.25, 0.135, 11.4],
+      }, {
+        frame: 277,
+        position: [6.25, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-7-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-6.25, 0.135, 13.9],
+      }, {
+        frame: 277,
+        position: [-6.25, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-7-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-1.25, 0.135, 13.9],
+      }, {
+        frame: 277,
+        position: [-1.25, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-7-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [3.75, 0.135, 13.9],
+      }, {
+        frame: 277,
+        position: [3.75, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-7-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [8.75, 0.135, 13.9],
+      }, {
+        frame: 277,
+        position: [8.75, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-8-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-8.75, 0.135, 16.4],
+      }, {
+        frame: 277,
+        position: [-8.75, 0.135, 16.4],
+      }],
+    }, {
+      id: 'tile-8-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [-3.75, 0.135, 16.4],
+      }, {
+        frame: 277,
+        position: [-3.75, 0.135, 16.4],
+      }],
+    }, {
+      id: 'tile-8-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [1.25, 0.135, 16.4],
+      }, {
+        frame: 277,
+        position: [1.25, 0.135, 16.4],
+      }],
+    }, {
+      id: 'tile-8-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 186,
+        position: [6.25, 0.135, 16.4],
+      }, {
+        frame: 277,
+        position: [6.25, 0.135, 16.4],
+      }],
+    }, {
+      id: 'carpet',
+      shape: 'box',
+      size: [3.6, 0.07, 15],
+      color: '#991B1B',
+      keyframes: [{
+        frame: 186,
+        position: [0.6, 0.17, 5.0],
+      }, {
+        frame: 277,
+        position: [0.6, 0.17, 5.0],
+      }],
+    }, {
+      id: 'carpet-edge-l',
+      shape: 'box',
+      size: [0.28, 0.08, 15],
+      color: '#FACC15',
+      keyframes: [{
+        frame: 186,
+        position: [-1.05, 0.18, 5.0],
+      }, {
+        frame: 277,
+        position: [-1.05, 0.18, 5.0],
+      }],
+    }, {
+      id: 'carpet-edge-r',
+      shape: 'box',
+      size: [0.28, 0.08, 15],
+      color: '#FACC15',
+      keyframes: [{
+        frame: 186,
+        position: [2.25, 0.18, 5.0],
+      }, {
+        frame: 277,
+        position: [2.25, 0.18, 5.0],
+      }],
+    }, {
       id: 'laser-h0',
       shape: 'box',
       size: [5.6, 0.13, 0.13],
       color: '#EF4444',
       keyframes: [{
         frame: 186,
-        position: [1.3, 1.2, -0.4],
+        position: [0.6, 1.2, -0.4],
       }, {
         frame: 277,
-        position: [1.3, 1.2, -0.4],
+        position: [0.6, 1.2, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -442,10 +1386,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 186,
-        position: [1.3, 2.7, -0.4],
+        position: [0.6, 2.7, -0.4],
       }, {
         frame: 277,
-        position: [1.3, 2.7, -0.4],
+        position: [0.6, 2.7, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -456,10 +1400,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 186,
-        position: [1.3, 4.2, -0.4],
+        position: [0.6, 4.2, -0.4],
       }, {
         frame: 277,
-        position: [1.3, 4.2, -0.4],
+        position: [0.6, 4.2, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -470,10 +1414,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 186,
-        position: [1.3, 5.7, -0.4],
+        position: [0.6, 5.7, -0.4],
       }, {
         frame: 277,
-        position: [1.3, 5.7, -0.4],
+        position: [0.6, 5.7, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -484,10 +1428,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 186,
-        position: [-1.2, 3.45, -0.4],
+        position: [-1.9, 3.45, -0.4],
       }, {
         frame: 277,
-        position: [-1.2, 3.45, -0.4],
+        position: [-1.9, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -498,10 +1442,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 186,
-        position: [0.05, 3.45, -0.4],
+        position: [-0.65, 3.45, -0.4],
       }, {
         frame: 277,
-        position: [0.05, 3.45, -0.4],
+        position: [-0.65, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -512,10 +1456,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 186,
-        position: [1.3, 3.45, -0.4],
+        position: [0.6, 3.45, -0.4],
       }, {
         frame: 277,
-        position: [1.3, 3.45, -0.4],
+        position: [0.6, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -526,10 +1470,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 186,
-        position: [2.55, 3.45, -0.4],
+        position: [1.85, 3.45, -0.4],
       }, {
         frame: 277,
-        position: [2.55, 3.45, -0.4],
+        position: [1.85, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -540,10 +1484,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 186,
-        position: [3.8, 3.45, -0.4],
+        position: [3.1, 3.45, -0.4],
       }, {
         frame: 277,
-        position: [3.8, 3.45, -0.4],
+        position: [3.1, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -554,10 +1498,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#1F2937',
       keyframes: [{
         frame: 186,
-        position: [-1.65, 3.3, -0.4],
+        position: [-2.35, 3.3, -0.4],
       }, {
         frame: 277,
-        position: [-1.65, 3.3, -0.4],
+        position: [-2.35, 3.3, -0.4],
       }],
     }, {
       id: 'laser-eye0',
@@ -566,10 +1510,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 186,
-        position: [-1.65, 6.75, -0.4],
+        position: [-2.35, 6.75, -0.4],
       }, {
         frame: 277,
-        position: [-1.65, 6.75, -0.4],
+        position: [-2.35, 6.75, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -580,10 +1524,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#1F2937',
       keyframes: [{
         frame: 186,
-        position: [4.25, 3.3, -0.4],
+        position: [3.55, 3.3, -0.4],
       }, {
         frame: 277,
-        position: [4.25, 3.3, -0.4],
+        position: [3.55, 3.3, -0.4],
       }],
     }, {
       id: 'laser-eye1',
@@ -592,65 +1536,104 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 186,
-        position: [4.25, 6.75, -0.4],
+        position: [3.55, 6.75, -0.4],
       }, {
         frame: 277,
-        position: [4.25, 6.75, -0.4],
+        position: [3.55, 6.75, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
     }, {
+      id: 'pedestal',
+      shape: 'box',
+      size: [2.4, 3.0, 2.4],
+      color: '#44403C',
+      keyframes: [{
+        frame: 186,
+        position: [0.6, 1.5, -1.2],
+      }, {
+        frame: 277,
+        position: [0.6, 1.5, -1.2],
+      }],
+    }, {
+      id: 'pedestal-top',
+      shape: 'box',
+      size: [2.9, 0.35, 2.9],
+      color: '#78716C',
+      keyframes: [{
+        frame: 186,
+        position: [0.6, 3.1, -1.2],
+      }, {
+        frame: 277,
+        position: [0.6, 3.1, -1.2],
+      }],
+    }, {
+      id: 'pedestal-trim',
+      shape: 'box',
+      size: [2.75, 0.5, 2.75],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 186,
+        position: [0.6, 0.35, -1.2],
+      }, {
+        frame: 277,
+        position: [0.6, 0.35, -1.2],
+      }],
+    }, {
       id: 'diamond',
       shape: 'facet',
-      radius: 1.55,
+      radius: 1.1,
       detail: 0,
       color: '#A5F3FC',
       emissive: '#22D3EE',
       emissiveIntensity: 0.7,
       keyframes: [{
         frame: 186,
-        position: [1.3, 4.7, -1.2],
+        position: [0.6, 4.7, -1.2],
       }, {
         frame: 277,
-        position: [1.3, 4.7, -1.2],
+        position: [0.6, 4.7, -1.2],
       }],
     }, {
-      id: 'pedestal',
+      id: 'spot-fixture',
       shape: 'box',
-      size: [2.4, 3.0, 2.4],
-      color: '#374151',
+      size: [1.1, 0.55, 1.1],
+      color: '#111827',
       keyframes: [{
         frame: 186,
-        position: [1.3, 1.5, -1.2],
+        position: [0.6, 10.9, -1.2],
       }, {
         frame: 277,
-        position: [1.3, 1.5, -1.2],
-      }],
-    }, {
-      id: 'pedestal-top',
-      shape: 'box',
-      size: [2.9, 0.35, 2.9],
-      color: '#4B5563',
-      keyframes: [{
-        frame: 186,
-        position: [1.3, 3.1, -1.2],
-      }, {
-        frame: 277,
-        position: [1.3, 3.1, -1.2],
+        position: [0.6, 10.9, -1.2],
       }],
     }, {
       id: 'spot-glow',
       shape: 'box',
-      size: [1.4, 0.3, 1.4],
+      size: [0.85, 0.25, 0.85],
       color: '#FEF9C3',
       keyframes: [{
         frame: 186,
-        position: [1.3, 6.6, -1.2],
+        position: [0.6, 10.55, -1.2],
       }, {
         frame: 277,
-        position: [1.3, 6.6, -1.2],
+        position: [0.6, 10.55, -1.2],
       }],
       emissive: '#FDE047',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'spot-cone',
+      shape: 'box',
+      size: [2.5, 5.0, 2.5],
+      color: '#FEF9C3',
+      keyframes: [{
+        frame: 186,
+        position: [0.6, 7.9, -1.2],
+      }, {
+        frame: 277,
+        position: [0.6, 7.9, -1.2],
+      }],
+      opacity: 0.13,
+      emissive: '#FDE68A',
       emissiveIntensity: 1.0,
     }],
   }, {
@@ -734,10 +1717,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 344,
       endFrame: 427,
-      fromPos: [-2.6, 6.4, 23],
-      toPos: [-2.6, 6.1, 21.5],
-      fromTarget: [-2.6, 3.5, 0],
-      toTarget: [-2.6, 3.5, 0],
+      fromPos: [-2.4, 6.4, 23],
+      toPos: [-2.4, 6.1, 21.5],
+      fromTarget: [-2.4, 3.5, 0],
+      toTarget: [-2.4, 3.5, 0],
       fov: 54,
     }],
     characters: {
@@ -750,7 +1733,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         chatBubble: '98% +',
         bubbleAnchor: [-6.1, 7.9, -5.0],
       }, {
-        frame: 390,
+        frame: 396,
         position: [-7.0, 2.15, -5.3],
         rotationY: 0,
         anim: 'sit',
@@ -768,121 +1751,196 @@ export const CURRENT_STORY: MotionBlocksStory = {
       }],
       dealer: [{
         frame: 344,
-        position: [1.9, 0.0, 0.6],
-        rotationY: -0.6,
+        position: [1.6, 0.0, 0.9],
+        rotationY: -1.5708,
         anim: 'walk',
         expression: 'cool',
       }, {
-        frame: 382,
-        position: [-2.2, 0.0, -0.6],
+        frame: 370,
+        position: [-2.35, 0.0, 0.65],
+        rotationY: -1.5708,
+        anim: 'walk',
+        expression: 'cool',
+      }, {
+        frame: 380,
+        position: [-2.45, 0.0, 0.65],
+        rotationY: -1.5708,
+        anim: 'point',
+        expression: 'cool',
+      }, {
+        frame: 388,
+        position: [-2.45, 0.0, 0.65],
+        rotationY: -1.5708,
+        anim: 'point',
+        expression: 'cool',
+      }, {
+        frame: 400,
+        position: [-1.55, 0.0, 0.95],
         rotationY: -0.7,
         anim: 'point',
         expression: 'cool',
       }, {
         frame: 427,
-        position: [-1.8, 0.0, 0.0],
+        position: [-1.35, 0.0, 1.0],
         rotationY: -0.5,
         anim: 'celebrate',
         expression: 'laugh',
       }],
     },
     fx: [{
-      id: 'bedside-table',
+      id: 'nightstand',
       shape: 'box',
-      size: [1.7, 2.3, 1.7],
+      size: [1.8, 2.3, 1.8],
       color: '#92400E',
       keyframes: [{
         frame: 344,
-        position: [-4.4, 1.15, 0.3],
+        position: [-4.45, 1.15, 0.65],
       }, {
         frame: 427,
-        position: [-4.4, 1.15, 0.3],
+        position: [-4.45, 1.15, 0.65],
+      }],
+    }, {
+      id: 'nightstand-top',
+      shape: 'box',
+      size: [2.05, 0.18, 2.05],
+      color: '#B45309',
+      keyframes: [{
+        frame: 344,
+        position: [-4.45, 2.38, 0.65],
+      }, {
+        frame: 427,
+        position: [-4.45, 2.38, 0.65],
+      }],
+    }, {
+      id: 'drawer-knob',
+      shape: 'box',
+      size: [0.28, 0.28, 0.14],
+      color: '#FACC15',
+      keyframes: [{
+        frame: 344,
+        position: [-4.45, 1.75, 1.58],
+      }, {
+        frame: 427,
+        position: [-4.45, 1.75, 1.58],
       }],
     }, {
       id: 'phone',
       shape: 'box',
-      size: [0.85, 1.45, 0.22],
+      size: [0.9, 1.5, 0.24],
       color: '#111827',
       keyframes: [{
         frame: 344,
-        position: [-4.4, 3.05, 0.3],
-      }, {
-        frame: 386,
-        position: [-4.4, 3.05, 0.3],
-      }, {
-        frame: 400,
-        position: [-4.0, 2.85, 0.55],
+        position: [-4.45, 3.2, 0.65],
       }, {
         frame: 427,
-        position: [-4.0, 2.85, 0.55],
+        position: [-4.45, 3.2, 0.65],
+      }],
+    }, {
+      id: 'phone-screen-dark',
+      shape: 'box',
+      size: [0.7, 1.28, 0.06],
+      color: '#1F2937',
+      keyframes: [{
+        frame: 344,
+        position: [-4.45, 3.2, 0.79],
+      }, {
+        frame: 427,
+        position: [-4.45, 3.2, 0.79],
       }],
     }, {
       id: 'phone-screen',
       shape: 'box',
-      size: [0.67, 1.22, 0.06],
+      size: [0.7, 1.28, 0.06],
       color: '#A5F3FC',
       keyframes: [{
         frame: 344,
-        position: [-4.4, 3.05, 0.48],
+        position: [-4.45, 3.2, 0.84],
       }, {
-        frame: 386,
-        position: [-4.4, 3.05, 0.48],
+        frame: 392,
+        position: [-4.45, 3.2, 0.84],
       }, {
-        frame: 394,
-        position: [-4.15, 2.35, 0.5],
+        frame: 398,
+        position: [-4.45, 1.9, 0.84],
       }, {
         frame: 427,
-        position: [-4.15, 1.7, 0.5],
+        position: [-4.45, 1.9, 0.84],
       }],
       emissive: '#22D3EE',
       emissiveIntensity: 1.0,
     }, {
-      id: 'socket',
+      id: 'plug',
       shape: 'box',
-      size: [0.75, 0.75, 0.18],
+      size: [0.58, 0.68, 0.58],
+      color: '#EF4444',
+      keyframes: [{
+        frame: 344,
+        position: [-4.45, 2.38, 0.65],
+      }, {
+        frame: 388,
+        position: [-4.45, 2.38, 0.65],
+      }, {
+        frame: 400,
+        position: [-3.05, 3.6, 1.55],
+      }, {
+        frame: 427,
+        position: [-2.85, 3.9, 1.6],
+      }],
+    }, {
+      id: 'power-strip',
+      shape: 'box',
+      size: [1.7, 0.4, 0.7],
       color: '#F8FAFC',
       keyframes: [{
         frame: 344,
-        position: [-4.6, 2.6, -7.8],
+        position: [-4.45, 0.22, 2.35],
       }, {
         frame: 427,
-        position: [-4.6, 2.6, -7.8],
+        position: [-4.45, 0.22, 2.35],
       }],
     }, {
-      id: 'plug',
+      id: 'strip-light',
       shape: 'box',
-      size: [0.4, 0.4, 0.4],
+      size: [0.3, 0.12, 0.3],
+      color: '#EF4444',
+      keyframes: [{
+        frame: 344,
+        position: [-4.9, 0.46, 2.35],
+      }, {
+        frame: 427,
+        position: [-4.9, 0.46, 2.35],
+      }],
+      emissive: '#DC2626',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'cable-fixed',
+      shape: 'box',
+      size: [0.14, 2.1, 0.14],
       color: '#111827',
       keyframes: [{
         frame: 344,
-        position: [-4.4, 2.2, 0.3],
-      }, {
-        frame: 386,
-        position: [-4.4, 2.2, 0.3],
-      }, {
-        frame: 400,
-        position: [-1.35, 3.9, -0.6],
+        position: [-4.45, 1.25, 1.95],
       }, {
         frame: 427,
-        position: [-1.0, 4.2, 0.0],
+        position: [-4.45, 1.25, 1.95],
       }],
+      rotation: [0.5, 0, 0],
     }, {
-      id: 'cable',
+      id: 'cable-dangle',
       shape: 'box',
-      size: [0.13, 0.13, 7.8],
+      size: [0.19, 0.85, 0.19],
       color: '#111827',
       keyframes: [{
         frame: 344,
-        position: [-4.35, 2.35, -5.4],
+        position: [-4.45, 2.05, 0.85],
       }, {
-        frame: 386,
-        position: [-4.5, 2.35, -3.7],
+        frame: 388,
+        position: [-4.45, 2.05, 0.85],
       }, {
         frame: 400,
-        position: [-2.8, 3.1, -2.6],
+        position: [-3.05, 3.05, 1.55],
       }, {
         frame: 427,
-        position: [-2.5, 3.3, -2.0],
+        position: [-2.85, 3.35, 1.6],
       }],
     }],
   }, {
@@ -1074,44 +2132,988 @@ export const CURRENT_STORY: MotionBlocksStory = {
     characters: {
       guard: [{
         frame: 511,
-        position: [-4.2, 0.0, 0.8],
+        position: [-4.0, 0.12, 0.8],
         rotationY: 0.4,
         anim: 'celebrate',
         expression: 'cool',
         chatBubble: '100%',
       }, {
         frame: 675,
-        position: [-4.2, 0.0, 0.8],
+        position: [-4.0, 0.12, 0.8],
         rotationY: 0.4,
         anim: 'celebrate',
         expression: 'cool',
       }],
       thief: [{
         frame: 511,
-        position: [4.5, 0.0, 0.8],
+        position: [4.1, 0.12, 0.8],
         rotationY: -0.4,
         anim: 'walk',
         expression: 'deadpan',
         chatBubble: '1%',
       }, {
         frame: 675,
-        position: [4.1, 0.0, 0.8],
+        position: [3.8, 0.12, 0.8],
         rotationY: -0.4,
         anim: 'walk',
         expression: 'deadpan',
       }],
     },
     fx: [{
+      id: 'museum-wall',
+      shape: 'box',
+      size: [26, 17.5, 0.6],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [0, 8.5, -5.6],
+      }, {
+        frame: 675,
+        position: [0, 8.5, -5.6],
+      }],
+    }, {
+      id: 'museum-wainscot',
+      shape: 'box',
+      size: [24, 3.2, 0.25],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 511,
+        position: [0, 1.6, -5.25],
+      }, {
+        frame: 675,
+        position: [0, 1.6, -5.25],
+      }],
+    }, {
+      id: 'museum-beam',
+      shape: 'box',
+      size: [26, 1.6, 0.9],
+      color: '#78716C',
+      keyframes: [{
+        frame: 511,
+        position: [0, 14.4, -5.2],
+      }, {
+        frame: 675,
+        position: [0, 14.4, -5.2],
+      }],
+    }, {
+      id: 'museum-cornice',
+      shape: 'box',
+      size: [26, 0.45, 1.0],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 511,
+        position: [0, 13.45, -5.15],
+      }, {
+        frame: 675,
+        position: [0, 13.45, -5.15],
+      }],
+    }, {
+      id: 'win-frame0',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 511,
+        position: [-7.6, 7.6, -5.24],
+      }, {
+        frame: 675,
+        position: [-7.6, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass0',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 511,
+        position: [-7.6, 7.6, -5.1],
+      }, {
+        frame: 675,
+        position: [-7.6, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v0',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 511,
+        position: [-7.6, 7.6, -5.0],
+      }, {
+        frame: 675,
+        position: [-7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h0',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 511,
+        position: [-7.6, 7.6, -5.0],
+      }, {
+        frame: 675,
+        position: [-7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch0',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 511,
+        position: [-7.6, 10.95, -5.18],
+      }, {
+        frame: 675,
+        position: [-7.6, 10.95, -5.18],
+      }],
+    }, {
+      id: 'win-frame1',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 511,
+        position: [-3.8, 7.6, -5.24],
+      }, {
+        frame: 675,
+        position: [-3.8, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass1',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 511,
+        position: [-3.8, 7.6, -5.1],
+      }, {
+        frame: 675,
+        position: [-3.8, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v1',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 511,
+        position: [-3.8, 7.6, -5.0],
+      }, {
+        frame: 675,
+        position: [-3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h1',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 511,
+        position: [-3.8, 7.6, -5.0],
+      }, {
+        frame: 675,
+        position: [-3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch1',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 511,
+        position: [-3.8, 10.95, -5.18],
+      }, {
+        frame: 675,
+        position: [-3.8, 10.95, -5.18],
+      }],
+    }, {
+      id: 'win-frame2',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 511,
+        position: [3.8, 7.6, -5.24],
+      }, {
+        frame: 675,
+        position: [3.8, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass2',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 511,
+        position: [3.8, 7.6, -5.1],
+      }, {
+        frame: 675,
+        position: [3.8, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v2',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 511,
+        position: [3.8, 7.6, -5.0],
+      }, {
+        frame: 675,
+        position: [3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h2',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 511,
+        position: [3.8, 7.6, -5.0],
+      }, {
+        frame: 675,
+        position: [3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch2',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 511,
+        position: [3.8, 10.95, -5.18],
+      }, {
+        frame: 675,
+        position: [3.8, 10.95, -5.18],
+      }],
+    }, {
+      id: 'win-frame3',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 511,
+        position: [7.6, 7.6, -5.24],
+      }, {
+        frame: 675,
+        position: [7.6, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass3',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 511,
+        position: [7.6, 7.6, -5.1],
+      }, {
+        frame: 675,
+        position: [7.6, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v3',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 511,
+        position: [7.6, 7.6, -5.0],
+      }, {
+        frame: 675,
+        position: [7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h3',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 511,
+        position: [7.6, 7.6, -5.0],
+      }, {
+        frame: 675,
+        position: [7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch3',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 511,
+        position: [7.6, 10.95, -5.18],
+      }, {
+        frame: 675,
+        position: [7.6, 10.95, -5.18],
+      }],
+    }, {
+      id: 'panel0',
+      shape: 'box',
+      size: [1.7, 5.6, 0.18],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 511,
+        position: [-5.7, 7.4, -5.22],
+      }, {
+        frame: 675,
+        position: [-5.7, 7.4, -5.22],
+      }],
+    }, {
+      id: 'panel-in0',
+      shape: 'box',
+      size: [1.3, 5.1, 0.12],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 511,
+        position: [-5.7, 7.4, -5.1],
+      }, {
+        frame: 675,
+        position: [-5.7, 7.4, -5.1],
+      }],
+    }, {
+      id: 'panel1',
+      shape: 'box',
+      size: [1.7, 5.6, 0.18],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 511,
+        position: [0, 7.4, -5.22],
+      }, {
+        frame: 675,
+        position: [0, 7.4, -5.22],
+      }],
+    }, {
+      id: 'panel-in1',
+      shape: 'box',
+      size: [1.3, 5.1, 0.12],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 511,
+        position: [0, 7.4, -5.1],
+      }, {
+        frame: 675,
+        position: [0, 7.4, -5.1],
+      }],
+    }, {
+      id: 'panel2',
+      shape: 'box',
+      size: [1.7, 5.6, 0.18],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 511,
+        position: [5.7, 7.4, -5.22],
+      }, {
+        frame: 675,
+        position: [5.7, 7.4, -5.22],
+      }],
+    }, {
+      id: 'panel-in2',
+      shape: 'box',
+      size: [1.3, 5.1, 0.12],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 511,
+        position: [5.7, 7.4, -5.1],
+      }, {
+        frame: 675,
+        position: [5.7, 7.4, -5.1],
+      }],
+    }, {
+      id: 'column0',
+      shape: 'box',
+      size: [1.25, 13.8, 1.25],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 511,
+        position: [-6.4, 6.9, -3.4],
+      }, {
+        frame: 675,
+        position: [-6.4, 6.9, -3.4],
+      }],
+    }, {
+      id: 'column-base0',
+      shape: 'box',
+      size: [1.8, 1.1, 1.8],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 511,
+        position: [-6.4, 0.55, -3.4],
+      }, {
+        frame: 675,
+        position: [-6.4, 0.55, -3.4],
+      }],
+    }, {
+      id: 'column-cap0',
+      shape: 'box',
+      size: [1.9, 0.8, 1.9],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 511,
+        position: [-6.4, 13.55, -3.4],
+      }, {
+        frame: 675,
+        position: [-6.4, 13.55, -3.4],
+      }],
+    }, {
+      id: 'column-flute0',
+      shape: 'box',
+      size: [0.28, 12.6, 0.14],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 511,
+        position: [-6.4, 6.9, -2.72],
+      }, {
+        frame: 675,
+        position: [-6.4, 6.9, -2.72],
+      }],
+    }, {
+      id: 'column1',
+      shape: 'box',
+      size: [1.25, 13.8, 1.25],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 511,
+        position: [6.4, 6.9, -3.4],
+      }, {
+        frame: 675,
+        position: [6.4, 6.9, -3.4],
+      }],
+    }, {
+      id: 'column-base1',
+      shape: 'box',
+      size: [1.8, 1.1, 1.8],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 511,
+        position: [6.4, 0.55, -3.4],
+      }, {
+        frame: 675,
+        position: [6.4, 0.55, -3.4],
+      }],
+    }, {
+      id: 'column-cap1',
+      shape: 'box',
+      size: [1.9, 0.8, 1.9],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 511,
+        position: [6.4, 13.55, -3.4],
+      }, {
+        frame: 675,
+        position: [6.4, 13.55, -3.4],
+      }],
+    }, {
+      id: 'column-flute1',
+      shape: 'box',
+      size: [0.28, 12.6, 0.14],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 511,
+        position: [6.4, 6.9, -2.72],
+      }, {
+        frame: 675,
+        position: [6.4, 6.9, -2.72],
+      }],
+    }, {
+      id: 'museum-floor',
+      shape: 'box',
+      size: [28, 0.22, 32],
+      color: '#292524',
+      keyframes: [{
+        frame: 511,
+        position: [0, 0.01, 6.0],
+      }, {
+        frame: 675,
+        position: [0, 0.01, 6.0],
+      }],
+    }, {
+      id: 'tile-0-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-8.75, 0.135, -3.6],
+      }, {
+        frame: 675,
+        position: [-8.75, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-0-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-3.75, 0.135, -3.6],
+      }, {
+        frame: 675,
+        position: [-3.75, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-0-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [1.25, 0.135, -3.6],
+      }, {
+        frame: 675,
+        position: [1.25, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-0-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [6.25, 0.135, -3.6],
+      }, {
+        frame: 675,
+        position: [6.25, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-1-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-6.25, 0.135, -1.1],
+      }, {
+        frame: 675,
+        position: [-6.25, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-1-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-1.25, 0.135, -1.1],
+      }, {
+        frame: 675,
+        position: [-1.25, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-1-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [3.75, 0.135, -1.1],
+      }, {
+        frame: 675,
+        position: [3.75, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-1-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [8.75, 0.135, -1.1],
+      }, {
+        frame: 675,
+        position: [8.75, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-2-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-8.75, 0.135, 1.4],
+      }, {
+        frame: 675,
+        position: [-8.75, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-2-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-3.75, 0.135, 1.4],
+      }, {
+        frame: 675,
+        position: [-3.75, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-2-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [1.25, 0.135, 1.4],
+      }, {
+        frame: 675,
+        position: [1.25, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-2-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [6.25, 0.135, 1.4],
+      }, {
+        frame: 675,
+        position: [6.25, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-3-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-6.25, 0.135, 3.9],
+      }, {
+        frame: 675,
+        position: [-6.25, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-3-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-1.25, 0.135, 3.9],
+      }, {
+        frame: 675,
+        position: [-1.25, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-3-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [3.75, 0.135, 3.9],
+      }, {
+        frame: 675,
+        position: [3.75, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-3-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [8.75, 0.135, 3.9],
+      }, {
+        frame: 675,
+        position: [8.75, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-4-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-8.75, 0.135, 6.4],
+      }, {
+        frame: 675,
+        position: [-8.75, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-4-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-3.75, 0.135, 6.4],
+      }, {
+        frame: 675,
+        position: [-3.75, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-4-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [1.25, 0.135, 6.4],
+      }, {
+        frame: 675,
+        position: [1.25, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-4-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [6.25, 0.135, 6.4],
+      }, {
+        frame: 675,
+        position: [6.25, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-5-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-6.25, 0.135, 8.9],
+      }, {
+        frame: 675,
+        position: [-6.25, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-5-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-1.25, 0.135, 8.9],
+      }, {
+        frame: 675,
+        position: [-1.25, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-5-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [3.75, 0.135, 8.9],
+      }, {
+        frame: 675,
+        position: [3.75, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-5-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [8.75, 0.135, 8.9],
+      }, {
+        frame: 675,
+        position: [8.75, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-6-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-8.75, 0.135, 11.4],
+      }, {
+        frame: 675,
+        position: [-8.75, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-6-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-3.75, 0.135, 11.4],
+      }, {
+        frame: 675,
+        position: [-3.75, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-6-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [1.25, 0.135, 11.4],
+      }, {
+        frame: 675,
+        position: [1.25, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-6-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [6.25, 0.135, 11.4],
+      }, {
+        frame: 675,
+        position: [6.25, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-7-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-6.25, 0.135, 13.9],
+      }, {
+        frame: 675,
+        position: [-6.25, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-7-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-1.25, 0.135, 13.9],
+      }, {
+        frame: 675,
+        position: [-1.25, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-7-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [3.75, 0.135, 13.9],
+      }, {
+        frame: 675,
+        position: [3.75, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-7-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [8.75, 0.135, 13.9],
+      }, {
+        frame: 675,
+        position: [8.75, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-8-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-8.75, 0.135, 16.4],
+      }, {
+        frame: 675,
+        position: [-8.75, 0.135, 16.4],
+      }],
+    }, {
+      id: 'tile-8-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [-3.75, 0.135, 16.4],
+      }, {
+        frame: 675,
+        position: [-3.75, 0.135, 16.4],
+      }],
+    }, {
+      id: 'tile-8-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [1.25, 0.135, 16.4],
+      }, {
+        frame: 675,
+        position: [1.25, 0.135, 16.4],
+      }],
+    }, {
+      id: 'tile-8-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 511,
+        position: [6.25, 0.135, 16.4],
+      }, {
+        frame: 675,
+        position: [6.25, 0.135, 16.4],
+      }],
+    }, {
+      id: 'carpet',
+      shape: 'box',
+      size: [3.6, 0.07, 15],
+      color: '#991B1B',
+      keyframes: [{
+        frame: 511,
+        position: [0.6, 0.17, 5.0],
+      }, {
+        frame: 675,
+        position: [0.6, 0.17, 5.0],
+      }],
+    }, {
+      id: 'carpet-edge-l',
+      shape: 'box',
+      size: [0.28, 0.08, 15],
+      color: '#FACC15',
+      keyframes: [{
+        frame: 511,
+        position: [-1.05, 0.18, 5.0],
+      }, {
+        frame: 675,
+        position: [-1.05, 0.18, 5.0],
+      }],
+    }, {
+      id: 'carpet-edge-r',
+      shape: 'box',
+      size: [0.28, 0.08, 15],
+      color: '#FACC15',
+      keyframes: [{
+        frame: 511,
+        position: [2.25, 0.18, 5.0],
+      }, {
+        frame: 675,
+        position: [2.25, 0.18, 5.0],
+      }],
+    }, {
       id: 'laser-h0',
       shape: 'box',
       size: [5.6, 0.13, 0.13],
       color: '#EF4444',
       keyframes: [{
         frame: 511,
-        position: [1.3, 1.2, -0.4],
+        position: [0.6, 1.2, -0.4],
       }, {
         frame: 675,
-        position: [1.3, 1.2, -0.4],
+        position: [0.6, 1.2, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1122,10 +3124,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 511,
-        position: [1.3, 2.7, -0.4],
+        position: [0.6, 2.7, -0.4],
       }, {
         frame: 675,
-        position: [1.3, 2.7, -0.4],
+        position: [0.6, 2.7, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1136,10 +3138,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 511,
-        position: [1.3, 4.2, -0.4],
+        position: [0.6, 4.2, -0.4],
       }, {
         frame: 675,
-        position: [1.3, 4.2, -0.4],
+        position: [0.6, 4.2, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1150,10 +3152,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 511,
-        position: [1.3, 5.7, -0.4],
+        position: [0.6, 5.7, -0.4],
       }, {
         frame: 675,
-        position: [1.3, 5.7, -0.4],
+        position: [0.6, 5.7, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1164,10 +3166,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 511,
-        position: [-1.2, 3.45, -0.4],
+        position: [-1.9, 3.45, -0.4],
       }, {
         frame: 675,
-        position: [-1.2, 3.45, -0.4],
+        position: [-1.9, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1178,10 +3180,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 511,
-        position: [0.05, 3.45, -0.4],
+        position: [-0.65, 3.45, -0.4],
       }, {
         frame: 675,
-        position: [0.05, 3.45, -0.4],
+        position: [-0.65, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1192,10 +3194,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 511,
-        position: [1.3, 3.45, -0.4],
+        position: [0.6, 3.45, -0.4],
       }, {
         frame: 675,
-        position: [1.3, 3.45, -0.4],
+        position: [0.6, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1206,10 +3208,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 511,
-        position: [2.55, 3.45, -0.4],
+        position: [1.85, 3.45, -0.4],
       }, {
         frame: 675,
-        position: [2.55, 3.45, -0.4],
+        position: [1.85, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1220,10 +3222,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 511,
-        position: [3.8, 3.45, -0.4],
+        position: [3.1, 3.45, -0.4],
       }, {
         frame: 675,
-        position: [3.8, 3.45, -0.4],
+        position: [3.1, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1234,10 +3236,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#1F2937',
       keyframes: [{
         frame: 511,
-        position: [-1.65, 3.3, -0.4],
+        position: [-2.35, 3.3, -0.4],
       }, {
         frame: 675,
-        position: [-1.65, 3.3, -0.4],
+        position: [-2.35, 3.3, -0.4],
       }],
     }, {
       id: 'laser-eye0',
@@ -1246,10 +3248,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 511,
-        position: [-1.65, 6.75, -0.4],
+        position: [-2.35, 6.75, -0.4],
       }, {
         frame: 675,
-        position: [-1.65, 6.75, -0.4],
+        position: [-2.35, 6.75, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1260,10 +3262,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#1F2937',
       keyframes: [{
         frame: 511,
-        position: [4.25, 3.3, -0.4],
+        position: [3.55, 3.3, -0.4],
       }, {
         frame: 675,
-        position: [4.25, 3.3, -0.4],
+        position: [3.55, 3.3, -0.4],
       }],
     }, {
       id: 'laser-eye1',
@@ -1272,65 +3274,104 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 511,
-        position: [4.25, 6.75, -0.4],
+        position: [3.55, 6.75, -0.4],
       }, {
         frame: 675,
-        position: [4.25, 6.75, -0.4],
+        position: [3.55, 6.75, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
     }, {
+      id: 'pedestal',
+      shape: 'box',
+      size: [2.4, 3.0, 2.4],
+      color: '#44403C',
+      keyframes: [{
+        frame: 511,
+        position: [0.6, 1.5, -1.2],
+      }, {
+        frame: 675,
+        position: [0.6, 1.5, -1.2],
+      }],
+    }, {
+      id: 'pedestal-top',
+      shape: 'box',
+      size: [2.9, 0.35, 2.9],
+      color: '#78716C',
+      keyframes: [{
+        frame: 511,
+        position: [0.6, 3.1, -1.2],
+      }, {
+        frame: 675,
+        position: [0.6, 3.1, -1.2],
+      }],
+    }, {
+      id: 'pedestal-trim',
+      shape: 'box',
+      size: [2.75, 0.5, 2.75],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 511,
+        position: [0.6, 0.35, -1.2],
+      }, {
+        frame: 675,
+        position: [0.6, 0.35, -1.2],
+      }],
+    }, {
       id: 'diamond',
       shape: 'facet',
-      radius: 1.55,
+      radius: 1.1,
       detail: 0,
       color: '#A5F3FC',
       emissive: '#22D3EE',
       emissiveIntensity: 0.7,
       keyframes: [{
         frame: 511,
-        position: [1.3, 4.7, -1.2],
+        position: [0.6, 4.7, -1.2],
       }, {
         frame: 675,
-        position: [1.3, 4.7, -1.2],
+        position: [0.6, 4.7, -1.2],
       }],
     }, {
-      id: 'pedestal',
+      id: 'spot-fixture',
       shape: 'box',
-      size: [2.4, 3.0, 2.4],
-      color: '#374151',
+      size: [1.1, 0.55, 1.1],
+      color: '#111827',
       keyframes: [{
         frame: 511,
-        position: [1.3, 1.5, -1.2],
+        position: [0.6, 10.9, -1.2],
       }, {
         frame: 675,
-        position: [1.3, 1.5, -1.2],
-      }],
-    }, {
-      id: 'pedestal-top',
-      shape: 'box',
-      size: [2.9, 0.35, 2.9],
-      color: '#4B5563',
-      keyframes: [{
-        frame: 511,
-        position: [1.3, 3.1, -1.2],
-      }, {
-        frame: 675,
-        position: [1.3, 3.1, -1.2],
+        position: [0.6, 10.9, -1.2],
       }],
     }, {
       id: 'spot-glow',
       shape: 'box',
-      size: [1.4, 0.3, 1.4],
+      size: [0.85, 0.25, 0.85],
       color: '#FEF9C3',
       keyframes: [{
         frame: 511,
-        position: [1.3, 6.6, -1.2],
+        position: [0.6, 10.55, -1.2],
       }, {
         frame: 675,
-        position: [1.3, 6.6, -1.2],
+        position: [0.6, 10.55, -1.2],
       }],
       emissive: '#FDE047',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'spot-cone',
+      shape: 'box',
+      size: [2.5, 5.0, 2.5],
+      color: '#FEF9C3',
+      keyframes: [{
+        frame: 511,
+        position: [0.6, 7.9, -1.2],
+      }, {
+        frame: 675,
+        position: [0.6, 7.9, -1.2],
+      }],
+      opacity: 0.13,
+      emissive: '#FDE68A',
       emissiveIntensity: 1.0,
     }],
   }, {
@@ -1557,49 +3598,993 @@ export const CURRENT_STORY: MotionBlocksStory = {
     characters: {
       thief: [{
         frame: 830,
-        position: [-5.0, 0.0, 0.9],
+        position: [-4.9, 0.12, 0.9],
         rotationY: 1.5708,
         anim: 'walk',
         expression: 'cool',
         chatBubble: '1%',
       }, {
         frame: 878,
-        position: [-0.9, 0.0, 0.9],
+        position: [-1.15, 0.12, 0.9],
         rotationY: 1.5708,
         anim: 'point',
         expression: 'cool',
       }, {
         frame: 898,
-        position: [-0.7, 0.0, 0.9],
+        position: [-1.0, 0.12, 0.9],
         rotationY: 0.4,
         anim: 'point',
         expression: 'cool',
       }],
       guard: [{
         frame: 830,
-        position: [4.8, 0.0, 0.8],
+        position: [4.3, 0.12, 0.8],
         rotationY: -0.5,
         anim: 'sleep',
         expression: 'sleeping',
       }, {
         frame: 898,
-        position: [4.8, 0.0, 0.8],
+        position: [4.3, 0.12, 0.8],
         rotationY: -0.5,
         anim: 'sleep',
         expression: 'sleeping',
       }],
     },
     fx: [{
+      id: 'museum-wall',
+      shape: 'box',
+      size: [26, 17.5, 0.6],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [0, 8.5, -5.6],
+      }, {
+        frame: 898,
+        position: [0, 8.5, -5.6],
+      }],
+    }, {
+      id: 'museum-wainscot',
+      shape: 'box',
+      size: [24, 3.2, 0.25],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 830,
+        position: [0, 1.6, -5.25],
+      }, {
+        frame: 898,
+        position: [0, 1.6, -5.25],
+      }],
+    }, {
+      id: 'museum-beam',
+      shape: 'box',
+      size: [26, 1.6, 0.9],
+      color: '#78716C',
+      keyframes: [{
+        frame: 830,
+        position: [0, 14.4, -5.2],
+      }, {
+        frame: 898,
+        position: [0, 14.4, -5.2],
+      }],
+    }, {
+      id: 'museum-cornice',
+      shape: 'box',
+      size: [26, 0.45, 1.0],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 830,
+        position: [0, 13.45, -5.15],
+      }, {
+        frame: 898,
+        position: [0, 13.45, -5.15],
+      }],
+    }, {
+      id: 'win-frame0',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 830,
+        position: [-7.6, 7.6, -5.24],
+      }, {
+        frame: 898,
+        position: [-7.6, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass0',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 830,
+        position: [-7.6, 7.6, -5.1],
+      }, {
+        frame: 898,
+        position: [-7.6, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v0',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 830,
+        position: [-7.6, 7.6, -5.0],
+      }, {
+        frame: 898,
+        position: [-7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h0',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 830,
+        position: [-7.6, 7.6, -5.0],
+      }, {
+        frame: 898,
+        position: [-7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch0',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 830,
+        position: [-7.6, 10.95, -5.18],
+      }, {
+        frame: 898,
+        position: [-7.6, 10.95, -5.18],
+      }],
+    }, {
+      id: 'win-frame1',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 830,
+        position: [-3.8, 7.6, -5.24],
+      }, {
+        frame: 898,
+        position: [-3.8, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass1',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 830,
+        position: [-3.8, 7.6, -5.1],
+      }, {
+        frame: 898,
+        position: [-3.8, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v1',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 830,
+        position: [-3.8, 7.6, -5.0],
+      }, {
+        frame: 898,
+        position: [-3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h1',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 830,
+        position: [-3.8, 7.6, -5.0],
+      }, {
+        frame: 898,
+        position: [-3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch1',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 830,
+        position: [-3.8, 10.95, -5.18],
+      }, {
+        frame: 898,
+        position: [-3.8, 10.95, -5.18],
+      }],
+    }, {
+      id: 'win-frame2',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 830,
+        position: [3.8, 7.6, -5.24],
+      }, {
+        frame: 898,
+        position: [3.8, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass2',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 830,
+        position: [3.8, 7.6, -5.1],
+      }, {
+        frame: 898,
+        position: [3.8, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v2',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 830,
+        position: [3.8, 7.6, -5.0],
+      }, {
+        frame: 898,
+        position: [3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h2',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 830,
+        position: [3.8, 7.6, -5.0],
+      }, {
+        frame: 898,
+        position: [3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch2',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 830,
+        position: [3.8, 10.95, -5.18],
+      }, {
+        frame: 898,
+        position: [3.8, 10.95, -5.18],
+      }],
+    }, {
+      id: 'win-frame3',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 830,
+        position: [7.6, 7.6, -5.24],
+      }, {
+        frame: 898,
+        position: [7.6, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass3',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 830,
+        position: [7.6, 7.6, -5.1],
+      }, {
+        frame: 898,
+        position: [7.6, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v3',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 830,
+        position: [7.6, 7.6, -5.0],
+      }, {
+        frame: 898,
+        position: [7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h3',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 830,
+        position: [7.6, 7.6, -5.0],
+      }, {
+        frame: 898,
+        position: [7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch3',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 830,
+        position: [7.6, 10.95, -5.18],
+      }, {
+        frame: 898,
+        position: [7.6, 10.95, -5.18],
+      }],
+    }, {
+      id: 'panel0',
+      shape: 'box',
+      size: [1.7, 5.6, 0.18],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 830,
+        position: [-5.7, 7.4, -5.22],
+      }, {
+        frame: 898,
+        position: [-5.7, 7.4, -5.22],
+      }],
+    }, {
+      id: 'panel-in0',
+      shape: 'box',
+      size: [1.3, 5.1, 0.12],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 830,
+        position: [-5.7, 7.4, -5.1],
+      }, {
+        frame: 898,
+        position: [-5.7, 7.4, -5.1],
+      }],
+    }, {
+      id: 'panel1',
+      shape: 'box',
+      size: [1.7, 5.6, 0.18],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 830,
+        position: [0, 7.4, -5.22],
+      }, {
+        frame: 898,
+        position: [0, 7.4, -5.22],
+      }],
+    }, {
+      id: 'panel-in1',
+      shape: 'box',
+      size: [1.3, 5.1, 0.12],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 830,
+        position: [0, 7.4, -5.1],
+      }, {
+        frame: 898,
+        position: [0, 7.4, -5.1],
+      }],
+    }, {
+      id: 'panel2',
+      shape: 'box',
+      size: [1.7, 5.6, 0.18],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 830,
+        position: [5.7, 7.4, -5.22],
+      }, {
+        frame: 898,
+        position: [5.7, 7.4, -5.22],
+      }],
+    }, {
+      id: 'panel-in2',
+      shape: 'box',
+      size: [1.3, 5.1, 0.12],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 830,
+        position: [5.7, 7.4, -5.1],
+      }, {
+        frame: 898,
+        position: [5.7, 7.4, -5.1],
+      }],
+    }, {
+      id: 'column0',
+      shape: 'box',
+      size: [1.25, 13.8, 1.25],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 830,
+        position: [-6.4, 6.9, -3.4],
+      }, {
+        frame: 898,
+        position: [-6.4, 6.9, -3.4],
+      }],
+    }, {
+      id: 'column-base0',
+      shape: 'box',
+      size: [1.8, 1.1, 1.8],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 830,
+        position: [-6.4, 0.55, -3.4],
+      }, {
+        frame: 898,
+        position: [-6.4, 0.55, -3.4],
+      }],
+    }, {
+      id: 'column-cap0',
+      shape: 'box',
+      size: [1.9, 0.8, 1.9],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 830,
+        position: [-6.4, 13.55, -3.4],
+      }, {
+        frame: 898,
+        position: [-6.4, 13.55, -3.4],
+      }],
+    }, {
+      id: 'column-flute0',
+      shape: 'box',
+      size: [0.28, 12.6, 0.14],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 830,
+        position: [-6.4, 6.9, -2.72],
+      }, {
+        frame: 898,
+        position: [-6.4, 6.9, -2.72],
+      }],
+    }, {
+      id: 'column1',
+      shape: 'box',
+      size: [1.25, 13.8, 1.25],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 830,
+        position: [6.4, 6.9, -3.4],
+      }, {
+        frame: 898,
+        position: [6.4, 6.9, -3.4],
+      }],
+    }, {
+      id: 'column-base1',
+      shape: 'box',
+      size: [1.8, 1.1, 1.8],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 830,
+        position: [6.4, 0.55, -3.4],
+      }, {
+        frame: 898,
+        position: [6.4, 0.55, -3.4],
+      }],
+    }, {
+      id: 'column-cap1',
+      shape: 'box',
+      size: [1.9, 0.8, 1.9],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 830,
+        position: [6.4, 13.55, -3.4],
+      }, {
+        frame: 898,
+        position: [6.4, 13.55, -3.4],
+      }],
+    }, {
+      id: 'column-flute1',
+      shape: 'box',
+      size: [0.28, 12.6, 0.14],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 830,
+        position: [6.4, 6.9, -2.72],
+      }, {
+        frame: 898,
+        position: [6.4, 6.9, -2.72],
+      }],
+    }, {
+      id: 'museum-floor',
+      shape: 'box',
+      size: [28, 0.22, 32],
+      color: '#292524',
+      keyframes: [{
+        frame: 830,
+        position: [0, 0.01, 6.0],
+      }, {
+        frame: 898,
+        position: [0, 0.01, 6.0],
+      }],
+    }, {
+      id: 'tile-0-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-8.75, 0.135, -3.6],
+      }, {
+        frame: 898,
+        position: [-8.75, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-0-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-3.75, 0.135, -3.6],
+      }, {
+        frame: 898,
+        position: [-3.75, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-0-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [1.25, 0.135, -3.6],
+      }, {
+        frame: 898,
+        position: [1.25, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-0-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [6.25, 0.135, -3.6],
+      }, {
+        frame: 898,
+        position: [6.25, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-1-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-6.25, 0.135, -1.1],
+      }, {
+        frame: 898,
+        position: [-6.25, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-1-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-1.25, 0.135, -1.1],
+      }, {
+        frame: 898,
+        position: [-1.25, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-1-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [3.75, 0.135, -1.1],
+      }, {
+        frame: 898,
+        position: [3.75, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-1-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [8.75, 0.135, -1.1],
+      }, {
+        frame: 898,
+        position: [8.75, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-2-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-8.75, 0.135, 1.4],
+      }, {
+        frame: 898,
+        position: [-8.75, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-2-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-3.75, 0.135, 1.4],
+      }, {
+        frame: 898,
+        position: [-3.75, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-2-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [1.25, 0.135, 1.4],
+      }, {
+        frame: 898,
+        position: [1.25, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-2-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [6.25, 0.135, 1.4],
+      }, {
+        frame: 898,
+        position: [6.25, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-3-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-6.25, 0.135, 3.9],
+      }, {
+        frame: 898,
+        position: [-6.25, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-3-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-1.25, 0.135, 3.9],
+      }, {
+        frame: 898,
+        position: [-1.25, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-3-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [3.75, 0.135, 3.9],
+      }, {
+        frame: 898,
+        position: [3.75, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-3-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [8.75, 0.135, 3.9],
+      }, {
+        frame: 898,
+        position: [8.75, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-4-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-8.75, 0.135, 6.4],
+      }, {
+        frame: 898,
+        position: [-8.75, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-4-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-3.75, 0.135, 6.4],
+      }, {
+        frame: 898,
+        position: [-3.75, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-4-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [1.25, 0.135, 6.4],
+      }, {
+        frame: 898,
+        position: [1.25, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-4-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [6.25, 0.135, 6.4],
+      }, {
+        frame: 898,
+        position: [6.25, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-5-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-6.25, 0.135, 8.9],
+      }, {
+        frame: 898,
+        position: [-6.25, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-5-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-1.25, 0.135, 8.9],
+      }, {
+        frame: 898,
+        position: [-1.25, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-5-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [3.75, 0.135, 8.9],
+      }, {
+        frame: 898,
+        position: [3.75, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-5-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [8.75, 0.135, 8.9],
+      }, {
+        frame: 898,
+        position: [8.75, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-6-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-8.75, 0.135, 11.4],
+      }, {
+        frame: 898,
+        position: [-8.75, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-6-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-3.75, 0.135, 11.4],
+      }, {
+        frame: 898,
+        position: [-3.75, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-6-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [1.25, 0.135, 11.4],
+      }, {
+        frame: 898,
+        position: [1.25, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-6-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [6.25, 0.135, 11.4],
+      }, {
+        frame: 898,
+        position: [6.25, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-7-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-6.25, 0.135, 13.9],
+      }, {
+        frame: 898,
+        position: [-6.25, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-7-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-1.25, 0.135, 13.9],
+      }, {
+        frame: 898,
+        position: [-1.25, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-7-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [3.75, 0.135, 13.9],
+      }, {
+        frame: 898,
+        position: [3.75, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-7-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [8.75, 0.135, 13.9],
+      }, {
+        frame: 898,
+        position: [8.75, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-8-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-8.75, 0.135, 16.4],
+      }, {
+        frame: 898,
+        position: [-8.75, 0.135, 16.4],
+      }],
+    }, {
+      id: 'tile-8-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [-3.75, 0.135, 16.4],
+      }, {
+        frame: 898,
+        position: [-3.75, 0.135, 16.4],
+      }],
+    }, {
+      id: 'tile-8-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [1.25, 0.135, 16.4],
+      }, {
+        frame: 898,
+        position: [1.25, 0.135, 16.4],
+      }],
+    }, {
+      id: 'tile-8-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 830,
+        position: [6.25, 0.135, 16.4],
+      }, {
+        frame: 898,
+        position: [6.25, 0.135, 16.4],
+      }],
+    }, {
+      id: 'carpet',
+      shape: 'box',
+      size: [3.6, 0.07, 15],
+      color: '#991B1B',
+      keyframes: [{
+        frame: 830,
+        position: [0.6, 0.17, 5.0],
+      }, {
+        frame: 898,
+        position: [0.6, 0.17, 5.0],
+      }],
+    }, {
+      id: 'carpet-edge-l',
+      shape: 'box',
+      size: [0.28, 0.08, 15],
+      color: '#FACC15',
+      keyframes: [{
+        frame: 830,
+        position: [-1.05, 0.18, 5.0],
+      }, {
+        frame: 898,
+        position: [-1.05, 0.18, 5.0],
+      }],
+    }, {
+      id: 'carpet-edge-r',
+      shape: 'box',
+      size: [0.28, 0.08, 15],
+      color: '#FACC15',
+      keyframes: [{
+        frame: 830,
+        position: [2.25, 0.18, 5.0],
+      }, {
+        frame: 898,
+        position: [2.25, 0.18, 5.0],
+      }],
+    }, {
       id: 'laser-h0',
       shape: 'box',
       size: [5.6, 0.13, 0.13],
       color: '#EF4444',
       keyframes: [{
         frame: 830,
-        position: [1.3, 1.2, -0.4],
+        position: [0.6, 1.2, -0.4],
       }, {
         frame: 898,
-        position: [1.3, 1.2, -0.4],
+        position: [0.6, 1.2, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1610,10 +4595,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 830,
-        position: [1.3, 2.7, -0.4],
+        position: [0.6, 2.7, -0.4],
       }, {
         frame: 898,
-        position: [1.3, 2.7, -0.4],
+        position: [0.6, 2.7, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1624,10 +4609,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 830,
-        position: [1.3, 4.2, -0.4],
+        position: [0.6, 4.2, -0.4],
       }, {
         frame: 898,
-        position: [1.3, 4.2, -0.4],
+        position: [0.6, 4.2, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1638,10 +4623,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 830,
-        position: [1.3, 5.7, -0.4],
+        position: [0.6, 5.7, -0.4],
       }, {
         frame: 898,
-        position: [1.3, 5.7, -0.4],
+        position: [0.6, 5.7, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1652,10 +4637,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 830,
-        position: [-1.2, 3.45, -0.4],
+        position: [-1.9, 3.45, -0.4],
       }, {
         frame: 898,
-        position: [-1.2, 3.45, -0.4],
+        position: [-1.9, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1666,10 +4651,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 830,
-        position: [0.05, 3.45, -0.4],
+        position: [-0.65, 3.45, -0.4],
       }, {
         frame: 898,
-        position: [0.05, 3.45, -0.4],
+        position: [-0.65, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1680,10 +4665,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 830,
-        position: [1.3, 3.45, -0.4],
+        position: [0.6, 3.45, -0.4],
       }, {
         frame: 898,
-        position: [1.3, 3.45, -0.4],
+        position: [0.6, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1694,10 +4679,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 830,
-        position: [2.55, 3.45, -0.4],
+        position: [1.85, 3.45, -0.4],
       }, {
         frame: 898,
-        position: [2.55, 3.45, -0.4],
+        position: [1.85, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1708,10 +4693,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 830,
-        position: [3.8, 3.45, -0.4],
+        position: [3.1, 3.45, -0.4],
       }, {
         frame: 898,
-        position: [3.8, 3.45, -0.4],
+        position: [3.1, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1722,10 +4707,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#1F2937',
       keyframes: [{
         frame: 830,
-        position: [-1.65, 3.3, -0.4],
+        position: [-2.35, 3.3, -0.4],
       }, {
         frame: 898,
-        position: [-1.65, 3.3, -0.4],
+        position: [-2.35, 3.3, -0.4],
       }],
     }, {
       id: 'laser-eye0',
@@ -1734,10 +4719,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 830,
-        position: [-1.65, 6.75, -0.4],
+        position: [-2.35, 6.75, -0.4],
       }, {
         frame: 898,
-        position: [-1.65, 6.75, -0.4],
+        position: [-2.35, 6.75, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1748,10 +4733,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#1F2937',
       keyframes: [{
         frame: 830,
-        position: [4.25, 3.3, -0.4],
+        position: [3.55, 3.3, -0.4],
       }, {
         frame: 898,
-        position: [4.25, 3.3, -0.4],
+        position: [3.55, 3.3, -0.4],
       }],
     }, {
       id: 'laser-eye1',
@@ -1760,10 +4745,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 830,
-        position: [4.25, 6.75, -0.4],
+        position: [3.55, 6.75, -0.4],
       }, {
         frame: 898,
-        position: [4.25, 6.75, -0.4],
+        position: [3.55, 6.75, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1771,46 +4756,99 @@ export const CURRENT_STORY: MotionBlocksStory = {
       id: 'pedestal',
       shape: 'box',
       size: [2.4, 3.0, 2.4],
-      color: '#374151',
+      color: '#44403C',
       keyframes: [{
         frame: 830,
-        position: [1.3, 1.5, -1.2],
+        position: [0.6, 1.5, -1.2],
       }, {
         frame: 898,
-        position: [1.3, 1.5, -1.2],
+        position: [0.6, 1.5, -1.2],
       }],
     }, {
       id: 'pedestal-top',
       shape: 'box',
       size: [2.9, 0.35, 2.9],
-      color: '#4B5563',
+      color: '#78716C',
       keyframes: [{
         frame: 830,
-        position: [1.3, 3.1, -1.2],
+        position: [0.6, 3.1, -1.2],
       }, {
         frame: 898,
-        position: [1.3, 3.1, -1.2],
+        position: [0.6, 3.1, -1.2],
       }],
+    }, {
+      id: 'pedestal-trim',
+      shape: 'box',
+      size: [2.75, 0.5, 2.75],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 830,
+        position: [0.6, 0.35, -1.2],
+      }, {
+        frame: 898,
+        position: [0.6, 0.35, -1.2],
+      }],
+    }, {
+      id: 'spot-fixture',
+      shape: 'box',
+      size: [1.1, 0.55, 1.1],
+      color: '#111827',
+      keyframes: [{
+        frame: 830,
+        position: [0.6, 10.9, -1.2],
+      }, {
+        frame: 898,
+        position: [0.6, 10.9, -1.2],
+      }],
+    }, {
+      id: 'spot-glow',
+      shape: 'box',
+      size: [0.85, 0.25, 0.85],
+      color: '#FEF9C3',
+      keyframes: [{
+        frame: 830,
+        position: [0.6, 10.55, -1.2],
+      }, {
+        frame: 898,
+        position: [0.6, 10.55, -1.2],
+      }],
+      emissive: '#FDE047',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'spot-cone',
+      shape: 'box',
+      size: [2.5, 5.0, 2.5],
+      color: '#FEF9C3',
+      keyframes: [{
+        frame: 830,
+        position: [0.6, 7.9, -1.2],
+      }, {
+        frame: 898,
+        position: [0.6, 7.9, -1.2],
+      }],
+      opacity: 0.13,
+      emissive: '#FDE68A',
+      emissiveIntensity: 1.0,
     }, {
       id: 'diamond',
       shape: 'facet',
-      radius: 1.55,
+      radius: 1.1,
       detail: 0,
       color: '#A5F3FC',
       emissive: '#22D3EE',
       emissiveIntensity: 0.7,
       keyframes: [{
         frame: 830,
-        position: [1.3, 4.7, -1.2],
+        position: [0.6, 4.7, -1.2],
       }, {
         frame: 878,
-        position: [1.3, 4.7, -1.2],
+        position: [0.6, 4.7, -1.2],
       }, {
         frame: 891,
-        position: [0.15, 4.45, 0.9],
+        position: [0.55, 4.25, 0.9],
       }, {
         frame: 898,
-        position: [0.15, 4.45, 0.9],
+        position: [0.7, 4.25, 0.9],
       }],
     }, {
       id: 'powerbank',
@@ -1819,13 +4857,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#14532D',
       keyframes: [{
         frame: 830,
-        position: [-1.7, -2.5, 0.9],
+        position: [-2.0, -2.5, 0.9],
       }, {
         frame: 886,
-        position: [-1.7, -2.5, 0.9],
+        position: [-2.0, -2.5, 0.9],
       }, {
         frame: 898,
-        position: [-1.7, 3.55, 0.9],
+        position: [-2.0, 3.55, 0.9],
       }],
       emissive: '#22C55E',
       emissiveIntensity: 1.0,
@@ -1847,49 +4885,993 @@ export const CURRENT_STORY: MotionBlocksStory = {
     characters: {
       thief: [{
         frame: 898,
-        position: [-0.7, 0.0, 0.9],
+        position: [-1.0, 0.12, 0.9],
         rotationY: 0.4,
         anim: 'idle',
         expression: 'cool',
         chatBubble: '100%!',
       }, {
         frame: 912,
-        position: [-0.5, 0.0, 0.9],
+        position: [-0.8, 0.12, 0.9],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
       }, {
         frame: 958,
-        position: [8.8, 0.0, 0.9],
+        position: [8.8, 0.12, 0.9],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
       }],
       guard: [{
         frame: 898,
-        position: [4.9, 0.0, -3.9],
+        position: [4.4, 0.12, -3.6],
         rotationY: 0,
         anim: 'jump',
         expression: 'shocked',
       }, {
         frame: 958,
-        position: [4.9, 0.0, -3.9],
+        position: [4.4, 0.12, -3.6],
         rotationY: 0,
         anim: 'jump',
         expression: 'shocked',
       }],
     },
     fx: [{
+      id: 'museum-wall',
+      shape: 'box',
+      size: [26, 17.5, 0.6],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [0, 8.5, -5.6],
+      }, {
+        frame: 958,
+        position: [0, 8.5, -5.6],
+      }],
+    }, {
+      id: 'museum-wainscot',
+      shape: 'box',
+      size: [24, 3.2, 0.25],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 898,
+        position: [0, 1.6, -5.25],
+      }, {
+        frame: 958,
+        position: [0, 1.6, -5.25],
+      }],
+    }, {
+      id: 'museum-beam',
+      shape: 'box',
+      size: [26, 1.6, 0.9],
+      color: '#78716C',
+      keyframes: [{
+        frame: 898,
+        position: [0, 14.4, -5.2],
+      }, {
+        frame: 958,
+        position: [0, 14.4, -5.2],
+      }],
+    }, {
+      id: 'museum-cornice',
+      shape: 'box',
+      size: [26, 0.45, 1.0],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 898,
+        position: [0, 13.45, -5.15],
+      }, {
+        frame: 958,
+        position: [0, 13.45, -5.15],
+      }],
+    }, {
+      id: 'win-frame0',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 898,
+        position: [-7.6, 7.6, -5.24],
+      }, {
+        frame: 958,
+        position: [-7.6, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass0',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 898,
+        position: [-7.6, 7.6, -5.1],
+      }, {
+        frame: 958,
+        position: [-7.6, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v0',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 898,
+        position: [-7.6, 7.6, -5.0],
+      }, {
+        frame: 958,
+        position: [-7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h0',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 898,
+        position: [-7.6, 7.6, -5.0],
+      }, {
+        frame: 958,
+        position: [-7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch0',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 898,
+        position: [-7.6, 10.95, -5.18],
+      }, {
+        frame: 958,
+        position: [-7.6, 10.95, -5.18],
+      }],
+    }, {
+      id: 'win-frame1',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 898,
+        position: [-3.8, 7.6, -5.24],
+      }, {
+        frame: 958,
+        position: [-3.8, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass1',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 898,
+        position: [-3.8, 7.6, -5.1],
+      }, {
+        frame: 958,
+        position: [-3.8, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v1',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 898,
+        position: [-3.8, 7.6, -5.0],
+      }, {
+        frame: 958,
+        position: [-3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h1',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 898,
+        position: [-3.8, 7.6, -5.0],
+      }, {
+        frame: 958,
+        position: [-3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch1',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 898,
+        position: [-3.8, 10.95, -5.18],
+      }, {
+        frame: 958,
+        position: [-3.8, 10.95, -5.18],
+      }],
+    }, {
+      id: 'win-frame2',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 898,
+        position: [3.8, 7.6, -5.24],
+      }, {
+        frame: 958,
+        position: [3.8, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass2',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 898,
+        position: [3.8, 7.6, -5.1],
+      }, {
+        frame: 958,
+        position: [3.8, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v2',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 898,
+        position: [3.8, 7.6, -5.0],
+      }, {
+        frame: 958,
+        position: [3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h2',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 898,
+        position: [3.8, 7.6, -5.0],
+      }, {
+        frame: 958,
+        position: [3.8, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch2',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 898,
+        position: [3.8, 10.95, -5.18],
+      }, {
+        frame: 958,
+        position: [3.8, 10.95, -5.18],
+      }],
+    }, {
+      id: 'win-frame3',
+      shape: 'box',
+      size: [2.5, 6.4, 0.22],
+      color: '#57534E',
+      keyframes: [{
+        frame: 898,
+        position: [7.6, 7.6, -5.24],
+      }, {
+        frame: 958,
+        position: [7.6, 7.6, -5.24],
+      }],
+    }, {
+      id: 'win-glass3',
+      shape: 'box',
+      size: [2.15, 6.0, 0.14],
+      color: '#BAE6FD',
+      keyframes: [{
+        frame: 898,
+        position: [7.6, 7.6, -5.1],
+      }, {
+        frame: 958,
+        position: [7.6, 7.6, -5.1],
+      }],
+      emissive: '#7DD3FC',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'win-mull-v3',
+      shape: 'box',
+      size: [0.16, 6.0, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 898,
+        position: [7.6, 7.6, -5.0],
+      }, {
+        frame: 958,
+        position: [7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-mull-h3',
+      shape: 'box',
+      size: [2.15, 0.16, 0.1],
+      color: '#57534E',
+      keyframes: [{
+        frame: 898,
+        position: [7.6, 7.6, -5.0],
+      }, {
+        frame: 958,
+        position: [7.6, 7.6, -5.0],
+      }],
+    }, {
+      id: 'win-arch3',
+      shape: 'box',
+      size: [2.5, 0.5, 0.24],
+      color: '#78716C',
+      keyframes: [{
+        frame: 898,
+        position: [7.6, 10.95, -5.18],
+      }, {
+        frame: 958,
+        position: [7.6, 10.95, -5.18],
+      }],
+    }, {
+      id: 'panel0',
+      shape: 'box',
+      size: [1.7, 5.6, 0.18],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 898,
+        position: [-5.7, 7.4, -5.22],
+      }, {
+        frame: 958,
+        position: [-5.7, 7.4, -5.22],
+      }],
+    }, {
+      id: 'panel-in0',
+      shape: 'box',
+      size: [1.3, 5.1, 0.12],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 898,
+        position: [-5.7, 7.4, -5.1],
+      }, {
+        frame: 958,
+        position: [-5.7, 7.4, -5.1],
+      }],
+    }, {
+      id: 'panel1',
+      shape: 'box',
+      size: [1.7, 5.6, 0.18],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 898,
+        position: [0, 7.4, -5.22],
+      }, {
+        frame: 958,
+        position: [0, 7.4, -5.22],
+      }],
+    }, {
+      id: 'panel-in1',
+      shape: 'box',
+      size: [1.3, 5.1, 0.12],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 898,
+        position: [0, 7.4, -5.1],
+      }, {
+        frame: 958,
+        position: [0, 7.4, -5.1],
+      }],
+    }, {
+      id: 'panel2',
+      shape: 'box',
+      size: [1.7, 5.6, 0.18],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 898,
+        position: [5.7, 7.4, -5.22],
+      }, {
+        frame: 958,
+        position: [5.7, 7.4, -5.22],
+      }],
+    }, {
+      id: 'panel-in2',
+      shape: 'box',
+      size: [1.3, 5.1, 0.12],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 898,
+        position: [5.7, 7.4, -5.1],
+      }, {
+        frame: 958,
+        position: [5.7, 7.4, -5.1],
+      }],
+    }, {
+      id: 'column0',
+      shape: 'box',
+      size: [1.25, 13.8, 1.25],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 898,
+        position: [-6.4, 6.9, -3.4],
+      }, {
+        frame: 958,
+        position: [-6.4, 6.9, -3.4],
+      }],
+    }, {
+      id: 'column-base0',
+      shape: 'box',
+      size: [1.8, 1.1, 1.8],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 898,
+        position: [-6.4, 0.55, -3.4],
+      }, {
+        frame: 958,
+        position: [-6.4, 0.55, -3.4],
+      }],
+    }, {
+      id: 'column-cap0',
+      shape: 'box',
+      size: [1.9, 0.8, 1.9],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 898,
+        position: [-6.4, 13.55, -3.4],
+      }, {
+        frame: 958,
+        position: [-6.4, 13.55, -3.4],
+      }],
+    }, {
+      id: 'column-flute0',
+      shape: 'box',
+      size: [0.28, 12.6, 0.14],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 898,
+        position: [-6.4, 6.9, -2.72],
+      }, {
+        frame: 958,
+        position: [-6.4, 6.9, -2.72],
+      }],
+    }, {
+      id: 'column1',
+      shape: 'box',
+      size: [1.25, 13.8, 1.25],
+      color: '#F5F5F4',
+      keyframes: [{
+        frame: 898,
+        position: [6.4, 6.9, -3.4],
+      }, {
+        frame: 958,
+        position: [6.4, 6.9, -3.4],
+      }],
+    }, {
+      id: 'column-base1',
+      shape: 'box',
+      size: [1.8, 1.1, 1.8],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 898,
+        position: [6.4, 0.55, -3.4],
+      }, {
+        frame: 958,
+        position: [6.4, 0.55, -3.4],
+      }],
+    }, {
+      id: 'column-cap1',
+      shape: 'box',
+      size: [1.9, 0.8, 1.9],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 898,
+        position: [6.4, 13.55, -3.4],
+      }, {
+        frame: 958,
+        position: [6.4, 13.55, -3.4],
+      }],
+    }, {
+      id: 'column-flute1',
+      shape: 'box',
+      size: [0.28, 12.6, 0.14],
+      color: '#D6D3D1',
+      keyframes: [{
+        frame: 898,
+        position: [6.4, 6.9, -2.72],
+      }, {
+        frame: 958,
+        position: [6.4, 6.9, -2.72],
+      }],
+    }, {
+      id: 'museum-floor',
+      shape: 'box',
+      size: [28, 0.22, 32],
+      color: '#292524',
+      keyframes: [{
+        frame: 898,
+        position: [0, 0.01, 6.0],
+      }, {
+        frame: 958,
+        position: [0, 0.01, 6.0],
+      }],
+    }, {
+      id: 'tile-0-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-8.75, 0.135, -3.6],
+      }, {
+        frame: 958,
+        position: [-8.75, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-0-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-3.75, 0.135, -3.6],
+      }, {
+        frame: 958,
+        position: [-3.75, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-0-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [1.25, 0.135, -3.6],
+      }, {
+        frame: 958,
+        position: [1.25, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-0-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [6.25, 0.135, -3.6],
+      }, {
+        frame: 958,
+        position: [6.25, 0.135, -3.6],
+      }],
+    }, {
+      id: 'tile-1-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-6.25, 0.135, -1.1],
+      }, {
+        frame: 958,
+        position: [-6.25, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-1-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-1.25, 0.135, -1.1],
+      }, {
+        frame: 958,
+        position: [-1.25, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-1-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [3.75, 0.135, -1.1],
+      }, {
+        frame: 958,
+        position: [3.75, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-1-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [8.75, 0.135, -1.1],
+      }, {
+        frame: 958,
+        position: [8.75, 0.135, -1.1],
+      }],
+    }, {
+      id: 'tile-2-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-8.75, 0.135, 1.4],
+      }, {
+        frame: 958,
+        position: [-8.75, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-2-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-3.75, 0.135, 1.4],
+      }, {
+        frame: 958,
+        position: [-3.75, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-2-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [1.25, 0.135, 1.4],
+      }, {
+        frame: 958,
+        position: [1.25, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-2-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [6.25, 0.135, 1.4],
+      }, {
+        frame: 958,
+        position: [6.25, 0.135, 1.4],
+      }],
+    }, {
+      id: 'tile-3-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-6.25, 0.135, 3.9],
+      }, {
+        frame: 958,
+        position: [-6.25, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-3-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-1.25, 0.135, 3.9],
+      }, {
+        frame: 958,
+        position: [-1.25, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-3-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [3.75, 0.135, 3.9],
+      }, {
+        frame: 958,
+        position: [3.75, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-3-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [8.75, 0.135, 3.9],
+      }, {
+        frame: 958,
+        position: [8.75, 0.135, 3.9],
+      }],
+    }, {
+      id: 'tile-4-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-8.75, 0.135, 6.4],
+      }, {
+        frame: 958,
+        position: [-8.75, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-4-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-3.75, 0.135, 6.4],
+      }, {
+        frame: 958,
+        position: [-3.75, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-4-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [1.25, 0.135, 6.4],
+      }, {
+        frame: 958,
+        position: [1.25, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-4-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [6.25, 0.135, 6.4],
+      }, {
+        frame: 958,
+        position: [6.25, 0.135, 6.4],
+      }],
+    }, {
+      id: 'tile-5-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-6.25, 0.135, 8.9],
+      }, {
+        frame: 958,
+        position: [-6.25, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-5-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-1.25, 0.135, 8.9],
+      }, {
+        frame: 958,
+        position: [-1.25, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-5-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [3.75, 0.135, 8.9],
+      }, {
+        frame: 958,
+        position: [3.75, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-5-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [8.75, 0.135, 8.9],
+      }, {
+        frame: 958,
+        position: [8.75, 0.135, 8.9],
+      }],
+    }, {
+      id: 'tile-6-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-8.75, 0.135, 11.4],
+      }, {
+        frame: 958,
+        position: [-8.75, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-6-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-3.75, 0.135, 11.4],
+      }, {
+        frame: 958,
+        position: [-3.75, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-6-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [1.25, 0.135, 11.4],
+      }, {
+        frame: 958,
+        position: [1.25, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-6-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [6.25, 0.135, 11.4],
+      }, {
+        frame: 958,
+        position: [6.25, 0.135, 11.4],
+      }],
+    }, {
+      id: 'tile-7-1',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-6.25, 0.135, 13.9],
+      }, {
+        frame: 958,
+        position: [-6.25, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-7-3',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-1.25, 0.135, 13.9],
+      }, {
+        frame: 958,
+        position: [-1.25, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-7-5',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [3.75, 0.135, 13.9],
+      }, {
+        frame: 958,
+        position: [3.75, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-7-7',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [8.75, 0.135, 13.9],
+      }, {
+        frame: 958,
+        position: [8.75, 0.135, 13.9],
+      }],
+    }, {
+      id: 'tile-8-0',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-8.75, 0.135, 16.4],
+      }, {
+        frame: 958,
+        position: [-8.75, 0.135, 16.4],
+      }],
+    }, {
+      id: 'tile-8-2',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [-3.75, 0.135, 16.4],
+      }, {
+        frame: 958,
+        position: [-3.75, 0.135, 16.4],
+      }],
+    }, {
+      id: 'tile-8-4',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [1.25, 0.135, 16.4],
+      }, {
+        frame: 958,
+        position: [1.25, 0.135, 16.4],
+      }],
+    }, {
+      id: 'tile-8-6',
+      shape: 'box',
+      size: [2.45, 0.05, 2.45],
+      color: '#E7E5E4',
+      keyframes: [{
+        frame: 898,
+        position: [6.25, 0.135, 16.4],
+      }, {
+        frame: 958,
+        position: [6.25, 0.135, 16.4],
+      }],
+    }, {
+      id: 'carpet',
+      shape: 'box',
+      size: [3.6, 0.07, 15],
+      color: '#991B1B',
+      keyframes: [{
+        frame: 898,
+        position: [0.6, 0.17, 5.0],
+      }, {
+        frame: 958,
+        position: [0.6, 0.17, 5.0],
+      }],
+    }, {
+      id: 'carpet-edge-l',
+      shape: 'box',
+      size: [0.28, 0.08, 15],
+      color: '#FACC15',
+      keyframes: [{
+        frame: 898,
+        position: [-1.05, 0.18, 5.0],
+      }, {
+        frame: 958,
+        position: [-1.05, 0.18, 5.0],
+      }],
+    }, {
+      id: 'carpet-edge-r',
+      shape: 'box',
+      size: [0.28, 0.08, 15],
+      color: '#FACC15',
+      keyframes: [{
+        frame: 898,
+        position: [2.25, 0.18, 5.0],
+      }, {
+        frame: 958,
+        position: [2.25, 0.18, 5.0],
+      }],
+    }, {
       id: 'laser-h0',
       shape: 'box',
       size: [5.6, 0.13, 0.13],
       color: '#EF4444',
       keyframes: [{
         frame: 898,
-        position: [1.3, 1.2, -0.4],
+        position: [0.6, 1.2, -0.4],
       }, {
         frame: 958,
-        position: [1.3, 1.2, -0.4],
+        position: [0.6, 1.2, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1900,10 +5882,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 898,
-        position: [1.3, 2.7, -0.4],
+        position: [0.6, 2.7, -0.4],
       }, {
         frame: 958,
-        position: [1.3, 2.7, -0.4],
+        position: [0.6, 2.7, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1914,10 +5896,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 898,
-        position: [1.3, 4.2, -0.4],
+        position: [0.6, 4.2, -0.4],
       }, {
         frame: 958,
-        position: [1.3, 4.2, -0.4],
+        position: [0.6, 4.2, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1928,10 +5910,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 898,
-        position: [1.3, 5.7, -0.4],
+        position: [0.6, 5.7, -0.4],
       }, {
         frame: 958,
-        position: [1.3, 5.7, -0.4],
+        position: [0.6, 5.7, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1942,10 +5924,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 898,
-        position: [-1.2, 3.45, -0.4],
+        position: [-1.9, 3.45, -0.4],
       }, {
         frame: 958,
-        position: [-1.2, 3.45, -0.4],
+        position: [-1.9, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1956,10 +5938,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 898,
-        position: [0.05, 3.45, -0.4],
+        position: [-0.65, 3.45, -0.4],
       }, {
         frame: 958,
-        position: [0.05, 3.45, -0.4],
+        position: [-0.65, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1970,10 +5952,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 898,
-        position: [1.3, 3.45, -0.4],
+        position: [0.6, 3.45, -0.4],
       }, {
         frame: 958,
-        position: [1.3, 3.45, -0.4],
+        position: [0.6, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1984,10 +5966,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 898,
-        position: [2.55, 3.45, -0.4],
+        position: [1.85, 3.45, -0.4],
       }, {
         frame: 958,
-        position: [2.55, 3.45, -0.4],
+        position: [1.85, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -1998,10 +5980,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 898,
-        position: [3.8, 3.45, -0.4],
+        position: [3.1, 3.45, -0.4],
       }, {
         frame: 958,
-        position: [3.8, 3.45, -0.4],
+        position: [3.1, 3.45, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -2012,10 +5994,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#1F2937',
       keyframes: [{
         frame: 898,
-        position: [-1.65, 3.3, -0.4],
+        position: [-2.35, 3.3, -0.4],
       }, {
         frame: 958,
-        position: [-1.65, 3.3, -0.4],
+        position: [-2.35, 3.3, -0.4],
       }],
     }, {
       id: 'laser-eye0',
@@ -2024,10 +6006,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 898,
-        position: [-1.65, 6.75, -0.4],
+        position: [-2.35, 6.75, -0.4],
       }, {
         frame: 958,
-        position: [-1.65, 6.75, -0.4],
+        position: [-2.35, 6.75, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -2038,10 +6020,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#1F2937',
       keyframes: [{
         frame: 898,
-        position: [4.25, 3.3, -0.4],
+        position: [3.55, 3.3, -0.4],
       }, {
         frame: 958,
-        position: [4.25, 3.3, -0.4],
+        position: [3.55, 3.3, -0.4],
       }],
     }, {
       id: 'laser-eye1',
@@ -2050,10 +6032,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#EF4444',
       keyframes: [{
         frame: 898,
-        position: [4.25, 6.75, -0.4],
+        position: [3.55, 6.75, -0.4],
       }, {
         frame: 958,
-        position: [4.25, 6.75, -0.4],
+        position: [3.55, 6.75, -0.4],
       }],
       emissive: '#DC2626',
       emissiveIntensity: 1.0,
@@ -2061,43 +6043,96 @@ export const CURRENT_STORY: MotionBlocksStory = {
       id: 'pedestal',
       shape: 'box',
       size: [2.4, 3.0, 2.4],
-      color: '#374151',
+      color: '#44403C',
       keyframes: [{
         frame: 898,
-        position: [1.3, 1.5, -1.2],
+        position: [0.6, 1.5, -1.2],
       }, {
         frame: 958,
-        position: [1.3, 1.5, -1.2],
+        position: [0.6, 1.5, -1.2],
       }],
     }, {
       id: 'pedestal-top',
       shape: 'box',
       size: [2.9, 0.35, 2.9],
-      color: '#4B5563',
+      color: '#78716C',
       keyframes: [{
         frame: 898,
-        position: [1.3, 3.1, -1.2],
+        position: [0.6, 3.1, -1.2],
       }, {
         frame: 958,
-        position: [1.3, 3.1, -1.2],
+        position: [0.6, 3.1, -1.2],
       }],
+    }, {
+      id: 'pedestal-trim',
+      shape: 'box',
+      size: [2.75, 0.5, 2.75],
+      color: '#A8A29E',
+      keyframes: [{
+        frame: 898,
+        position: [0.6, 0.35, -1.2],
+      }, {
+        frame: 958,
+        position: [0.6, 0.35, -1.2],
+      }],
+    }, {
+      id: 'spot-fixture',
+      shape: 'box',
+      size: [1.1, 0.55, 1.1],
+      color: '#111827',
+      keyframes: [{
+        frame: 898,
+        position: [0.6, 10.9, -1.2],
+      }, {
+        frame: 958,
+        position: [0.6, 10.9, -1.2],
+      }],
+    }, {
+      id: 'spot-glow',
+      shape: 'box',
+      size: [0.85, 0.25, 0.85],
+      color: '#FEF9C3',
+      keyframes: [{
+        frame: 898,
+        position: [0.6, 10.55, -1.2],
+      }, {
+        frame: 958,
+        position: [0.6, 10.55, -1.2],
+      }],
+      emissive: '#FDE047',
+      emissiveIntensity: 1.0,
+    }, {
+      id: 'spot-cone',
+      shape: 'box',
+      size: [2.5, 5.0, 2.5],
+      color: '#FEF9C3',
+      keyframes: [{
+        frame: 898,
+        position: [0.6, 7.9, -1.2],
+      }, {
+        frame: 958,
+        position: [0.6, 7.9, -1.2],
+      }],
+      opacity: 0.13,
+      emissive: '#FDE68A',
+      emissiveIntensity: 1.0,
     }, {
       id: 'diamond',
       shape: 'facet',
-      radius: 0.9,
+      radius: 1.1,
       detail: 0,
       color: '#A5F3FC',
       emissive: '#22D3EE',
       emissiveIntensity: 0.7,
       keyframes: [{
         frame: 898,
-        position: [0.15, 4.45, 0.9],
+        position: [0.7, 4.25, 0.9],
       }, {
         frame: 912,
-        position: [0.35, 4.45, 0.9],
+        position: [0.9, 4.25, 0.9],
       }, {
         frame: 958,
-        position: [9.65, 4.45, 0.9],
+        position: [10.5, 4.25, 0.9],
       }],
     }, {
       id: 'powerbank',
@@ -2106,10 +6141,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#14532D',
       keyframes: [{
         frame: 898,
-        position: [-1.7, 3.55, 0.9],
+        position: [-2.0, 3.55, 0.9],
       }, {
         frame: 912,
-        position: [-1.5, 3.55, 0.9],
+        position: [-1.8, 3.55, 0.9],
       }, {
         frame: 958,
         position: [7.8, 3.55, 0.9],
@@ -2123,7 +6158,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#F8FAFC',
       keyframes: [{
         frame: 912,
-        position: [-2.5, 2.3, 0.9],
+        position: [-2.8, 2.3, 0.9],
       }, {
         frame: 958,
         position: [6.8, 2.3, 0.9],
@@ -2137,7 +6172,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#F8FAFC',
       keyframes: [{
         frame: 912,
-        position: [-2.5, 3.7, 0.9],
+        position: [-2.8, 3.7, 0.9],
       }, {
         frame: 958,
         position: [6.8, 3.7, 0.9],
@@ -2151,7 +6186,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#F8FAFC',
       keyframes: [{
         frame: 912,
-        position: [-2.5, 5.1, 0.9],
+        position: [-2.8, 5.1, 0.9],
       }, {
         frame: 958,
         position: [6.8, 5.1, 0.9],
@@ -2167,16 +6202,16 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 958,
       endFrame: 1017,
-      fromPos: [0.3, 6.4, 24],
-      toPos: [0.3, 6.1, 22.5],
+      fromPos: [0.3, 6.25, 23.25],
+      toPos: [0.3, 6.25, 23.25],
       fromTarget: [0.3, 3.6, 0],
       toTarget: [0.3, 3.6, 0],
       fov: 54,
     }, {
       startFrame: 1017,
       endFrame: 1076,
-      fromPos: [0.3, 6.4, 24],
-      toPos: [0.3, 6.1, 22.5],
+      fromPos: [0.3, 6.25, 23.25],
+      toPos: [0.3, 6.25, 23.25],
       fromTarget: [0.3, 3.6, 0],
       toTarget: [0.3, 3.6, 0],
       fov: 54,
@@ -2184,14 +6219,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
     characters: {
       thief: [{
         frame: 958,
-        position: [-2.7, 0.0, 1.4],
+        position: [-2.5, 0.0, 1.4],
         rotationY: 0.85,
         anim: 'walk',
         expression: 'panic',
         chatBubble: '3%',
       }, {
         frame: 1076,
-        position: [-2.3, 0.0, 1.4],
+        position: [-2.5, 0.0, 1.4],
         rotationY: 0.85,
         anim: 'walk',
         expression: 'panic',
@@ -2218,42 +6253,42 @@ export const CURRENT_STORY: MotionBlocksStory = {
         expression: 'cool',
         chatBubble: '98%',
       }, {
+        frame: 1000,
+        position: [8.6, 0.0, -3.2],
+        rotationY: 1.5708,
+        anim: 'sprint',
+        expression: 'cool',
+        chatBubble: '98%',
+      }, {
         frame: 1001,
-        position: [8.6, 0.0, -3.2],
-        rotationY: 1.5708,
-        anim: 'sprint',
-        expression: 'cool',
-        chatBubble: '98%',
-      }, {
-        frame: 1002,
         position: [-8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
-        frame: 1032,
+        frame: 1029,
         position: [8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
-        frame: 1033,
+        frame: 1030,
         position: [-8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
-        frame: 1063,
+        frame: 1059,
         position: [8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
         chatBubble: '98%',
       }, {
-        frame: 1064,
+        frame: 1060,
         position: [-8.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
@@ -2261,7 +6296,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         chatBubble: '98%',
       }, {
         frame: 1076,
-        position: [-1.72, 0.0, -3.2],
+        position: [1.6, 0.0, -3.2],
         rotationY: 1.5708,
         anim: 'sprint',
         expression: 'cool',
@@ -2283,26 +6318,26 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 971,
         position: [-10.6, 2.3, -3.2],
       }, {
+        frame: 1000,
+        position: [6.6, 2.3, -3.2],
+      }, {
         frame: 1001,
-        position: [6.6, 2.3, -3.2],
-      }, {
-        frame: 1002,
         position: [-10.6, 2.3, -3.2],
       }, {
-        frame: 1032,
+        frame: 1029,
         position: [6.6, 2.3, -3.2],
       }, {
-        frame: 1033,
+        frame: 1030,
         position: [-10.6, 2.3, -3.2],
       }, {
-        frame: 1063,
+        frame: 1059,
         position: [6.6, 2.3, -3.2],
       }, {
-        frame: 1064,
+        frame: 1060,
         position: [-10.6, 2.3, -3.2],
       }, {
         frame: 1076,
-        position: [-3.72, 2.3, -3.2],
+        position: [-0.4, 2.3, -3.2],
       }],
       emissive: '#E0F2FE',
       emissiveIntensity: 1.0,
@@ -2321,26 +6356,26 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 971,
         position: [-10.6, 3.7, -3.2],
       }, {
+        frame: 1000,
+        position: [6.6, 3.7, -3.2],
+      }, {
         frame: 1001,
-        position: [6.6, 3.7, -3.2],
-      }, {
-        frame: 1002,
         position: [-10.6, 3.7, -3.2],
       }, {
-        frame: 1032,
+        frame: 1029,
         position: [6.6, 3.7, -3.2],
       }, {
-        frame: 1033,
+        frame: 1030,
         position: [-10.6, 3.7, -3.2],
       }, {
-        frame: 1063,
+        frame: 1059,
         position: [6.6, 3.7, -3.2],
       }, {
-        frame: 1064,
+        frame: 1060,
         position: [-10.6, 3.7, -3.2],
       }, {
         frame: 1076,
-        position: [-3.72, 3.7, -3.2],
+        position: [-0.4, 3.7, -3.2],
       }],
       emissive: '#E0F2FE',
       emissiveIntensity: 1.0,
@@ -2359,26 +6394,26 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 971,
         position: [-10.6, 5.1, -3.2],
       }, {
+        frame: 1000,
+        position: [6.6, 5.1, -3.2],
+      }, {
         frame: 1001,
-        position: [6.6, 5.1, -3.2],
-      }, {
-        frame: 1002,
         position: [-10.6, 5.1, -3.2],
       }, {
-        frame: 1032,
+        frame: 1029,
         position: [6.6, 5.1, -3.2],
       }, {
-        frame: 1033,
+        frame: 1030,
         position: [-10.6, 5.1, -3.2],
       }, {
-        frame: 1063,
+        frame: 1059,
         position: [6.6, 5.1, -3.2],
       }, {
-        frame: 1064,
+        frame: 1060,
         position: [-10.6, 5.1, -3.2],
       }, {
         frame: 1076,
-        position: [-3.72, 5.1, -3.2],
+        position: [-0.4, 5.1, -3.2],
       }],
       emissive: '#E0F2FE',
       emissiveIntensity: 1.0,

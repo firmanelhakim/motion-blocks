@@ -101,6 +101,101 @@ def prison_fx(a, b, dark=False, lamp_on=True):
     return fx
 
 
+def slab_fx(a, b, z=0.5, depth=6.5):
+    """Pale pavement slab (top y=0) so dark shadow discs read against it
+    instead of vanishing on the dark road."""
+    return [box("pavement", a, b, [0, 0.06, z], [19, 0.2, depth], "#E5E7EB"),
+            box("curb", a, b, [0, 0.08, z + depth / 2 + 0.25], [19, 0.4, 0.5], "#6B7280")]
+
+
+def shadow_disc(fid, a, b, x, z=0.5, w=2.9, pos2=None):
+    return box(fid, a, b, [x, 0.21, z], [w, 0.1, 2.6], "#030712",
+               pos2=pos2, opacity=0.95)
+
+
+def cloud_fx(a, b):
+    """Readable cloud: cluster of overlapping white/grey spheres, fully in
+    frame, drifting slowly. No shadow discs in this scene (they vanish)."""
+    puffs = [(-2.9, 9.7, -6, 1.35, "#CBD5E1"), (-1.5, 10.35, -6, 1.75, "#F8FAFC"),
+             (0.1, 10.7, -6, 2.0, "#FFFFFF"), (1.7, 10.3, -6, 1.7, "#F1F5F9"),
+             (3.0, 9.65, -6, 1.3, "#CBD5E1"), (-0.8, 9.55, -5.6, 1.45, "#E2E8F0"),
+             (1.0, 9.5, -5.6, 1.4, "#E2E8F0"), (0.1, 9.25, -6.2, 1.55, "#94A3B8")]
+    out = []
+    for i, (x, y, z, r, c) in enumerate(puffs):
+        out.append({"id": f"cloud{i}", "shape": "sphere", "radius": r, "color": c,
+                    "opacity": 0.98,
+                    "keyframes": [{"frame": a, "position": [x - 1.2, y, z]},
+                                  {"frame": b, "position": [x + 1.2, y, z]}]})
+    return out
+
+
+def spotlight_fx(a, b, tag, x0, x1, z=0.5):
+    """Held pocket spotlight: dark torch body in the pointing hand
+    (hand ~ actor x+1.55, y=3.55 when facing +X), emissive lens, a
+    3-segment widening light cone down to a pale pool + dark shadow disc
+    ahead of the feet. Everything tracks the actor x0 -> x1."""
+    import math
+    out = []
+    hand = (1.55, 3.55)
+    target = (3.75, 0.3)  # ground pool centre, relative to actor
+    # torch body + lens + grip
+    out.append(box(f"{tag}-torch", a, b, [x0 + hand[0], hand[1], z], [0.95, 0.55, 0.55],
+                   "#111827", pos2=[x1 + hand[0], hand[1], z], rotation=[0, 0, -0.35]))
+    out.append(box(f"{tag}-lens", a, b, [x0 + hand[0] + 0.48, hand[1] - 0.17, z],
+                   [0.16, 0.5, 0.5], "#FEF9C3", emissive="#FDE047",
+                   pos2=[x1 + hand[0] + 0.48, hand[1] - 0.17, z], rotation=[0, 0, -0.35]))
+    out.append(box(f"{tag}-grip", a, b, [x0 + hand[0] - 0.25, hand[1] - 0.45, z],
+                   [0.32, 0.65, 0.32], "#374151",
+                   pos2=[x1 + hand[0] - 0.25, hand[1] - 0.45, z]))
+    # single translucent light cone hand -> ground pool (no emissive, so
+    # it stays see-through instead of reading as solid stacked boxes)
+    mx = hand[0] + 0.5 + (target[0] - hand[0] - 0.5) / 2
+    my = hand[1] - 0.2 + (target[1] - hand[1] + 0.2) / 2
+    seg_len = math.hypot(target[0] - hand[0] - 0.5, target[1] - hand[1] + 0.2) + 0.3
+    ang = math.atan2(target[1] - hand[1] + 0.2, target[0] - hand[0] - 0.5)
+    out.append(box(f"{tag}-cone", a, b, [x0 + mx, my, z], [seg_len, 1.35, 1.35],
+                   "#FEF08A", pos2=[x1 + mx, my, z], opacity=0.32,
+                   rotation=[0, 0, ang]))
+    # pale light pool + the shadow disc they step on, inside it
+    out.append(box(f"{tag}-pool", a, b, [x0 + target[0], 0.2, z], [3.4, 0.08, 2.7],
+                   "#FEF3C7", pos2=[x1 + target[0], 0.2, z], opacity=0.9,
+                   emissive="#FDE68A"))
+    out.append(box(f"{tag}-shadow", a, b, [x0 + target[0] + 0.35, 0.26, z],
+                   [3.3, 0.12, 2.6], "#030712",
+                   pos2=[x1 + target[0] + 0.35, 0.26, z], opacity=0.95))
+    return out
+
+
+def floodlight_fx(a, b):
+    """Sideways floodlight on a background pole at far left (never overlaps
+    actor heads): dark housing, emissive lens, yoke, and a translucent
+    angled beam cone washing down-right to the stretched shadow strips."""
+    import math
+    hx, hy, hz = -4.9, 8.3, -3.2
+    tx, ty = 1.5, 0.2
+    ang = math.atan2(ty - hy, tx - hx)
+    length = math.hypot(tx - hx, ty - hy)
+    fx = [box("flood-pole", a, b, [hx, 4.15, hz], [0.45, 8.3, 0.45], "#1F2937"),
+          box("flood-base", a, b, [hx, 0.5, hz], [1.6, 1.0, 1.6], "#374151"),
+          box("flood-yoke", a, b, [hx + 0.35, hy - 0.85, hz], [0.3, 1.1, 0.3], "#111827"),
+          # housing (dark shell) + lens (emissive) tilted down toward road
+          box("flood-housing", a, b, [hx + 0.55, hy, hz], [1.15, 2.0, 2.3], "#111827",
+              rotation=[0, 0, -0.62]),
+          box("flood-lens", a, b, [hx + 1.12, hy - 0.38, hz], [0.28, 1.65, 1.95],
+              "#FEF9C3", emissive="#FDE047", rotation=[0, 0, -0.62]),
+          box("flood-hood", a, b, [hx + 0.95, hy + 0.72, hz], [1.5, 0.22, 2.4],
+              "#374151", rotation=[0, 0, -0.62])]
+    # beam: two widening translucent segments housing -> ground
+    for i, (t0, t1, w) in enumerate([(0.04, 0.52, 1.9), (0.48, 1.0, 3.1)]):
+        mx = hx + 1.1 + (tx - hx - 1.1) * (t0 + t1) / 2
+        my = hy - 0.4 + (ty - hy + 0.4) * (t0 + t1) / 2
+        seg = length * (t1 - t0) + 0.3
+        fx.append(box(f"flood-beam{i}", a, b, [mx, my, hz + 0.7], [seg, w, w * 0.85],
+                      "#FEF08A", opacity=0.3,
+                      rotation=[0, 0, ang]))
+    return fx
+
+
 def scenes(T):
     B, END = T.B, T.END
     S2, S3, S4 = B["b3"] - 1, B["b4"] - 1, B["b5"] - 1
@@ -111,13 +206,13 @@ def scenes(T):
             "id": "hook", "location": "crossroads", "startFrame": 0, "endFrame": S2,
             "cameraShots": cover(0, S2, [lambda a, b: cam(a, b, 0, 19, static=True)]),
             "characters": {
-                "woman": [kf(0, [-4.5, 0, 0.5], 0.3, "idle", "panic", bubble="11:59"),
-                          kf(S2, [-4.5, 0, 0.5], 0.3, "idle", "panic")],
-                "prisoner": hold(0, S2, [0, 0, 0.5], 0, "idle", "deadpan"),
-                "man": hold(0, S2, [4.5, 0, 0.5], -0.3, "idle", "shocked"),
+                "woman": [kf(0, [-4.5, 0.16, 0.5], 0.3, "idle", "panic", bubble="11:59"),
+                          kf(S2, [-4.5, 0.16, 0.5], 0.3, "idle", "panic")],
+                "prisoner": hold(0, S2, [0, 0.16, 0.5], 0, "idle", "deadpan"),
+                "man": hold(0, S2, [4.5, 0.16, 0.5], -0.3, "idle", "shocked"),
             },
-            "fx": [shadow("sh1", 0, S2, -4.5, w=2.3), shadow("sh2", 0, S2, 0, w=2.3),
-                   shadow("sh3", 0, S2, 4.5, w=2.3)],
+            "fx": slab_fx(0, S2) + [shadow_disc("sh1", 0, S2, -4.5),
+                   shadow_disc("sh2", 0, S2, 0), shadow_disc("sh3", 0, S2, 4.5)],
         },
         {   # prisoner tries step, stuck in yard
             "id": "yard_intro", "location": "crossroads", "startFrame": S2, "endFrame": S3,
@@ -132,53 +227,45 @@ def scenes(T):
                    shadow("shg1", S2, S3, -5.2, z=0.2, w=2.3),
                    shadow("shg2", S2, S3, 5.1, z=0.2, w=2.3)],
         },
-        {   # floodlights stretch shadows: big lamp left, pale sidewalk slab,
-            # wide dark shadow strips, people walk right along them
+        {   # floodlights stretch shadows: background floodlight far left
+            # with housing+lens+beam, two separated shadow lanes on pale
+            # pavement, people walk right along their own stretched shadow
             "id": "flood", "location": "crossroads", "startFrame": S3, "endFrame": S4,
             "cameraShots": cover(S3, S4, [lambda a, b: cam(a, b, 0, 21, 3.8)]),
             "characters": {
-                "woman": [kf(S3, [-2.2, 0, 1.7], HALF, "walk", "smile"),
-                          kf(S4, [1.2, 0, 1.7], HALF, "walk", "smile")],
-                "man": [kf(S3, [2.6, 0, -0.9], HALF, "walk", "smile"),
-                        kf(S4, [5.6, 0, -0.9], HALF, "walk", "smile")],
+                "woman": [kf(S3, [-2.6, 0.16, 2.1], HALF, "walk", "smile"),
+                          kf(S4, [0.8, 0.16, 2.1], HALF, "walk", "smile")],
+                "man": [kf(S3, [1.8, 0.16, -1.5], HALF, "walk", "smile"),
+                        kf(S4, [4.9, 0.16, -1.5], HALF, "walk", "smile")],
             },
-            "fx": [box("sidewalk", S3, S4, [0, 0.1, 0.4], [19, 0.2, 6.5], "#E5E7EB"),
-                   box("flood-pole", S3, S4, [-2.9, 3.1, 4.6], [0.45, 6.2, 0.45], "#1F2937"),
-                   box("flood-base", S3, S4, [-2.9, 0.5, 4.6], [1.5, 1.0, 1.5], "#374151"),
-                   box("flood-head", S3, S4, [-2.5, 6.6, 4.6], [2.7, 1.8, 0.7], "#FEF08A",
-                       emissive="#FACC15", rotation=[0, 0, -0.35]),
-                   box("longsh1", S3, S4, [1.2, 0.26, 1.7], [13.0, 0.08, 2.3], "#030712", opacity=0.92),
-                   box("longsh2", S3, S4, [1.8, 0.26, -0.9], [12.0, 0.08, 2.3], "#030712", opacity=0.92)],
+            "fx": slab_fx(S3, S4, z=0.3, depth=8.0) + floodlight_fx(S3, S4) + [
+                   box("longsh1", S3, S4, [0.9, 0.21, 2.1], [12.5, 0.1, 2.1], "#030712", opacity=0.95),
+                   box("longsh2", S3, S4, [1.4, 0.21, -1.5], [11.5, 0.1, 2.1], "#030712", opacity=0.95)],
         },
-        {   # cloudy lockdown: grey cloud sphere, shadows gone, frozen
+        {   # cloudy lockdown: white/grey cloud cluster fully in frame,
+            # sky grey, pale pavement with NO shadow discs, everyone frozen
             "id": "cloud", "location": "crossroads", "skyColor": "#6B7280",
             "startFrame": S4, "endFrame": S5,
-            "cameraShots": cover(S4, S5, [lambda a, b: cam(a, b, 0, 19, 3.8)]),
+            "cameraShots": cover(S4, S5, [lambda a, b: cam(a, b, 0, 19, 4.4)]),
             "characters": {
-                "woman": hold(S4, S5, [-4.5, 0, 0.5], 0.3, "idle", "panic"),
-                "man": hold(S4, S5, [0, 0, 0.5], 0, "idle", "shocked"),
-                "guard1": hold(S4, S5, [4.5, 0, 0.5], -0.3, "idle", "panic"),
+                "woman": hold(S4, S5, [-4.5, 0.16, 0.5], 0.3, "idle", "panic"),
+                "man": hold(S4, S5, [0, 0.16, 0.5], 0, "idle", "shocked"),
+                "guard1": hold(S4, S5, [4.5, 0.16, 0.5], -0.3, "idle", "panic"),
             },
-            "fx": [{"id": "cloud", "shape": "sphere", "radius": 4.5, "color": "#4B5563",
-                    "opacity": 0.95,
-                    "keyframes": [{"frame": S4, "position": [-7, 10.5, -3]},
-                                  {"frame": S5, "position": [0, 10.5, -3]}]}],
+            "fx": slab_fx(S4, S5) + cloud_fx(S4, S5),
         },
-        {   # pocket spotlights: yellow beams ahead of feet
+        {   # pocket spotlights: held torches in pointing hands, visible
+            # light cones down to shadow discs ahead of their feet
             "id": "spot", "location": "crossroads", "startFrame": S5, "endFrame": S6,
             "cameraShots": cover(S5, S6, [lambda a, b: cam(a, b, 0, 19)]),
             "characters": {
-                "woman": [kf(S5, [-4, 0, 0.5], HALF, "point", "smile"),
-                          kf(S6, [-2, 0, 0.5], HALF, "walk", "smile")],
-                "man": [kf(S5, [2.5, 0, 0.5], HALF, "point", "smile"),
-                        kf(S6, [4.5, 0, 0.5], HALF, "walk", "smile")],
+                "woman": [kf(S5, [-4.6, 0.16, 0.5], HALF, "point", "smile"),
+                          kf(S6, [-3.0, 0.16, 0.5], HALF, "point", "smile")],
+                "man": [kf(S5, [1.4, 0.16, 0.5], HALF, "point", "smile"),
+                        kf(S6, [3.0, 0.16, 0.5], HALF, "point", "smile")],
             },
-            "fx": [box("beam1", S5, S6, [-1.2, 0.3, 0.5], [3.2, 0.5, 1.4], "#FDE68A",
-                       pos2=[0.8, 0.3, 0.5], opacity=0.55, emissive="#F59E0B"),
-                   box("beam2", S5, S6, [5.3, 0.3, 0.5], [3.2, 0.5, 1.4], "#FDE68A",
-                       pos2=[7.3, 0.3, 0.5], opacity=0.55, emissive="#F59E0B"),
-                   shadow("sh1", S5, S6, -2.5, w=4.5, pos2=[-0.5, 0.24, 0.5]),
-                   shadow("sh2", S5, S6, 4, w=4.5, pos2=[6, 0.24, 0.5])],
+            "fx": slab_fx(S5, S6) + spotlight_fx(S5, S6, "spot1", -4.6, -3.0)
+                  + spotlight_fx(S5, S6, "spot2", 1.4, 3.0),
         },
         {   # prison noon lamps overhead
             "id": "prison", "location": "crossroads", "startFrame": S6, "endFrame": S7,
@@ -228,12 +315,12 @@ def scenes(T):
             "id": "loop", "location": "crossroads", "startFrame": S9, "endFrame": END,
             "cameraShots": cover(S9, END, [lambda a, b: cam(a, b, 0, 19, static=True)]),
             "characters": {
-                "woman": [kf(S9, [-4.5, 0, 0.5], 0.3, "idle", "panic", bubble="11:59"),
-                          kf(END, [-4.5, 0, 0.5], 0.3, "idle", "panic")],
-                "prisoner": hold(S9, END, [0, 0, 0.5], 0, "idle", "deadpan"),
-                "man": hold(S9, END, [4.5, 0, 0.5], -0.3, "idle", "shocked"),
+                "woman": [kf(S9, [-4.5, 0.16, 0.5], 0.3, "idle", "panic", bubble="11:59"),
+                          kf(END, [-4.5, 0.16, 0.5], 0.3, "idle", "panic")],
+                "prisoner": hold(S9, END, [0, 0.16, 0.5], 0, "idle", "deadpan"),
+                "man": hold(S9, END, [4.5, 0.16, 0.5], -0.3, "idle", "shocked"),
             },
-            "fx": [shadow("sh1", S9, END, -4.5, w=2.3), shadow("sh2", S9, END, 0, w=2.3),
-                   shadow("sh3", S9, END, 4.5, w=2.3)],
+            "fx": slab_fx(S9, END) + [shadow_disc("sh1", S9, END, -4.5),
+                   shadow_disc("sh2", S9, END, 0), shadow_disc("sh3", S9, END, 4.5)],
         },
     ]

@@ -126,17 +126,48 @@ def walker(prefix, keys, body_size, body_color, leg_h=0.55, bob=0.16):
     return fx
 
 
-def sneakers(prefix, keys, z):
-    """A pair of red sneakers tiptoeing; keys=[(frame, x), ...]."""
+def sneakers(prefix, keys, z=None):
+    """A pair of red sneakers tiptoeing in profile (toe to -X, the way they
+    walk): white sole, red upper, rounded toe cap, tall heel counter,
+    tongue and white laces. keys=[(frame, [x, z]), ...]; the pair bobs
+    alternately so it reads as tiptoeing. z arg kept for old call sites."""
     fx = []
-    for i, dz in enumerate([-0.55, 0.55]):
-        wkeys = [(f, [x, 0.62, z + dz]) for f, x in keys]
-        fx += walker(f"{prefix}{i}", wkeys, [1.25, 0.55, 0.6],
-                     "#DC2626" if i == 0 else "#B91C1C", leg_h=0.42, bob=0.2)
-        fx.append({"id": f"{prefix}{i}sole", "shape": "box", "size": [1.35, 0.18, 0.68],
-                   "color": "#FFFFFF", "roughness": 0.6,
-                   "keyframes": [{"frame": f, "position": [p[0], 0.42, p[2]]}
-                                 for f, p in wkeys]})
+    # parts: (suffix, dx, dy, dz, size, color, rotz) toe toward -X
+    parts = [
+        ("sole", 0, 0.16, 0, [2.05, 0.3, 0.88], "#FFFFFF", 0),
+        ("midsole", 0, 0.38, 0, [1.95, 0.16, 0.84], "#FCA5A5", 0),
+        ("upper", 0.18, 0.68, 0, [1.55, 0.52, 0.8], "#DC2626", 0),
+        ("toe", -0.82, 0.52, 0, [0.62, 0.5, 0.82], "#B91C1C", 0.35),
+        ("toecap", -1.02, 0.4, 0, [0.34, 0.34, 0.84], "#FFFFFF", 0.2),
+        ("heel", 0.82, 0.72, 0, [0.48, 0.78, 0.82], "#991B1B", 0),
+        ("collar", 0.62, 1.16, 0, [0.78, 0.22, 0.84], "#7F1D1D", 0),
+        ("opening", 0.55, 1.06, 0, [0.62, 0.26, 0.6], "#450A0A", 0),
+        ("tongue", -0.05, 0.98, 0, [0.85, 0.2, 0.62], "#EF4444", -0.45),
+        ("lace0", -0.42, 0.86, 0, [0.16, 0.14, 0.7], "#FFFFFF", -0.45),
+        ("lace1", -0.16, 0.97, 0, [0.16, 0.14, 0.7], "#FFFFFF", -0.45),
+        ("lace2", 0.1, 1.08, 0, [0.16, 0.14, 0.7], "#FFFFFF", -0.45),
+        ("stripe", 0.25, 0.66, 0.42, [1.1, 0.2, 0.06], "#FFFFFF", 0.25),
+    ]
+    for i, (dz, dxoff) in enumerate([(-0.38, 1.18), (0.38, -1.18)]):
+        for suffix, dx, dy, pdz, size, color, rotz in parts:
+            kfs = []
+            for fi, (f, pos) in enumerate(keys):
+                bob = 0.22 if (fi + i) % 2 else 0.0
+                # insert a mid bob between keys for the tiptoe step
+                kfs.append({"frame": f, "position": [pos[0] + dxoff + dx,
+                                                     dy + bob, pos[1] + dz + pdz]})
+                if fi + 1 < len(keys):
+                    nf, npos = keys[fi + 1]
+                    if nf - f > 12:
+                        kfs.append({"frame": (f + nf) // 2,
+                                    "position": [(pos[0] + npos[0]) / 2 + dxoff + dx,
+                                                 dy + (0.22 - bob),
+                                                 (pos[1] + npos[1]) / 2 + dz + pdz]})
+            d = {"id": f"{prefix}{i}{suffix}", "shape": "box", "size": size,
+                 "color": color, "roughness": 0.55, "keyframes": kfs}
+            if rotz:
+                d["rotation"] = [0, 0, rotz]
+            fx.append(d)
     return fx
 
 
@@ -235,17 +266,15 @@ def compass(prefix, center_keys, needle_keys, R=1.0):
     return fx
 
 
-WOMAN_HOOK = [-3.5, 0, 1.9]
-COMPASS_HOOK = [-1.55, 3.45, 3.1]
-CAT_HOOK = [5.3, 0, -0.9]
+WOMAN_HOOK = [-3.2, 0, 0.8]
+COMPASS_HOOK = [-1.3, 3.45, 2.0]
+CAT_HOOK = [4.7, 0, 0.6]
 
 
-def hook_fx(prefix, start, end, needle_keys, shoe_keys, toaster_keys):
+def hook_fx(prefix, start, end, needle_keys, shoe_keys):
     return (compass(prefix + "compass", [(start, COMPASS_HOOK), (end, COMPASS_HOOK)],
                     needle_keys, R=1.0)
-            + sneakers(prefix + "shoe", shoe_keys, 3.4)
-            + walker(prefix + "toaster", toaster_keys, [1.15, 0.85, 0.8],
-                     "#9CA3AF", leg_h=0.5, bob=0.14))
+            + sneakers(prefix + "shoe", shoe_keys))
 
 
 def scenes(T):
@@ -261,19 +290,21 @@ def scenes(T):
 
     scenes = []
 
-    # 1. HOOK - shop: lead holds the $5 compass, needle swings in the first
-    # second and snaps at the escaping sneakers; cat watches.
+    # 1. HOOK - front yard at dawn: lead holds the $5 compass, "6:00 AM"
+    # bubble, and her red sneakers tiptoe in profile away from the front
+    # door across the foreground; cat watches by the door.
     scenes.append({
-        "id": "hook", "location": "shop",
+        "id": "hook", "location": "house", "variant": "blue",
         "startFrame": 0, "endFrame": S2,
         "cameraShots": cover(0, S2, [lambda a, b: static_cam(a, b, cx=0.0, dist=21.5, ty=3.4)]),
         "fx": hook_fx("", 0, S2,
                       [(0, 0.0, 0.0), (7, -2.2, 0.7), (14, 1.9, 1.0), (21, -1.1, 1.0),
                        (28, 0.75, 1.0), (38, 1.4, 1.0), (90, 1.5, 1.0), (S2, 1.5, 1.0)],
-                      [(6, 1.6), (S2, 5.0)],
-                      [(6, [0.8, 0.85, 4.4]), (S2, [3.8, 0.85, 4.4])]),
+                      [(0, [2.9, 3.0]), (70, [1.4, 3.7]), (140, [0.0, 4.2]),
+                       (S2, [-1.0, 4.6])]),
         "characters": {
-            "woman": [kf(0, WOMAN_HOOK, 0.25, "point", "shocked", bubble="$5 compass!"),
+            "woman": [kf(0, WOMAN_HOOK, 0.25, "point", "shocked", bubble="6:00 AM"),
+                      kf(52, WOMAN_HOOK, 0.25, "point", "shocked", bubble="$5 compass!"),
                       kf(S2, WOMAN_HOOK, 0.25, "point", "shocked", bubble="$5 compass!")],
             "cat": hold(0, S2, CAT_HOOK, -0.8, "idle", "smile"),
         },
@@ -305,24 +336,24 @@ def scenes(T):
         "startFrame": S3, "endFrame": S4,
         "cameraShots": cover(S3, S4, [lambda a, b: cam(a, b, cx=0, dist=19.5, ty=3.5, fov=58)]),
         "fx": [
-            box("fridge", S3, S4, [3.4, 2.35, -1.0], [2.4, 4.7, 2.1], "#E5E7EB", rough=0.35),
-            box("fridgedoor", S3, S4, [3.4, 3.6, 0.08], [2.2, 0.1, 0.08], "#9CA3AF"),
-            box("fridgehandle", S3, S4, [4.35, 2.9, 0.14], [0.16, 1.1, 0.14], "#6B7280"),
+            box("fridge", S3, S4, [3.1, 2.35, -1.0], [2.4, 4.7, 2.1], "#E5E7EB", rough=0.35),
+            box("fridgedoor", S3, S4, [3.1, 3.6, 0.08], [2.2, 0.1, 0.08], "#9CA3AF"),
+            box("fridgehandle", S3, S4, [4.05, 2.9, 0.14], [0.16, 1.1, 0.14], "#6B7280"),
             {"id": "chain0", "shape": "ring", "radius": 1.92, "tube": 0.14,
              "color": "#374151", "roughness": 0.45, "rotation": [math.pi / 2, 0, 0],
-             "keyframes": [{"frame": S3, "position": [3.4, 2.7, -1.0]},
-                           {"frame": S4, "position": [3.4, 2.7, -1.0]}]},
+             "keyframes": [{"frame": S3, "position": [3.1, 2.7, -1.0]},
+                           {"frame": S4, "position": [3.1, 2.7, -1.0]}]},
             {"id": "chain1", "shape": "ring", "radius": 1.92, "tube": 0.14,
              "color": "#374151", "roughness": 0.45, "rotation": [math.pi / 2, 0, 0],
-             "keyframes": [{"frame": S3, "position": [3.4, 1.35, -1.0]},
-                           {"frame": S4, "position": [3.4, 1.35, -1.0]}]},
-            box("padlock", S3, S4, [3.4, 2.05, 0.95], [0.68, 0.82, 0.36], "#F59E0B",
+             "keyframes": [{"frame": S3, "position": [3.1, 1.35, -1.0]},
+                           {"frame": S4, "position": [3.1, 1.35, -1.0]}]},
+            box("padlock", S3, S4, [3.1, 2.05, 0.95], [0.68, 0.82, 0.36], "#F59E0B",
                 emissive="#92400E", ei=0.35, rough=0.3),
             {"id": "shackle", "shape": "ring", "radius": 0.3, "tube": 0.09,
              "color": "#6B7280", "roughness": 0.35, "rotation": [0, 0, 0],
-             "keyframes": [{"frame": S3, "position": [3.4, 2.62, 0.95]},
-                           {"frame": S4, "position": [3.4, 2.62, 0.95]}]},
-        ] + sneakers("lockshoe", [(S3, 0.2), (S4, 0.2)], 3.2) + [
+             "keyframes": [{"frame": S3, "position": [3.1, 2.62, 0.95]},
+                           {"frame": S4, "position": [3.1, 2.62, 0.95]}]},
+        ] + sneakers("lockshoe", [(S3, [0.2, 3.2]), (S4, [0.2, 3.2])]) + [
             {"id": "shoechain", "shape": "ring", "radius": 1.05, "tube": 0.12,
              "color": "#374151", "roughness": 0.45, "rotation": [math.pi / 2, 0, 0],
              "keyframes": [{"frame": S3, "position": [0.2, 0.55, 3.2]},
@@ -331,9 +362,9 @@ def scenes(T):
                 emissive="#92400E", ei=0.35, rough=0.3),
         ],
         "characters": {
-            "sleeper": [kf(S3, [-3.7, 0, 1.4], 0.55, "point", "angry", bubble="Stay. Put."),
-                        kf(B["b4"] + 55, [-3.7, 0, 1.4], 0.55, "idle", "angry"),
-                        kf(S4, [-3.7, 0, 1.4], 0.55, "idle", "angry")],
+            "sleeper": [kf(S3, [-2.9, 0, 1.4], 0.55, "point", "angry", bubble="Stay. Put."),
+                        kf(B["b4"] + 55, [-2.9, 0, 1.4], 0.55, "idle", "angry"),
+                        kf(S4, [-2.9, 0, 1.4], 0.55, "idle", "angry")],
         },
     })
 
@@ -355,11 +386,11 @@ def scenes(T):
                             "color": col, "roughness": 0.85,
                             "keyframes": [{"frame": f, "position": [p[0] + dx, 1.55, p[2]]}
                                           for f, p in keys]})
-    mayor_keys = [(S4, -2.7), (S4 + 38, -2.7), (S4 + 54, 0.0), (S5, 0.0)]
+    mayor_keys = [(S4, 0.0), (S5, 0.0)]
 
     def mayor_fx(fid, shape, dx, dy, dz, **kw):
         d = {"id": fid, "shape": shape,
-             "keyframes": [{"frame": f, "position": [-0.6 + dx, y + dy, -0.4 + dz]}
+             "keyframes": [{"frame": f, "position": [1.4 + dx, y + dy, 2.8 + dz]}
                            for f, y in mayor_keys]}
         d.update(kw)
         return d
@@ -371,73 +402,108 @@ def scenes(T):
         "fx": couches + [
             box("carbody", S4, S5, [5.0, 1.1, -4.9], [4.4, 1.25, 2.1], "#2563EB", rough=0.35),
             box("carcab", S4, S5, [4.8, 2.2, -4.9], [2.3, 1.05, 1.9], "#1E3A8A", rough=0.3),
-            mayor_fx("sash", "box", 0, 2.95, 0.68, size=[0.58, 2.7, 0.18],
+            mayor_fx("sash", "box", 0, 2.7, 0.68, size=[0.58, 2.7, 0.18],
                      color="#DC2626", rotation=[0, 0, 0.72], roughness=0.6),
-            mayor_fx("chain", "ring", 0, 4.05, 0.4, radius=0.54, tube=0.1,
+            mayor_fx("chain", "ring", 0, 3.45, 0.45, radius=0.54, tube=0.1,
                      color="#FBBF24", roughness=0.3, emissive="#92400E",
                      emissiveIntensity=0.4, rotation=[0.55, 0, 0]),
-            mayor_fx("medal", "sphere", 0, 3.3, 0.82, radius=0.3,
+            mayor_fx("medal", "sphere", 0, 2.85, 0.85, radius=0.3,
                      color="#F59E0B", roughness=0.3, emissive="#92400E",
                      emissiveIntensity=0.45),
         ],
         "characters": {
-            "driver": [kf(S4, [4.6, 0, 3.2], -0.6, "point", "shocked", bubble="Couch crossing!"),
-                       kf(S4 + 45, [4.6, 0, 3.2], -0.6, "idle", "deadpan"),
-                       kf(S5, [4.6, 0, 3.2], -0.6, "idle", "deadpan")],
-            "mayor": [kf(f, [-0.6, y, -0.4], 0.1, "celebrate" if y == 0 else "idle",
-                         "shocked" if y == 0 else "deadpan",
-                         bubble="MAYOR" if y == 0 else None)
-                      for f, y in mayor_keys],
+            "driver": [kf(S4, [-3.1, 0, 3.4], 0.6, "point", "shocked", bubble="Couch crossing!"),
+                       kf(S4 + 45, [-3.1, 0, 3.4], 0.6, "idle", "deadpan"),
+                       kf(S5, [-3.1, 0, 3.4], 0.6, "idle", "deadpan")],
+            "mayor": [kf(S4, [1.4, 0, 2.8], 0.1, "idle", "deadpan"),
+                      kf(S4 + 40, [1.4, 0, 2.8], 0.1, "celebrate", "shocked", bubble="MAYOR"),
+                      kf(S5, [1.4, 0, 2.8], 0.1, "celebrate", "shocked")],
         },
     })
 
-    # 5. THRIFT CIRCLES - playground: compass needle tracks the circling
-    # items; lost-cat poster and empty cat bed stage the missing cat.
-    items = []
-    for i, (col, size) in enumerate([("#EC4899", [1.3, 1.9, 1.3]),
-                                     ("#22C55E", [1.6, 1.25, 1.6]),
-                                     ("#EAB308", [1.15, 2.3, 1.15])]):
-        keys = []
+    # 5. THRIFT CIRCLES - playground: a lamp, a chair and a TV wander in
+    # confused circles; lost-cat poster and empty cat bed stage the cat.
+    def circling(prefix, phase, parts):
+        """parts=[(suffix,dx,dy,dz,size,color,rotz)] around a circling centre."""
+        fx = []
         steps = 8
-        for s in range(steps + 1):
-            f = S5 + round((S6 - S5) * s / steps)
-            ang = i * 2.1 + s * (math.pi / 2)
-            keys.append((f, [1.9 + 2.7 * math.cos(ang), size[1] / 2 + 0.5,
-                             0.6 + 2.7 * math.sin(ang)]))
-        items += walker(f"thrift{i}", keys, size, col, leg_h=0.5, bob=0.1)
+        centres = []
+        for st in range(steps + 1):
+            f = S5 + round((S6 - S5) * st / steps)
+            ang = phase + st * (math.pi / 2)
+            centres.append((f, [1.6 + 2.35 * math.cos(ang), 0,
+                                0.3 + 2.35 * math.sin(ang)]))
+        for suffix, dx, dy, dz, size, color, rotz in parts:
+            d = {"id": prefix + suffix, "shape": "box", "size": size,
+                 "color": color, "roughness": 0.7,
+                 "keyframes": [{"frame": f, "position": [c[0] + dx, dy, c[2] + dz]}
+                               for f, c in centres]}
+            if rotz:
+                d["rotation"] = [0, 0, rotz]
+            fx.append(d)
+        for j, dx in enumerate((-0.4, 0.4)):
+            fx.append({"id": f"{prefix}leg{j}", "shape": "box",
+                       "size": [0.22, 0.5, 0.22], "color": "#374151", "roughness": 0.8,
+                       "keyframes": [{"frame": f, "position": [c[0] + dx, 0.25, c[2]]}
+                                     for f, c in centres]})
+        return fx
+
+    items = []
+    items += circling("lamp", 0.0, [
+        ("base", 0, 0.62, 0, [0.95, 0.24, 0.95], "#92400E", 0),
+        ("pole", 0, 1.55, 0, [0.2, 1.7, 0.2], "#78350F", 0),
+        ("shade", 0, 2.75, 0, [1.45, 1.05, 1.45], "#F59E0B", 0),
+        ("shadetop", 0, 3.38, 0, [0.95, 0.28, 0.95], "#D97706", 0),
+        ("bulb", 0, 2.28, 0.55, [0.5, 0.5, 0.3], "#FEF9C3", 0),
+    ])
+    items += circling("chair", 2.1, [
+        ("seat", 0, 1.15, 0, [1.6, 0.3, 1.5], "#22C55E", 0),
+        ("back", 0, 2.25, -0.65, [1.6, 2.0, 0.3], "#16A34A", 0),
+        ("backtop", 0, 3.35, -0.65, [1.75, 0.3, 0.36], "#15803D", 0),
+        ("arm0", -0.85, 1.75, 0, [0.3, 0.9, 1.5], "#16A34A", 0),
+        ("arm1", 0.85, 1.75, 0, [0.3, 0.9, 1.5], "#16A34A", 0),
+    ])
+    items += circling("tv", 4.2, [
+        ("body", 0, 1.75, 0, [2.0, 1.55, 0.85], "#1F2937", 0),
+        ("screen", 0, 1.82, 0.46, [1.65, 1.2, 0.12], "#7DD3FC", 0),
+        ("stand", 0, 0.78, 0, [0.35, 0.55, 0.5], "#374151", 0),
+        ("foot", 0, 0.55, 0, [1.3, 0.18, 0.8], "#111827", 0),
+        ("ant0", -0.55, 3.15, 0, [0.1, 1.5, 0.1], "#9CA3AF", 0.55),
+        ("ant1", 0.55, 3.15, 0, [0.1, 1.5, 0.1], "#9CA3AF", -0.55),
+    ])
     scenes.append({
         "id": "thrift", "location": "playground",
         "startFrame": S5, "endFrame": S6,
         "cameraShots": cover(S5, S6, [lambda a, b: cam(a, b, cx=0.2, dist=21, ty=3.4)]),
         "fx": items + compass(
-            "thriftcompass", [(S5, [-2.5, 3.45, 3.6]), (S6, [-2.5, 3.45, 3.6])],
+            "thriftcompass", [(S5, [-1.85, 3.45, 3.7]), (S6, [-1.85, 3.45, 3.7])],
             [(S5, 1.2, 1.0), (S5 + 24, 2.2, 1.0), (S5 + 48, 0.6, 1.0),
              (S5 + 72, 1.9, 1.0), (S5 + 96, 0.9, 1.0), (S6, 1.5, 1.0)], R=0.95) + [
-            # lost-cat poster on a post
-            box("posterpost", S5, S6, [6.8, 1.5, -3.7], [0.24, 3.0, 0.24], "#78350F"),
-            box("poster", S5, S6, [6.8, 3.35, -3.6], [1.75, 2.15, 0.16], "#FFFFFF", rough=0.8),
-            box("postercatbody", S5, S6, [6.8, 3.1, -3.48], [0.9, 0.75, 0.1], "#6B7280"),
-            box("postercathead", S5, S6, [6.8, 3.78, -3.48], [0.58, 0.52, 0.1], "#6B7280"),
-            box("postercatear0", S5, S6, [6.58, 4.14, -3.48], [0.22, 0.3, 0.1],
+            # lost-cat poster on a post, pulled inside the frame
+            box("posterpost", S5, S6, [5.0, 1.5, 1.9], [0.24, 3.0, 0.24], "#78350F"),
+            box("poster", S5, S6, [5.0, 3.35, 2.0], [1.75, 2.15, 0.16], "#FFFFFF", rough=0.8),
+            box("postercatbody", S5, S6, [5.0, 3.1, 2.12], [0.9, 0.75, 0.1], "#6B7280"),
+            box("postercathead", S5, S6, [5.0, 3.78, 2.12], [0.58, 0.52, 0.1], "#6B7280"),
+            box("postercatear0", S5, S6, [4.78, 4.14, 2.12], [0.22, 0.3, 0.1],
                 "#6B7280", rot=[0, 0, 0.5]),
-            box("postercatear1", S5, S6, [7.02, 4.14, -3.48], [0.22, 0.3, 0.1],
+            box("postercatear1", S5, S6, [5.22, 4.14, 2.12], [0.22, 0.3, 0.1],
                 "#6B7280", rot=[0, 0, -0.5]),
-            box("posterbar", S5, S6, [6.8, 2.55, -3.48], [1.35, 0.3, 0.1], "#DC2626"),
+            box("posterbar", S5, S6, [5.0, 2.55, 2.12], [1.35, 0.3, 0.1], "#DC2626"),
             # empty cat bed
             {"id": "catbed", "shape": "ring", "radius": 0.95, "tube": 0.32,
              "color": "#EC4899", "roughness": 0.9, "rotation": [math.pi / 2, 0, 0],
-             "keyframes": [{"frame": S5, "position": [4.6, 0.34, 3.1]},
-                           {"frame": S6, "position": [4.6, 0.34, 3.1]}]},
+             "keyframes": [{"frame": S5, "position": [3.3, 0.34, 3.7]},
+                           {"frame": S6, "position": [3.3, 0.34, 3.7]}]},
             {"id": "catbedcushion", "shape": "sphere", "radius": 0.72,
              "color": "#FCE7F3", "roughness": 0.95,
-             "keyframes": [{"frame": S5, "position": [4.6, 0.02, 3.1]},
-                           {"frame": S6, "position": [4.6, 0.02, 3.1]}]},
+             "keyframes": [{"frame": S5, "position": [3.3, 0.02, 3.7]},
+                           {"frame": S6, "position": [3.3, 0.02, 3.7]}]},
         ],
         "characters": {
-            "woman": [kf(S5, [-4.4, 0, 2.4], 0.45, "point", "deadpan", bubble="Poor things."),
-                      kf(B["b7"], [-4.4, 0, 2.4], 0.45, "point", "shocked",
-                         bubble="LOST CAT", bubble_anchor=[6.8, 4.85, -3.6]),
-                      kf(S6, [-4.4, 0, 2.4], 0.45, "idle", "smile")],
+            "woman": [kf(S5, [-2.8, 0, 1.2], 0.45, "point", "deadpan", bubble="Poor things."),
+                      kf(B["b7"], [-2.8, 0, 1.2], 0.45, "point", "shocked",
+                         bubble="LOST CAT", bubble_anchor=[5.0, 4.35, 2.05]),
+                      kf(S6, [-2.8, 0, 1.2], 0.45, "idle", "smile")],
         },
     })
 
@@ -448,13 +514,13 @@ def scenes(T):
         "startFrame": S6, "endFrame": S7,
         "cameraShots": cover(S6, S7, [lambda a, b: cam(a, b, cx=0, dist=19.5, ty=3.5, fov=58)]),
         "fx": compass("twistcompass",
-                      [(S6, [-1.95, 3.45, 3.0]), (B["b9"], [-1.95, 3.45, 3.0]),
-                       (S7, [0.95, 3.45, 3.2])],
+                      [(S6, [-1.55, 3.45, 3.0]), (B["b9"], [-1.55, 3.45, 3.0]),
+                       (S7, [0.75, 3.45, 3.2])],
                       [(S6, 2.0, 1.0), (S6 + 30, 1.2, 1.0), (B["b9"], 1.9, 1.0),
                        (B["b9"] + 45, 1.35, 1.0), (S7, 1.85, 1.0)], R=0.95)
               + walker("losttoaster", [(S6, [3.1, 0.85, -1.9]), (S7, [3.1, 0.85, -1.9])],
                        [1.3, 0.95, 0.9], "#9CA3AF", leg_h=0.5, bob=0.05)
-              + sneakers("lostshoe", [(S6, 5.1), (S7, 5.1)], 0.6)
+              + sneakers("lostshoe", [(S6, [3.7, 0.6]), (S7, [3.7, 0.6])])
               + [{"id": "lostkeys", "shape": "ring", "radius": 0.34, "tube": 0.09,
                   "color": "#FBBF24", "roughness": 0.3, "rotation": [math.pi / 2, 0, 0],
                   "emissive": "#92400E", "emissiveIntensity": 0.4,
@@ -465,41 +531,72 @@ def scenes(T):
                  box("lostkey1", S6, S7, [2.0, 0.16, 4.3], [0.5, 0.12, 0.2], "#D97706",
                      rot=[0, -0.5, 0])],
         "characters": {
-            "woman": [kf(S6, [-3.9, 0, 1.8], 0.4, "point", "smile",
+            "woman": [kf(S6, [-2.9, 0, 1.8], 0.4, "point", "smile",
                          bubble="No expiration date."),
-                      kf(B["b9"], [-3.9, 0, 1.8], 0.6, "walk", "laugh"),
+                      kf(B["b9"], [-2.9, 0, 1.8], 0.6, "walk", "laugh"),
                       kf(B["b9"] + 50, [-2.2, 0, 1.95], 0.7, "point", "laugh",
-                         bubble="Found!", bubble_anchor=[4.3, 3.1, 1.6]),
+                         bubble="Found!", bubble_anchor=[3.9, 3.1, 1.6]),
                       kf(S7, [-1.0, 0, 2.0], HALF, "walk", "laugh")],
-            "cat": [kf(S6, [5.4, 0, -1.4], -0.7, "idle", "smile"),
-                    kf(B["b9"] + 30, [5.4, 0, -1.4], -0.9, "walk", "smile"),
-                    kf(S7, [3.9, 0, 2.9], -1.1, "idle", "smile")],
+            "cat": [kf(S6, [4.4, 0, -1.4], -0.7, "idle", "smile"),
+                    kf(B["b9"] + 30, [4.4, 0, -1.4], -0.9, "walk", "smile"),
+                    kf(S7, [3.6, 0, 2.9], -1.1, "idle", "smile")],
         },
     })
 
-    # 7. FOLLOW - street: she walks holding the compass, needle pointing the
-    # way, cat following whole in the foreground.
+    # 7. FOLLOW - deep woods: dense trees and ferns, dirt path, she walks
+    # holding the compass in front of her, cat following whole in frame.
+    woods = [
+        box("forestfloor", S7, S8, [0, -0.05, 4.0],
+            [32, 0.1, 32], "#166534", rough=0.95),
+        box("dirtpath", S7, S8, [0, 0.04, 2.2],
+            [26, 0.08, 3.6], "#92400E", rough=0.95),
+    ]
+    tree_spots = [(-7.2, -4.6, 1.15), (-4.9, -5.4, 1.35), (-2.4, -4.4, 1.0),
+                  (0.2, -5.6, 1.45), (2.7, -4.5, 1.05), (5.1, -5.4, 1.3),
+                  (7.3, -4.6, 1.1), (-6.3, -1.2, 0.9), (6.4, -1.0, 0.95)]
+    for i, (tx, tz, ts) in enumerate(tree_spots):
+        woods.append(box(f"trunk{i}", S7, S8, [tx, 2.6 * ts, tz],
+                         [0.85 * ts, 5.2 * ts, 0.85 * ts], "#78350F", rough=0.95))
+        for j, (dx, dy, r, col) in enumerate([(0, 6.6, 2.15, "#15803D"),
+                                              (-1.25, 5.6, 1.5, "#16A34A"),
+                                              (1.25, 5.7, 1.55, "#166534")]):
+            woods.append({"id": f"canopy{i}_{j}", "shape": "sphere", "radius": r * ts,
+                          "color": col, "roughness": 0.95,
+                          "keyframes": [{"frame": S7, "position": [tx + dx * ts, dy * ts, tz]},
+                                        {"frame": S8, "position": [tx + dx * ts, dy * ts, tz]}]})
+    for i, (fx_, fz) in enumerate([(-5.6, 0.6), (-3.4, -2.2), (3.9, -2.4),
+                                   (5.8, 0.9), (-1.2, -3.1), (1.8, -3.3)]):
+        woods.append({"id": f"fern{i}", "shape": "ferns", "scale": 0.85,
+                      "color": "#16A34A",
+                      "keyframes": [{"frame": S7, "position": [fx_, 0, fz]},
+                                    {"frame": S8, "position": [fx_, 0, fz]}]})
+    for i, (rx, rz, rr) in enumerate([(-4.4, 3.9, 0.55), (4.9, 4.1, 0.7), (0.4, -1.6, 0.45)]):
+        woods.append({"id": f"rock{i}", "shape": "facet", "radius": rr, "detail": 0,
+                      "color": "#78716C", "roughness": 0.95,
+                      "keyframes": [{"frame": S7, "position": [rx, rr * 0.55, rz]},
+                                    {"frame": S8, "position": [rx, rr * 0.55, rz]}]})
     scenes.append({
-        "id": "follow", "location": "street",
+        "id": "follow", "location": "mars", "skyColor": "#BBF7D0",
         "startFrame": S7, "endFrame": S8,
-        "cameraShots": cover(S7, S8, [lambda a, b: cam(a, b, cx=-0.4, dist=21.5, ty=3.4)]),
-        "fx": compass("followcompass",
-                      [(S7, [-0.9, 3.45, 2.35]), (S8, [4.6, 3.45, 2.35])],
+        "cameraShots": cover(S7, S8, [lambda a, b: cam(a, b, cx=-0.2, dist=23, ty=3.5)]),
+        "fx": woods + compass("followcompass",
+                      [(S7, [-0.3, 3.45, 1.75]), (S8, [4.1, 3.45, 1.75])],
                       [(S7, 1.5, 1.0), (S7 + 18, 1.22, 1.0), (S7 + 36, 1.78, 1.0),
                        (S7 + 54, 1.3, 1.0), (S8, 1.55, 1.0)], R=0.95),
         "characters": {
-            "woman": [kf(S7, [-2.8, 0, 1.2], HALF, "walk", "smile"),
-                      kf((S7 + S8) // 2, [-0.3, 0, 1.2], HALF, "walk", "smile",
+            "woman": [kf(S7, [-2.0, 0, 0.6], HALF, "walk", "smile"),
+                      kf((S7 + S8) // 2, [0.2, 0, 0.6], HALF, "walk", "smile",
                          bubble="Six miles..."),
-                      kf(S8, [2.7, 0, 1.2], HALF, "walk", "laugh")],
-            "cat": [kf(S7, [-5.4, 0, 5.2], HALF, "walk", "smile"),
-                    kf(S8, [0.1, 0, 5.2], HALF, "walk", "smile")],
+                      kf(S8, [2.4, 0, 0.6], HALF, "walk", "laugh")],
+            "cat": [kf(S7, [-4.7, 0, 4.2], HALF, "walk", "smile"),
+                    kf(S8, [-0.2, 0, 4.4], HALF, "walk", "smile")],
         },
     })
 
-    # 8. VAULT - trading post: big round steel vault door with a wheel slides
-    # open onto gold; lead + found cat whole in the foreground.
-    door_keys = [(S8, 0.4), (S8 + 18, 0.4), (S8 + 54, -3.7), (S9, -3.7)]
+    # 8. VAULT - forgotten trading post interior: wood-plank walls, beams,
+    # crates and barrels; the round steel vault door slides open and only
+    # then is the gold revealed inside the dark vault.
+    door_keys = [(S8, 0.4), (S8 + 18, 0.4), (S8 + 54, -3.5), (S9, -3.5)]
 
     def door_part(fid, shape, dx, dy, dz, **kw):
         d = {"id": fid, "shape": shape,
@@ -509,58 +606,100 @@ def scenes(T):
         return d
 
     vault_fx = [
-        box("vaultframe", S8, S9, [0.4, 3.3, -3.7], [5.9, 6.7, 0.5], "#374151", rough=0.45),
-        box("vaultglow", S8, S9, [0.4, 3.1, -3.38], [4.7, 5.5, 0.3], "#78350F",
-            emissive="#B45309", ei=0.55, rough=0.7),
-        door_part("vaultdisc", "sphere", 0, 0, -4.45, radius=2.08,
+        # wood shell: floor, back wall segments around the vault opening,
+        # side walls, ceiling + beams (fills the frame, no living room)
+        box("postfloor", S8, S9, [0, -0.06, 1.0], [26, 0.12, 24], "#78350F", rough=0.95),
+        box("postwall_l", S8, S9, [-5.6, 7, -4.6], [7.4, 15, 0.6], "#92400E", rough=0.95),
+        box("postwall_r", S8, S9, [6.4, 7, -4.6], [7.4, 15, 0.6], "#92400E", rough=0.95),
+        box("postwall_top", S8, S9, [0.4, 10.6, -4.6], [5.2, 7.6, 0.6], "#92400E", rough=0.95),
+        box("postside_l", S8, S9, [-8.8, 7, 1.0], [0.7, 15, 16], "#78350F", rough=0.95),
+        box("postside_r", S8, S9, [8.8, 7, 1.0], [0.7, 15, 16], "#78350F", rough=0.95),
+        box("postceiling", S8, S9, [0, 11.5, 0.5], [20, 0.6, 18], "#451A03", rough=0.95),
+        # dark vault interior behind the opening
+        box("vaultdark", S8, S9, [0.4, 3.4, -5.6], [5.4, 7.4, 0.4], "#1C0A00", rough=1.0),
+        box("vaultframe", S8, S9, [0.4, 6.95, -4.35], [5.6, 0.7, 0.5], "#374151", rough=0.45),
+        box("vaultsill", S8, S9, [0.4, 0.35, -4.0], [5.6, 0.7, 1.4], "#4B5563", rough=0.5),
+        door_part("vaultdisc", "sphere", 0, 0, -5.65, radius=2.35,
                   color="#4B5563", roughness=0.35),
-        door_part("vaultring", "ring", 0, 0, -3.2, radius=2.08, tube=0.32,
+        door_part("vaultring", "ring", 0, 0, -3.85, radius=2.35, tube=0.34,
                   color="#6B7280", roughness=0.3, rotation=[0, 0, 0]),
-        door_part("vaultwheel", "ring", 0, 0, -2.78, radius=0.86, tube=0.15,
+        door_part("vaultwheel", "ring", 0, 0, -3.4, radius=0.86, tube=0.15,
                   color="#D1D5DB", roughness=0.25, rotation=[0, 0, 0]),
-        door_part("vaultspoke0", "box", 0, 0, -2.78, size=[1.6, 0.18, 0.14],
+        door_part("vaultspoke0", "box", 0, 0, -3.4, size=[1.6, 0.18, 0.14],
                   color="#D1D5DB", roughness=0.25),
-        door_part("vaultspoke1", "box", 0, 0, -2.78, size=[0.18, 1.6, 0.14],
+        door_part("vaultspoke1", "box", 0, 0, -3.4, size=[0.18, 1.6, 0.14],
                   color="#D1D5DB", roughness=0.25),
-        door_part("vaulthub", "sphere", 0, 0, -2.7, radius=0.3,
+        door_part("vaulthub", "sphere", 0, 0, -3.32, radius=0.3,
                   color="#F59E0B", roughness=0.3, emissive="#92400E",
                   emissiveIntensity=0.4),
     ]
+    # horizontal plank lines on the back wall
+    for i in range(7):
+        y = 1.6 + i * 1.9
+        vault_fx.append(box(f"plank_l{i}", S8, S9, [-5.6, y, -4.27], [7.4, 0.16, 0.08], "#451A03", rough=0.95))
+        vault_fx.append(box(f"plank_r{i}", S8, S9, [6.4, y, -4.27], [7.4, 0.16, 0.08], "#451A03", rough=0.95))
+    for i, bx in enumerate((-5.5, 0, 5.5)):
+        vault_fx.append(box(f"beam{i}", S8, S9, [bx, 10.8, -1.5], [0.7, 0.9, 12], "#451A03", rough=0.95))
     for i in range(8):
         ang = i * math.pi / 4
         vault_fx.append(door_part(f"vaultbolt{i}", "sphere",
-                                  1.78 * math.sin(ang), 1.78 * math.cos(ang), -2.95,
+                                  2.0 * math.sin(ang), 2.0 * math.cos(ang), -3.6,
                                   radius=0.17, color="#FBBF24", roughness=0.3))
-    vault_fx.append(box("goldplatform", S8, S9, [0.55, 0.5, -2.9],
-                        [4.5, 1.0, 1.3], "#78350F", rough=0.8))
-    for i, (gx, gr) in enumerate([(-0.9, 1.05), (0.55, 1.4), (1.95, 0.95)]):
+    # gold: hidden below the sill until the door slides, then rises into
+    # the dark opening (revealed only when the vault opens)
+    for i, (gx, gr) in enumerate([(-0.7, 1.0), (0.45, 1.35), (1.55, 0.9)]):
         vault_fx.append({"id": f"goldpile{i}", "shape": "facet", "radius": gr, "detail": 0,
                          "color": "#F59E0B", "roughness": 0.3,
-                         "emissive": "#92400E", "emissiveIntensity": 0.45,
-                         "keyframes": [{"frame": S8, "position": [gx, 1.0 + gr * 0.55, -2.85]},
-                                       {"frame": S9, "position": [gx, 1.0 + gr * 0.55, -2.85]}]})
-    for i, (cx, cy) in enumerate([(-5.7, 0.85), (-5.7, 2.55), (5.9, 0.85), (5.9, 2.55)]):
+                         "emissive": "#92400E", "emissiveIntensity": 0.5,
+                         "keyframes": [
+                             {"frame": S8, "position": [gx, -2.6, -4.7]},
+                             {"frame": S8 + 30, "position": [gx, -2.6, -4.7]},
+                             {"frame": S8 + 58, "position": [gx, 1.15 + gr * 0.55, -4.7]},
+                             {"frame": S9, "position": [gx, 1.15 + gr * 0.55, -4.7]}]})
+    for i, (gx, gy) in enumerate([(-0.2, 3.1), (1.1, 3.5)]):
+        vault_fx.append({"id": f"goldtop{i}", "shape": "facet", "radius": 0.62, "detail": 0,
+                         "color": "#FBBF24", "roughness": 0.3,
+                         "emissive": "#92400E", "emissiveIntensity": 0.55,
+                         "keyframes": [
+                             {"frame": S8, "position": [gx, -2.6, -4.7]},
+                             {"frame": S8 + 34, "position": [gx, -2.6, -4.7]},
+                             {"frame": S8 + 62, "position": [gx, gy, -4.7]},
+                             {"frame": S9, "position": [gx, gy, -4.7]}]})
+    # crates right, barrels left, shelf with jars
+    for i, (cx, cy) in enumerate([(5.1, 0.85), (5.1, 2.55), (6.7, 0.85)]):
         vault_fx.append(box(f"crate{i}", S8, S9, [cx, cy, -2.9], [1.7, 1.7, 1.7],
                             "#92400E" if i % 2 else "#78350F", rough=0.95))
+        vault_fx.append(box(f"crateband{i}", S8, S9, [cx, cy, -2.02], [1.74, 0.3, 0.08],
+                            "#451A03", rough=0.95))
+    for i, bx in enumerate((-5.3, -6.9)):
+        vault_fx.append(box(f"barrel{i}", S8, S9, [bx, 1.15, -2.4], [1.55, 2.3, 1.55],
+                            "#92400E", rough=0.95))
+        for j, by in enumerate((0.45, 1.15, 1.85)):
+            vault_fx.append(box(f"barrelband{i}_{j}", S8, S9, [bx, by, -2.4],
+                                [1.66, 0.22, 1.66], "#374151", rough=0.5))
+    vault_fx.append(box("shelf", S8, S9, [5.6, 4.6, -4.1], [4.2, 0.28, 0.9], "#451A03", rough=0.95))
+    for i, jx in enumerate((4.2, 5.2, 6.2, 7.1)):
+        vault_fx.append(box(f"jar{i}", S8, S9, [jx, 5.35, -4.1], [0.72, 1.25, 0.72],
+                            ["#0EA5E9", "#22C55E", "#EAB308", "#EC4899"][i], rough=0.4))
     scenes.append({
-        "id": "vault", "location": "living_room", "variant": "red",
+        "id": "vault", "location": "studio", "variant": "yellow",
         "startFrame": S8, "endFrame": S9,
-        "cameraShots": cover(S8, S9, [lambda a, b: cam(a, b, cx=0, dist=20, ty=3.9, fov=60)]),
+        "cameraShots": cover(S8, S9, [lambda a, b: cam(a, b, cx=0, dist=20.5, ty=4.0, fov=60)]),
         "fx": vault_fx + compass(
-            "vaultcompass", [(S8, [-2.0, 3.5, 3.9]), (S9, [-2.0, 3.5, 3.9])],
+            "vaultcompass", [(S8, [-0.7, 3.5, 3.7]), (S9, [-0.7, 3.5, 3.7])],
             [(S8, 0.9, 1.0), (S8 + 30, 1.25, 1.0), (S9, 0.95, 1.0)], R=0.9),
         "characters": {
-            "woman": [kf(S8, [-3.9, 0, 2.7], 0.3, "celebrate", "laugh",
+            "woman": [kf(S8, [-2.5, 0, 2.6], 0.3, "celebrate", "laugh",
                          bubble="200 years untouched!"),
-                      kf(S9, [-3.9, 0, 2.7], 0.3, "dance", "laugh")],
-            "cat": hold(S8, S9, [4.2, 0, 2.9], -0.5, "idle", "smile"),
+                      kf(S9, [-2.5, 0, 2.6], 0.3, "dance", "laugh")],
+            "cat": hold(S8, S9, [3.7, 0, 2.8], -0.5, "idle", "smile"),
         },
     })
 
     # 9. LOOP - exact hook composition; needle spins and ends pointing at
-    # the viewer, sneakers tiptoe back to their frame-0 spots.
+    # the viewer, sneakers tiptoe back to their frame-0 spot by the door.
     scenes.append({
-        "id": "loop", "location": "shop",
+        "id": "loop", "location": "house", "variant": "blue",
         "startFrame": S9, "endFrame": END,
         "cameraShots": cover(S9, END, [lambda a, b: static_cam(a, b, cx=0.0, dist=21.5, ty=3.4)]),
         "fx": hook_fx("loop", S9, END,
@@ -568,11 +707,11 @@ def scenes(T):
                        (S9 + 44, 1.5 + 4 * math.pi, 1.0),
                        (S9 + 72, 1.5 + 5.3 * math.pi, 0.55),
                        (END, 1.5 + 6 * math.pi, 0.0)],
-                      [(S9, 5.0), (S9 + 55, 5.6), (END, 1.6)],
-                      [(S9, [3.8, 0.85, 4.4]), (END, [0.8, 0.85, 4.4])]),
+                      [(S9, [-1.0, 4.6]), (S9 + 55, [0.8, 3.9]), (END, [2.9, 3.0])]),
         "characters": {
             "woman": [kf(S9, WOMAN_HOOK, 0.25, "point", "shocked", bubble="$5 compass!"),
-                      kf(END, WOMAN_HOOK, 0.25, "point", "shocked", bubble="$5 compass!")],
+                      kf(END - 52, WOMAN_HOOK, 0.25, "point", "shocked", bubble="6:00 AM"),
+                      kf(END, WOMAN_HOOK, 0.25, "point", "shocked", bubble="6:00 AM")],
             "cat": hold(S9, END, CAT_HOOK, -0.8, "idle", "smile"),
         },
     })

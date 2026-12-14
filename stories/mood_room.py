@@ -135,8 +135,12 @@ def scenes(T):
 
     WING_P = [0, 0, 1.0]
     CELL_P = [0, 0, -0.4]
-    GUARD_L = [-3.1, 0, 4.6]
-    GUARD_R = [3.1, 0, 4.6]
+    GUARD_L = [-4.2, 0, 1.8]
+    GUARD_R = [4.2, 0, 1.8]
+    MIS_GUARD_L = [-3.7, 0, 4.8]
+    MIS_GUARD_R = [3.7, 0, 4.8]
+    HALL_GUARD_L = [-4.4, 0, -0.8]
+    HALL_GUARD_R = [4.4, 0, -0.8]
     HOOK_CAM = lambda a, b: static_shot(a, b, [0, 6.4, 18], [0, 3.7, 0.5], 56)
     scenes = []
 
@@ -177,22 +181,65 @@ def scenes(T):
         },
     })
 
-    # 3. COMEDIAN - living room: tenants laugh, walls breathe outward.
-    #    Tenants pulled in and whole; spacing kept via depth stagger.
+    # 3. COMEDIAN - lobby stage: comedian on a raised platform with a mic
+    #    stand in front of burgundy curtains, tenants seated in chairs
+    #    facing him (backs to camera); lobby walls breathe outward.
+    lobby = [
+        box("stage", [(S3, [0, 0.5, -2.6]), (S4, [0, 0.5, -2.6])],
+            [8.6, 1.0, 4.6], "#78350F"),
+        box("stagefront", [(S3, [0, 0.5, -0.28]), (S4, [0, 0.5, -0.28])],
+            [8.6, 1.0, 0.18], "#F59E0B"),
+        box("curtain", [(S3, [0, 7.5, -5.4]), (S4, [0, 7.5, -5.4])],
+            [17, 15, 0.5], "#7F1D1D"),
+        box("curtain_l", [(S3, [-5.4, 7.5, -5.0]), (S4, [-5.4, 7.5, -5.0])],
+            [1.6, 15, 0.5], "#991B1B"),
+        box("curtain_r", [(S3, [5.4, 7.5, -5.0]), (S4, [5.4, 7.5, -5.0])],
+            [1.6, 15, 0.5], "#991B1B"),
+        box("valance", [(S3, [0, 13.4, -5.0]), (S4, [0, 13.4, -5.0])],
+            [17, 1.8, 0.5], "#991B1B"),
+        box("valance_trim", [(S3, [0, 12.4, -5.0]), (S4, [0, 12.4, -5.0])],
+            [17, 0.35, 0.55], "#F59E0B"),
+        # microphone on a stand, in front of the comedian, at mouth height
+        box("micstand", [(S3, [1.45, 3.25, -1.15]), (S4, [1.45, 3.25, -1.15])],
+            [0.14, 4.5, 0.14], "#111827"),
+        box("micbase", [(S3, [1.45, 1.08, -1.15]), (S4, [1.45, 1.08, -1.15])],
+            [0.85, 0.16, 0.85], "#111827"),
+        box("mic", [(S3, [1.32, 5.65, -1.15]), (S4, [1.32, 5.65, -1.15])],
+            [0.42, 0.72, 0.42], "#374151", rotation=[0, 0, 0.5]),
+        {"id": "michead", "shape": "sphere", "radius": 0.34, "color": "#9CA3AF",
+         "roughness": 0.5,
+         "keyframes": [{"frame": S3, "position": [1.14, 5.95, -1.15]},
+                       {"frame": S4, "position": [1.14, 5.95, -1.15]}]},
+        # lobby floor runner + wall sconces so it reads as a lobby, not a room
+        box("lobbyfloor", [(S3, [0, -0.04, 2.0]), (S4, [0, -0.04, 2.0])],
+            [26, 0.08, 22], "#92400E"),
+        box("runner", [(S3, [0, 0.05, 3.4]), (S4, [0, 0.05, 3.4])],
+            [5.6, 0.1, 6.5], "#991B1B"),
+    ]
+    for side, cx in (("l", -2.7), ("r", 2.7)):
+        lobby.append(box(f"chairseat{side}", [(S3, [cx, 1.05, 2.7]), (S4, [cx, 1.05, 2.7])],
+                         [1.9, 0.3, 1.7], "#92400E"))
+        lobby.append(box(f"chairback{side}", [(S3, [cx, 2.15, 3.55]), (S4, [cx, 2.15, 3.55])],
+                         [1.9, 2.5, 0.3], "#78350F"))
+        for j, dx in enumerate((-0.8, 0.8)):
+            lobby.append(box(f"chairleg{side}{j}",
+                             [(S3, [cx + dx, 0.45, 2.15]), (S4, [cx + dx, 0.45, 2.15])],
+                             [0.22, 0.9, 0.22], "#451A03"))
     scenes.append({
-        "id": "comedian", "location": "living_room", "variant": "green",
+        "id": "comedian", "location": "studio", "variant": "yellow",
         "startFrame": S3, "endFrame": S4,
         "cameraShots": cover(S3, S4, [
-            lambda a, b: W(a, b, dist=22, h=7.6, ty=4.1, fov=58),
-            lambda a, b: W(a, b, dist=20.5, h=7.2, ty=4.0, fov=57),
+            lambda a, b: W(a, b, dist=21.5, h=7.4, ty=4.2, fov=58),
+            lambda a, b: W(a, b, dist=20.5, h=7.1, ty=4.1, fov=57),
         ]),
-        "fx": walls("lobwall",
-                    [(S3, -5.6), (S4, -8.8)], [(S3, 5.6), (S4, 8.8)]),
+        "fx": lobby + walls("lobwall",
+                    [(S3, -7.4), (S4, -9.8)], [(S3, 7.4), (S4, 9.8)]),
         "characters": {
-            "comedian": [kf(S3, [0, 0, -1.0], 0.2, "dance", "laugh", bubble="Tough crowd!"),
-                         kf(S4, [0, 0, -1.0], 0.2, "celebrate", "laugh")],
-            "tenant_a": hold(S3, S4, [-3.2, 0, 2.4], 0.5, "celebrate", "laugh"),
-            "tenant_b": hold(S3, S4, [3.2, 0, 2.4], -0.5, "celebrate", "laugh"),
+            "comedian": [kf(S3, [0, 1.0, -2.6], 0.15, "point", "laugh", bubble="Tough crowd!"),
+                         kf(S4, [0, 1.0, -2.6], 0.15, "celebrate", "laugh")],
+            "tenant_a": [kf(S3, [-2.7, 0.55, 2.55], 3.14, "sit", "laugh", bubble="HA HA!"),
+                         kf(S4, [-2.7, 0.55, 2.55], 3.14, "sit", "laugh")],
+            "tenant_b": hold(S3, S4, [2.7, 0.55, 2.55], 3.0, "sit", "laugh"),
         },
     })
 
@@ -224,21 +271,23 @@ def scenes(T):
         "id": "miserable", "location": "bedroom", "variant": "white",
         "startFrame": S5, "endFrame": S6,
         "cameraShots": cover(S5, S6, [
-            lambda a, b: W(a, b, dist=22.5, h=7.8, ty=4.1, fov=58),
-            lambda a, b: W(a, b, dist=21, h=7.4, ty=4.0, fov=57),
+            lambda a, b: W(a, b, dist=24, h=8.1, ty=4.1, fov=58),
+            lambda a, b: W(a, b, dist=23, h=7.8, ty=4.0, fov=57),
         ]),
         "fx": walls("miswall", [(S5, -3.3), (S6, -3.1)], [(S5, 3.3), (S6, 3.1)],
                     color="#D1D5DB")
               + bars("mbar", lambda x0: [{"frame": S5, "position": [x0, 3.75, 2.6]},
                                          {"frame": S6, "position": [x0, 3.75, 2.6]}])
               + bar_rail("mbar", [(S5, [0, 7.4, 2.6]), (S6, [0, 7.4, 2.6])])
-              + [box("greyfood", [(S5, [1.5, 0.2, 0.9]), (S6, [1.5, 0.2, 0.9])],
-                     [1.0, 0.35, 1.0], "#6B7280")],
+              + [box("foodtable", [(S5, [-1.95, 0.6, 1.3]), (S6, [-1.95, 0.6, 1.3])],
+                     [1.3, 1.2, 1.3], "#4B5563"),
+              box("greyfood", [(S5, [-1.95, 1.38, 1.3]), (S6, [-1.95, 1.38, 1.3])],
+                     [1.05, 0.36, 1.05], "#6B7280")],
         "characters": {
             "prisoner": [kf(S5, CELL_P, 0.15, "idle", "deadpan", bubble="Grey food again."),
                          kf(S6, CELL_P, 0.15, "idle", "deadpan")],
-            "guard_a": hold(S5, S6, GUARD_L, 0.35, "idle", "cool"),
-            "guard_b": hold(S5, S6, GUARD_R, -0.35, "idle", "cool"),
+            "guard_a": hold(S5, S6, MIS_GUARD_L, 0.35, "idle", "cool"),
+            "guard_b": hold(S5, S6, MIS_GUARD_R, -0.35, "idle", "cool"),
         },
     })
 
@@ -248,8 +297,8 @@ def scenes(T):
         "id": "joy", "location": "bedroom", "variant": "white",
         "startFrame": S6, "endFrame": S7,
         "cameraShots": cover(S6, S7, [
-            lambda a, b: W(a, b, dist=22.5, h=7.8, ty=4.1, fov=58),
-            lambda a, b: W(a, b, dist=21, h=7.4, ty=4.0, fov=57),
+            lambda a, b: W(a, b, dist=24, h=8.1, ty=4.1, fov=58),
+            lambda a, b: W(a, b, dist=23, h=7.8, ty=4.0, fov=57),
         ]),
         "fx": walls("joywall",
                     [(S6, -3.1), (B["b8"], -5.0), (S7, -8.2)],
@@ -276,36 +325,53 @@ def scenes(T):
     #    columns, chandelier; the cell wall panels BURST outward and fall;
     #    bars lie flat at the sides. Guards whole, prisoner dances centre.
     hall = []
-    for ix in range(-3, 4):
-        for iz in range(-1, 4):
+    # room shell filling the frame: floor slab, back + side walls, ceiling
+    hall.append(box("hallfloor", [(S7, [0, -0.06, 4.0]), (S7B, [0, -0.06, 4.0])],
+                    [26, 0.12, 32], "#451A03"))
+    hall.append(box("hallback", [(S7, [0, 11, -6.6]), (S7B, [0, 11, -6.6])],
+                    [30, 24, 0.6], "#FDE68A"))
+    hall.append(box("hallside_l", [(S7, [-8.6, 11, 1.5]), (S7B, [-8.6, 11, 1.5])],
+                    [0.7, 24, 20], "#F59E0B"))
+    hall.append(box("hallside_r", [(S7, [8.6, 11, 1.5]), (S7B, [8.6, 11, 1.5])],
+                    [0.7, 24, 20], "#F59E0B"))
+    hall.append(box("hallceiling", [(S7, [0, 13.6, 1.0]), (S7B, [0, 13.6, 1.0])],
+                    [24, 0.6, 22], "#FEF3C7"))
+    hall.append(box("hallcoving", [(S7, [0, 12.9, -6.2]), (S7B, [0, 12.9, -6.2])],
+                    [17.5, 0.8, 0.5], "#B45309"))
+    hall.append(box("hallskirt", [(S7, [0, 0.55, -6.2]), (S7B, [0, 0.55, -6.2])],
+                    [17.5, 1.1, 0.5], "#B45309"))
+    for ix in range(-4, 5):
+        for iz in range(-3, 8):
             hall.append(box(f"tile{ix}_{iz}",
                             [(S7, [ix * 1.9, 0.06, iz * 1.9 - 0.6]),
                              (S7B, [ix * 1.9, 0.06, iz * 1.9 - 0.6])],
                             [1.86, 0.12, 1.86],
                             "#FEF3C7" if (ix + iz) % 2 else "#92400E"))
-    for side, cx in (("l", -5.6), ("r", 5.6)):
-        hall.append(box(f"column{side}", [(S7, [cx, 4.6, -3.2]), (S7B, [cx, 4.6, -3.2])],
-                        [1.15, 9.2, 1.15], "#F8FAFC"))
-        hall.append(box(f"capital{side}", [(S7, [cx, 9.4, -3.2]), (S7B, [cx, 9.4, -3.2])],
-                        [1.8, 0.55, 1.8], "#F59E0B"))
-        hall.append(box(f"colbase{side}", [(S7, [cx, 0.35, -3.2]), (S7B, [cx, 0.35, -3.2])],
-                        [1.7, 0.7, 1.7], "#F59E0B"))
-    hall.append(box("backwall", [(S7, [0, 5.2, -5.6]), (S7B, [0, 5.2, -5.6])],
-                    [15, 10.4, 0.5], "#FDE68A"))
-    hall.append(box("arch_l", [(S7, [-3.1, 3.4, -5.2]), (S7B, [-3.1, 3.4, -5.2])],
+    for side, cx in (("l", -5.9), ("r", 5.9)):
+        hall.append(box(f"column{side}", [(S7, [cx, 6.6, -3.4]), (S7B, [cx, 6.6, -3.4])],
+                        [1.15, 13.2, 1.15], "#F8FAFC"))
+        hall.append(box(f"capital{side}", [(S7, [cx, 12.9, -3.4]), (S7B, [cx, 12.9, -3.4])],
+                        [1.8, 0.7, 1.8], "#B45309"))
+        hall.append(box(f"colbase{side}", [(S7, [cx, 0.35, -3.4]), (S7B, [cx, 0.35, -3.4])],
+                        [1.7, 0.7, 1.7], "#B45309"))
+    hall.append(box("arch_l", [(S7, [-3.1, 3.4, -6.15]), (S7B, [-3.1, 3.4, -6.15])],
                     [1.0, 6.8, 0.4], "#B45309"))
-    hall.append(box("arch_r", [(S7, [3.1, 3.4, -5.2]), (S7B, [3.1, 3.4, -5.2])],
+    hall.append(box("arch_r", [(S7, [3.1, 3.4, -6.15]), (S7B, [3.1, 3.4, -6.15])],
                     [1.0, 6.8, 0.4], "#B45309"))
-    hall.append(box("arch_top", [(S7, [0, 7.1, -5.2]), (S7B, [0, 7.1, -5.2])],
+    hall.append(box("arch_top", [(S7, [0, 7.1, -6.15]), (S7B, [0, 7.1, -6.15])],
                     [7.2, 0.9, 0.4], "#B45309"))
-    # chandelier: gold ring + glowing spheres + stem
+    hall.append(box("arch_glass", [(S7, [0, 3.6, -6.25]), (S7B, [0, 3.6, -6.25])],
+                    [5.2, 6.4, 0.2], "#7DD3FC"))
+    # chandelier: gold ring + glowing spheres, stem reaching the ceiling
     hall.append({"id": "chandelier", "shape": "ring", "radius": 1.7, "tube": 0.16,
                  "color": "#F59E0B", "emissive": "#92400E", "emissiveIntensity": 0.5,
                  "rotation": [1.5708, 0, 0],
                  "keyframes": [{"frame": S7, "position": [0, 8.6, -1.2]},
                                {"frame": S7B, "position": [0, 8.6, -1.2]}]})
-    hall.append(box("chand_stem", [(S7, [0, 10.2, -1.2]), (S7B, [0, 10.2, -1.2])],
-                    [0.18, 3.0, 0.18], "#92400E"))
+    hall.append(box("chand_stem", [(S7, [0, 11.1, -1.2]), (S7B, [0, 11.1, -1.2])],
+                    [0.18, 5.0, 0.18], "#92400E"))
+    hall.append(box("chand_rosette", [(S7, [0, 13.45, -1.2]), (S7B, [0, 13.45, -1.2])],
+                    [1.1, 0.35, 1.1], "#B45309"))
     for i in range(6):
         import math
         ang = i * math.pi / 3
@@ -316,35 +382,36 @@ def scenes(T):
                                    {"frame": S7B, "position": [1.7 * math.cos(ang), 8.85,
                                                                -1.2 + 1.7 * math.sin(ang)]}]})
     # bursting wall panels: start upright beside the cell, fly outward + fall
+    # (kept inside the hall, clear of the guards at x=+-4.8 z=0.8: panels at z=-1.6)
     burst = B["b9"] + 42
-    hall.append(box("panel_l", [(S7, [-4.4, 4.4, 0.4]), (burst, [-7.3, 1.9, 0.4]),
-                                (S7B, [-7.3, 1.9, 0.4])],
-                    [1.1, 8.8, 7.5], "#D1D5DB", rotation=[0, 0, 0.42]))
-    hall.append(box("panel_r", [(S7, [4.4, 4.4, 0.4]), (burst, [7.3, 1.9, 0.4]),
-                                (S7B, [7.3, 1.9, 0.4])],
-                    [1.1, 8.8, 7.5], "#D1D5DB", rotation=[0, 0, -0.42]))
-    for i, (dx, dy) in enumerate([(-3.8, 6.5), (3.8, 6.8), (-4.4, 3.2), (4.4, 3.0)]):
+    hall.append(box("panel_l", [(S7, [-3.6, 4.4, -2.7]), (burst, [-7.0, 1.7, -2.7]),
+                                (S7B, [-7.0, 1.7, -2.7])],
+                    [1.0, 8.8, 5.2], "#D1D5DB", rotation=[0, 0, 0.42]))
+    hall.append(box("panel_r", [(S7, [3.6, 4.4, -2.7]), (burst, [7.0, 1.7, -2.7]),
+                                (S7B, [7.0, 1.7, -2.7])],
+                    [1.0, 8.8, 5.2], "#D1D5DB", rotation=[0, 0, -0.42]))
+    for i, (dx, dy) in enumerate([(-3.4, 6.5), (3.4, 6.8), (-4.0, 3.2), (4.0, 3.0)]):
         hall.append(box(f"debris{i}",
-                        [(S7, [dx, dy, 1.2]), (burst, [dx * 1.65, 0.5, 1.6]),
-                         (S7B, [dx * 1.65, 0.5, 1.6])],
+                        [(S7, [dx, dy, -0.6]), (burst, [dx * 1.45, 0.5, -0.2]),
+                         (S7B, [dx * 1.45, 0.5, -0.2])],
                         [0.85, 0.85, 0.85], "#9CA3AF", rotation=[0.4 * i, 0.3, 0.5]))
     # fallen bars lying flat at the sides, away from the prisoner
-    for i, bx in enumerate((-4.9, -4.35, 4.35, 4.9)):
-        hall.append(box(f"fallenbar{i}", [(S7, [bx, 0.16, 1.4]), (S7B, [bx, 0.16, 1.4])],
-                        [0.22, 0.22, 7.5], "#1F2937"))
+    for i, bx in enumerate((-4.1, -3.65, 3.65, 4.1)):
+        hall.append(box(f"fallenbar{i}", [(S7, [bx, 0.16, 2.2]), (S7B, [bx, 0.16, 2.2])],
+                        [0.22, 0.22, 6.0], "#1F2937"))
     scenes.append({
         "id": "ballroom", "location": "studio", "variant": "white",
         "startFrame": S7, "endFrame": S7B,
         "cameraShots": cover(S7, S7B, [
-            lambda a, b: W(a, b, dist=23, h=8.0, ty=4.3, fov=58),
-            lambda a, b: W(a, b, dist=21.5, h=7.6, ty=4.2, fov=57),
+            lambda a, b: W(a, b, dist=21.5, h=7.4, ty=4.4, fov=57),
+            lambda a, b: W(a, b, dist=20.5, h=7.1, ty=4.3, fov=56),
         ]),
         "fx": hall,
         "characters": {
-            "prisoner": [kf(S7, [0, 0, -0.4], 0.2, "dance", "laugh", bubble="FREEDOM!"),
-                         kf(S7B, [0, 0, 1.0], 0.25, "dance", "laugh")],
-            "guard_a": hold(S7, S7B, GUARD_L, 0.35, "idle", "panic"),
-            "guard_b": hold(S7, S7B, GUARD_R, -0.35, "idle", "panic"),
+            "prisoner": [kf(S7, [0, 0, 1.3], 0.2, "dance", "laugh", bubble="FREEDOM!"),
+                         kf(S7B, [0, 0, 2.0], 0.25, "dance", "laugh")],
+            "guard_a": hold(S7, S7B, HALL_GUARD_L, 0.35, "idle", "panic"),
+            "guard_b": hold(S7, S7B, HALL_GUARD_R, -0.35, "idle", "panic"),
         },
     })
 
@@ -371,8 +438,8 @@ def scenes(T):
                          kf(B["b10"] + 22, [0, 0, 1.2], 0.2, "dance", "laugh",
                             bubble="Freedom!"),
                          kf(S8, [0, 0, 3.4], 0.2, "celebrate", "laugh")],
-            "guard_a": hold(S7B, S8, [-4.7, 0, 0.6], 0.7, "idle", "shocked"),
-            "guard_b": hold(S7B, S8, [4.7, 0, 0.6], -0.7, "idle", "shocked"),
+            "guard_a": hold(S7B, S8, [-4.6, 0, -0.4], 0.7, "idle", "shocked"),
+            "guard_b": hold(S7B, S8, [4.6, 0, -0.4], -0.7, "idle", "shocked"),
         },
     })
 

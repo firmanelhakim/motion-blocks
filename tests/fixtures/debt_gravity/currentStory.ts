@@ -81,106 +81,657 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 0,
       endFrame: 65,
-      fromPos: [-0.5, 6.2, 27],
-      toPos: [-0.5, 5.9, 25.5],
-      fromTarget: [-0.5, 3.4, 0],
-      toTarget: [-0.5, 3.4, 0],
+      fromPos: [0, 6.2, 24],
+      toPos: [0, 6.2, 24],
+      fromTarget: [0, 2.9, 0],
+      toTarget: [0, 2.9, 0],
       fov: 54,
     }, {
       startFrame: 65,
       endFrame: 131,
-      fromPos: [-0.5, 6.2, 27],
-      toPos: [-0.5, 5.9, 25.5],
-      fromTarget: [-0.5, 3.4, 0],
-      toTarget: [-0.5, 3.4, 0],
+      fromPos: [0, 6.2, 24],
+      toPos: [0, 6.2, 24],
+      fromTarget: [0, 2.9, 0],
+      toTarget: [0, 2.9, 0],
       fov: 54,
     }, {
       startFrame: 131,
       endFrame: 196,
-      fromPos: [-0.5, 6.2, 27],
-      toPos: [-0.5, 5.9, 25.5],
-      fromTarget: [-0.5, 3.4, 0],
-      toTarget: [-0.5, 3.4, 0],
+      fromPos: [0, 6.2, 24],
+      toPos: [0, 6.2, 24],
+      fromTarget: [0, 2.9, 0],
+      toTarget: [0, 2.9, 0],
       fov: 54,
     }],
     characters: {
       mayor: [{
         frame: 0,
-        position: [-4.0, -0.15, 0.5],
+        position: [-3.4, 0.04, 0.5],
         rotationY: 0.3,
         anim: 'idle',
         expression: 'panic',
         chatBubble: '$900,000',
       }, {
         frame: 196,
-        position: [-4.0, -0.3, 0.5],
+        position: [-3.4, 0.04, 0.5],
         rotationY: 0.3,
         anim: 'idle',
         expression: 'panic',
       }],
       kid: [{
         frame: 0,
-        position: [3.5, 1.3, 0.5],
+        position: [3.4, 1.45, 0.5],
         rotationY: -0.3,
         anim: 'jump',
         expression: 'laugh',
         chatBubble: '$0',
       }, {
+        frame: 98,
+        position: [3.4, 1.8, 0.5],
+        rotationY: -0.3,
+        anim: 'jump',
+        expression: 'laugh',
+      }, {
         frame: 196,
-        position: [3.5, 1.7, 0.5],
+        position: [3.4, 1.45, 0.5],
         rotationY: -0.3,
         anim: 'jump',
         expression: 'laugh',
       }],
     },
     fx: [{
-      id: 'crack1',
+      id: 'sidewalk',
       shape: 'box',
-      size: [4.4, 0.14, 0.65],
-      color: '#000000',
+      size: [19, 0.2, 7.5],
+      color: '#E5E7EB',
       keyframes: [{
         frame: 0,
-        position: [-4, 0.08, 0.5],
+        position: [0, 0.06, 0.8],
       }, {
         frame: 196,
-        position: [-4, 0.08, 0.5],
+        position: [0, 0.06, 0.8],
       }],
+    }, {
+      id: 'curb',
+      shape: 'box',
+      size: [19, 0.4, 0.5],
+      color: '#6B7280',
+      keyframes: [{
+        frame: 0,
+        position: [0, 0.08, 4.75],
+      }, {
+        frame: 196,
+        position: [0, 0.08, 4.75],
+      }],
+    }, {
+      id: 'grass-strip',
+      shape: 'box',
+      size: [19, 0.16, 1.7],
+      color: '#4ADE80',
+      keyframes: [{
+        frame: 0,
+        position: [0, 0.08, -3.7],
+      }, {
+        frame: 196,
+        position: [0, 0.08, -3.7],
+      }],
+    }, {
+      id: 'joint0',
+      shape: 'box',
+      size: [0.16, 0.05, 7.5],
+      color: '#9CA3AF',
+      keyframes: [{
+        frame: 0,
+        position: [-6.5, 0.18, 0.8],
+      }, {
+        frame: 196,
+        position: [-6.5, 0.18, 0.8],
+      }],
+    }, {
+      id: 'joint1',
+      shape: 'box',
+      size: [0.16, 0.05, 7.5],
+      color: '#9CA3AF',
+      keyframes: [{
+        frame: 0,
+        position: [-2.2, 0.18, 0.8],
+      }, {
+        frame: 196,
+        position: [-2.2, 0.18, 0.8],
+      }],
+    }, {
+      id: 'joint2',
+      shape: 'box',
+      size: [0.16, 0.05, 7.5],
+      color: '#9CA3AF',
+      keyframes: [{
+        frame: 0,
+        position: [2.2, 0.18, 0.8],
+      }, {
+        frame: 196,
+        position: [2.2, 0.18, 0.8],
+      }],
+    }, {
+      id: 'joint3',
+      shape: 'box',
+      size: [0.16, 0.05, 7.5],
+      color: '#9CA3AF',
+      keyframes: [{
+        frame: 0,
+        position: [6.5, 0.18, 0.8],
+      }, {
+        frame: 196,
+        position: [6.5, 0.18, 0.8],
+      }],
+    }, {
+      id: 'joint-h',
+      shape: 'box',
+      size: [19, 0.05, 0.16],
+      color: '#9CA3AF',
+      keyframes: [{
+        frame: 0,
+        position: [0, 0.18, 2.9],
+      }, {
+        frame: 196,
+        position: [0, 0.18, 2.9],
+      }],
+    }, {
+      id: 'crack0',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-2.4536, 0.22, 0.5828],
+      }, {
+        frame: 196,
+        position: [-2.4536, 0.22, 0.5828],
+      }],
+      rotation: [0, -0.0273, 0],
+    }, {
+      id: 'crack1',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-1.1634, -0.45, 1.2432],
+      }, {
+        frame: 11,
+        position: [-1.1634, -0.45, 1.2432],
+      }, {
+        frame: 15,
+        position: [-1.1634, 0.22, 1.2432],
+      }, {
+        frame: 196,
+        position: [-1.1634, 0.22, 1.2432],
+      }],
+      rotation: [0, -0.3843, 0],
     }, {
       id: 'crack2',
       shape: 'box',
-      size: [0.65, 0.14, 3.8],
-      color: '#000000',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
       keyframes: [{
         frame: 0,
-        position: [-4, 0.08, 0.5],
+        position: [0.2425, -0.45, 0.2227],
+      }, {
+        frame: 14,
+        position: [0.2425, -0.45, 0.2227],
+      }, {
+        frame: 18,
+        position: [0.2425, 0.22, 0.2227],
       }, {
         frame: 196,
-        position: [-4, 0.08, 0.5],
+        position: [0.2425, 0.22, 0.2227],
       }],
+      rotation: [0, 0.2149, 0],
     }, {
       id: 'crack3',
       shape: 'box',
-      size: [2.2, 0.14, 0.5],
-      color: '#000000',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
       keyframes: [{
         frame: 0,
-        position: [-2.6, 0.08, 1.6],
+        position: [-2.8551, 0.22, 1.2782],
       }, {
         frame: 196,
-        position: [-2.6, 0.08, 1.6],
+        position: [-2.8551, 0.22, 1.2782],
       }],
+      rotation: [0, -0.8999, 0],
     }, {
       id: 'crack4',
       shape: 'box',
-      size: [2.2, 0.14, 0.5],
-      color: '#000000',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
       keyframes: [{
         frame: 0,
-        position: [-5.4, 0.08, -0.6],
+        position: [-2.5316, -0.45, 2.6911],
+      }, {
+        frame: 20,
+        position: [-2.5316, -0.45, 2.6911],
+      }, {
+        frame: 24,
+        position: [-2.5316, 0.22, 2.6911],
       }, {
         frame: 196,
-        position: [-5.4, 0.08, -0.6],
+        position: [-2.5316, 0.22, 2.6911],
       }],
+      rotation: [0, -1.257, 0],
+    }, {
+      id: 'crack5',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-0.8462, -0.45, 3.1121],
+      }, {
+        frame: 23,
+        position: [-0.8462, -0.45, 3.1121],
+      }, {
+        frame: 27,
+        position: [-0.8462, 0.22, 3.1121],
+      }, {
+        frame: 196,
+        position: [-0.8462, 0.22, 3.1121],
+      }],
+      rotation: [0, -0.6578, 0],
+    }, {
+      id: 'crack6',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-3.4828, 0.22, 1.4464],
+      }, {
+        frame: 196,
+        position: [-3.4828, 0.22, 1.4464],
+      }],
+      rotation: [0, -1.5981, 0],
+    }, {
+      id: 'crack7',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-4.1432, -0.45, 2.7366],
+      }, {
+        frame: 29,
+        position: [-4.1432, -0.45, 2.7366],
+      }, {
+        frame: 33,
+        position: [-4.1432, 0.22, 2.7366],
+      }, {
+        frame: 196,
+        position: [-4.1432, 0.22, 2.7366],
+      }],
+      rotation: [0, -1.9551, 0],
+    }, {
+      id: 'crack8',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-3.1227, -0.45, 4.1425],
+      }, {
+        frame: 32,
+        position: [-3.1227, -0.45, 4.1425],
+      }, {
+        frame: 36,
+        position: [-3.1227, 0.22, 4.1425],
+      }, {
+        frame: 196,
+        position: [-3.1227, 0.22, 4.1425],
+      }],
+      rotation: [0, -1.3559, 0],
+    }, {
+      id: 'crack9',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-4.2227, 0.22, 0.975],
+      }, {
+        frame: 196,
+        position: [-4.2227, 0.22, 0.975],
+      }],
+      rotation: [0, -2.558, 0],
+    }, {
+      id: 'crack10',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-5.6584, -0.45, 1.1741],
+      }, {
+        frame: 38,
+        position: [-5.6584, -0.45, 1.1741],
+      }, {
+        frame: 42,
+        position: [-5.6584, 0.22, 1.1741],
+      }, {
+        frame: 196,
+        position: [-5.6584, 0.22, 1.1741],
+      }],
+      rotation: [0, -2.9151, 0],
+    }, {
+      id: 'crack11',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-6.2247, -0.45, 2.8164],
+      }, {
+        frame: 41,
+        position: [-6.2247, -0.45, 2.8164],
+      }, {
+        frame: 45,
+        position: [-6.2247, 0.22, 2.8164],
+      }, {
+        frame: 196,
+        position: [-6.2247, 0.22, 2.8164],
+      }],
+      rotation: [0, -2.3158, 0],
+    }, {
+      id: 'crack12',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-4.3464, 0.22, 0.4172],
+      }, {
+        frame: 196,
+        position: [-4.3464, 0.22, 0.4172],
+      }],
+      rotation: [0, -3.1689, 0],
+    }, {
+      id: 'crack13',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-5.6366, -0.45, -0.2432],
+      }, {
+        frame: 11,
+        position: [-5.6366, -0.45, -0.2432],
+      }, {
+        frame: 15,
+        position: [-5.6366, 0.22, -0.2432],
+      }, {
+        frame: 196,
+        position: [-5.6366, 0.22, -0.2432],
+      }],
+      rotation: [0, -3.5259, 0],
+    }, {
+      id: 'crack14',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-7.0425, -0.45, 0.7773],
+      }, {
+        frame: 14,
+        position: [-7.0425, -0.45, 0.7773],
+      }, {
+        frame: 18,
+        position: [-7.0425, 0.22, 0.7773],
+      }, {
+        frame: 196,
+        position: [-7.0425, 0.22, 0.7773],
+      }],
+      rotation: [0, -2.9267, 0],
+    }, {
+      id: 'crack15',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-3.9449, 0.22, -0.2782],
+      }, {
+        frame: 196,
+        position: [-3.9449, 0.22, -0.2782],
+      }],
+      rotation: [0, -4.0415, 0],
+    }, {
+      id: 'crack16',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-4.2684, -0.45, -1.6911],
+      }, {
+        frame: 20,
+        position: [-4.2684, -0.45, -1.6911],
+      }, {
+        frame: 24,
+        position: [-4.2684, 0.22, -1.6911],
+      }, {
+        frame: 196,
+        position: [-4.2684, 0.22, -1.6911],
+      }],
+      rotation: [0, -4.3986, 0],
+    }, {
+      id: 'crack17',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-5.9538, -0.45, -2.1121],
+      }, {
+        frame: 23,
+        position: [-5.9538, -0.45, -2.1121],
+      }, {
+        frame: 27,
+        position: [-5.9538, 0.22, -2.1121],
+      }, {
+        frame: 196,
+        position: [-5.9538, 0.22, -2.1121],
+      }],
+      rotation: [0, -3.7994, 0],
+    }, {
+      id: 'crack18',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-3.3172, 0.22, -0.4464],
+      }, {
+        frame: 196,
+        position: [-3.3172, 0.22, -0.4464],
+      }],
+      rotation: [0, -4.7397, 0],
+    }, {
+      id: 'crack19',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-2.6568, -0.45, -1.7366],
+      }, {
+        frame: 29,
+        position: [-2.6568, -0.45, -1.7366],
+      }, {
+        frame: 33,
+        position: [-2.6568, 0.22, -1.7366],
+      }, {
+        frame: 196,
+        position: [-2.6568, 0.22, -1.7366],
+      }],
+      rotation: [0, -5.0967, 0],
+    }, {
+      id: 'crack20',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-3.6773, -0.45, -3.1425],
+      }, {
+        frame: 32,
+        position: [-3.6773, -0.45, -3.1425],
+      }, {
+        frame: 36,
+        position: [-3.6773, 0.22, -3.1425],
+      }, {
+        frame: 196,
+        position: [-3.6773, 0.22, -3.1425],
+      }],
+      rotation: [0, -4.4975, 0],
+    }, {
+      id: 'crack21',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-2.6218, 0.22, -0.0449],
+      }, {
+        frame: 196,
+        position: [-2.6218, 0.22, -0.0449],
+      }],
+      rotation: [0, -5.6123, 0],
+    }, {
+      id: 'crack22',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-1.2089, -0.45, -0.3684],
+      }, {
+        frame: 38,
+        position: [-1.2089, -0.45, -0.3684],
+      }, {
+        frame: 42,
+        position: [-1.2089, 0.22, -0.3684],
+      }, {
+        frame: 196,
+        position: [-1.2089, 0.22, -0.3684],
+      }],
+      rotation: [0, -5.9694, 0],
+    }, {
+      id: 'crack23',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-0.7879, -0.45, -2.0538],
+      }, {
+        frame: 41,
+        position: [-0.7879, -0.45, -2.0538],
+      }, {
+        frame: 45,
+        position: [-0.7879, 0.22, -2.0538],
+      }, {
+        frame: 196,
+        position: [-0.7879, 0.22, -2.0538],
+      }],
+      rotation: [0, -5.3701, 0],
+    }, {
+      id: 'crack24',
+      shape: 'box',
+      size: [1.2, 0.12, 0.22],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-1.2251, -0.45, 2.333],
+      }, {
+        frame: 8,
+        position: [-1.2251, -0.45, 2.333],
+      }, {
+        frame: 12,
+        position: [-1.2251, 0.22, 2.333],
+      }, {
+        frame: 196,
+        position: [-1.2251, 0.22, 2.333],
+      }],
+      rotation: [0, 0.1764, 0],
+    }, {
+      id: 'crack25',
+      shape: 'box',
+      size: [1.2, 0.12, 0.22],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-5.2397, -0.45, 2.7865],
+      }, {
+        frame: 11,
+        position: [-5.2397, -0.45, 2.7865],
+      }, {
+        frame: 15,
+        position: [-5.2397, 0.22, 2.7865],
+      }, {
+        frame: 196,
+        position: [-5.2397, 0.22, 2.7865],
+      }],
+      rotation: [0, -2.7944, 0],
+    }, {
+      id: 'crack26',
+      shape: 'box',
+      size: [1.2, 0.12, 0.22],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-6.0749, -0.45, -0.467],
+      }, {
+        frame: 14,
+        position: [-6.0749, -0.45, -0.467],
+      }, {
+        frame: 18,
+        position: [-6.0749, 0.22, -0.467],
+      }, {
+        frame: 196,
+        position: [-6.0749, 0.22, -0.467],
+      }],
+      rotation: [0, -3.0152, 0],
+    }, {
+      id: 'crack27',
+      shape: 'box',
+      size: [1.2, 0.12, 0.22],
+      color: '#111827',
+      keyframes: [{
+        frame: 0,
+        position: [-2.3397, -0.45, -2.2365],
+      }, {
+        frame: 17,
+        position: [-2.3397, -0.45, -2.2365],
+      }, {
+        frame: 21,
+        position: [-2.3397, 0.22, -2.2365],
+      }, {
+        frame: 196,
+        position: [-2.3397, 0.22, -2.2365],
+      }],
+      rotation: [0, -5.886, 0],
+    }, {
+      id: 'crack-core',
+      shape: 'box',
+      size: [3.1, 0.1, 2.6],
+      color: '#1F2937',
+      keyframes: [{
+        frame: 0,
+        position: [-3.4, 0.2, 0.5],
+      }, {
+        frame: 196,
+        position: [-3.4, 0.2, 0.5],
+      }],
+      rotation: [0, 0.4, 0],
     }],
   }, {
     id: 'speech',
@@ -349,41 +900,137 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 389,
       endFrame: 449,
-      fromPos: [-1, 6.2, 26],
-      toPos: [-1, 5.9, 24.5],
-      fromTarget: [-1, 3.0, 0],
-      toTarget: [-1, 3.0, 0],
+      fromPos: [-0.8, 6.2, 23],
+      toPos: [-0.8, 5.9, 21.5],
+      fromTarget: [-0.8, 2.9, 0],
+      toTarget: [-0.8, 2.9, 0],
       fov: 54,
     }],
     characters: {
       rich: [{
         frame: 389,
-        position: [-2.5, 0.95, -2.3],
+        position: [-3.4, 1.55, -4.4],
         rotationY: 0,
         anim: 'sit',
         expression: 'panic',
         chatBubble: '$400,000',
       }, {
-        frame: 449,
-        position: [-2.5, 0.75, -2.3],
+        frame: 407,
+        position: [-3.4, 1.45, -4.5],
         rotationY: 0,
         anim: 'sit',
+        expression: 'panic',
+      }, {
+        frame: 433,
+        position: [-3.4, 0.45, -4.8],
+        rotationY: 0,
+        rotationX: -0.3,
+        rotationZ: 0.12,
+        anim: 'sit',
+        expression: 'panic',
+      }, {
+        frame: 434,
+        position: [-3.4, -1.05, -4.8],
+        rotationY: 0,
+        rotationX: -0.32,
+        rotationZ: 0.12,
+        anim: 'celebrate',
+        expression: 'panic',
+      }, {
+        frame: 449,
+        position: [-3.4, -1.1, -4.8],
+        rotationY: 0,
+        rotationX: -0.34,
+        rotationZ: 0.13,
+        anim: 'celebrate',
         expression: 'panic',
       }],
       kid: [{
         frame: 389,
-        position: [3.5, 0.0, 1.0],
+        position: [2.9, 0.0, 0.6],
         rotationY: -0.4,
         anim: 'point',
         expression: 'shocked',
       }, {
         frame: 449,
-        position: [3.5, 0.0, 1.0],
+        position: [2.9, 0.0, 0.6],
         rotationY: -0.4,
         anim: 'point',
         expression: 'shocked',
       }],
     },
+    fx: [{
+      id: 'cushion-l',
+      shape: 'box',
+      size: [1.5, 0.55, 2.6],
+      color: '#2563EB',
+      keyframes: [{
+        frame: 389,
+        position: [-4.55, 1.95, -4.9],
+      }, {
+        frame: 407,
+        position: [-4.55, 1.95, -4.9],
+      }, {
+        frame: 449,
+        position: [-4.85, 1.25, -4.9],
+      }],
+    }, {
+      id: 'cushion-r',
+      shape: 'box',
+      size: [1.5, 0.55, 2.6],
+      color: '#2563EB',
+      keyframes: [{
+        frame: 389,
+        position: [-2.25, 1.95, -4.9],
+      }, {
+        frame: 407,
+        position: [-2.25, 1.95, -4.9],
+      }, {
+        frame: 449,
+        position: [-1.95, 1.25, -4.9],
+      }],
+    }, {
+      id: 'cushion-dip',
+      shape: 'box',
+      size: [2.6, 0.5, 2.7],
+      color: '#172554',
+      keyframes: [{
+        frame: 389,
+        position: [-3.4, 0.6, -4.9],
+      }, {
+        frame: 407,
+        position: [-3.4, 0.6, -4.9],
+      }, {
+        frame: 449,
+        position: [-3.4, 1.35, -4.9],
+      }],
+    }, {
+      id: 'press1',
+      shape: 'box',
+      size: [1.15, 0.32, 0.32],
+      color: '#DC2626',
+      keyframes: [{
+        frame: 389,
+        position: [-4.3, 7.4, -4.6],
+      }, {
+        frame: 449,
+        position: [-4.3, 5.6, -4.6],
+      }],
+      rotation: [0, 0, -0.65],
+    }, {
+      id: 'press2',
+      shape: 'box',
+      size: [1.15, 0.32, 0.32],
+      color: '#DC2626',
+      keyframes: [{
+        frame: 389,
+        position: [-2.5, 7.4, -4.6],
+      }, {
+        frame: 449,
+        position: [-2.5, 5.6, -4.6],
+      }],
+      rotation: [0, 0, 0.65],
+    }],
   }, {
     id: 'stairs',
     location: 'school_exterior',
@@ -777,98 +1424,649 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 911,
       endFrame: 973,
-      fromPos: [-0.5, 6.2, 27],
-      toPos: [-0.5, 5.9, 25.5],
-      fromTarget: [-0.5, 3.4, 0],
-      toTarget: [-0.5, 3.4, 0],
+      fromPos: [0, 6.2, 24],
+      toPos: [0, 6.2, 24],
+      fromTarget: [0, 2.9, 0],
+      toTarget: [0, 2.9, 0],
       fov: 54,
     }, {
       startFrame: 973,
       endFrame: 1034,
-      fromPos: [-0.5, 6.2, 27],
-      toPos: [-0.5, 5.9, 25.5],
-      fromTarget: [-0.5, 3.4, 0],
-      toTarget: [-0.5, 3.4, 0],
+      fromPos: [0, 6.2, 24],
+      toPos: [0, 6.2, 24],
+      fromTarget: [0, 2.9, 0],
+      toTarget: [0, 2.9, 0],
       fov: 54,
     }],
     characters: {
       mayor: [{
         frame: 911,
-        position: [-4.0, -0.15, 0.5],
+        position: [-3.4, 0.04, 0.5],
         rotationY: 0.3,
         anim: 'idle',
         expression: 'panic',
         chatBubble: '-$1,000,000',
       }, {
         frame: 1034,
-        position: [-4.0, -0.3, 0.5],
+        position: [-3.4, 0.04, 0.5],
         rotationY: 0.3,
         anim: 'idle',
         expression: 'panic',
       }],
       kid: [{
         frame: 911,
-        position: [3.5, 1.3, 0.5],
+        position: [3.4, 1.45, 0.5],
         rotationY: -0.3,
         anim: 'jump',
         expression: 'laugh',
         chatBubble: '$0',
       }, {
+        frame: 972,
+        position: [3.4, 1.8, 0.5],
+        rotationY: -0.3,
+        anim: 'jump',
+        expression: 'laugh',
+      }, {
         frame: 1034,
-        position: [3.5, 1.7, 0.5],
+        position: [3.4, 1.45, 0.5],
         rotationY: -0.3,
         anim: 'jump',
         expression: 'laugh',
       }],
     },
     fx: [{
-      id: 'crack1',
+      id: 'sidewalk',
       shape: 'box',
-      size: [4.4, 0.14, 0.65],
-      color: '#000000',
+      size: [19, 0.2, 7.5],
+      color: '#E5E7EB',
       keyframes: [{
         frame: 911,
-        position: [-4, 0.08, 0.5],
+        position: [0, 0.06, 0.8],
       }, {
         frame: 1034,
-        position: [-4, 0.08, 0.5],
+        position: [0, 0.06, 0.8],
       }],
+    }, {
+      id: 'curb',
+      shape: 'box',
+      size: [19, 0.4, 0.5],
+      color: '#6B7280',
+      keyframes: [{
+        frame: 911,
+        position: [0, 0.08, 4.75],
+      }, {
+        frame: 1034,
+        position: [0, 0.08, 4.75],
+      }],
+    }, {
+      id: 'grass-strip',
+      shape: 'box',
+      size: [19, 0.16, 1.7],
+      color: '#4ADE80',
+      keyframes: [{
+        frame: 911,
+        position: [0, 0.08, -3.7],
+      }, {
+        frame: 1034,
+        position: [0, 0.08, -3.7],
+      }],
+    }, {
+      id: 'joint0',
+      shape: 'box',
+      size: [0.16, 0.05, 7.5],
+      color: '#9CA3AF',
+      keyframes: [{
+        frame: 911,
+        position: [-6.5, 0.18, 0.8],
+      }, {
+        frame: 1034,
+        position: [-6.5, 0.18, 0.8],
+      }],
+    }, {
+      id: 'joint1',
+      shape: 'box',
+      size: [0.16, 0.05, 7.5],
+      color: '#9CA3AF',
+      keyframes: [{
+        frame: 911,
+        position: [-2.2, 0.18, 0.8],
+      }, {
+        frame: 1034,
+        position: [-2.2, 0.18, 0.8],
+      }],
+    }, {
+      id: 'joint2',
+      shape: 'box',
+      size: [0.16, 0.05, 7.5],
+      color: '#9CA3AF',
+      keyframes: [{
+        frame: 911,
+        position: [2.2, 0.18, 0.8],
+      }, {
+        frame: 1034,
+        position: [2.2, 0.18, 0.8],
+      }],
+    }, {
+      id: 'joint3',
+      shape: 'box',
+      size: [0.16, 0.05, 7.5],
+      color: '#9CA3AF',
+      keyframes: [{
+        frame: 911,
+        position: [6.5, 0.18, 0.8],
+      }, {
+        frame: 1034,
+        position: [6.5, 0.18, 0.8],
+      }],
+    }, {
+      id: 'joint-h',
+      shape: 'box',
+      size: [19, 0.05, 0.16],
+      color: '#9CA3AF',
+      keyframes: [{
+        frame: 911,
+        position: [0, 0.18, 2.9],
+      }, {
+        frame: 1034,
+        position: [0, 0.18, 2.9],
+      }],
+    }, {
+      id: 'crack0',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-2.4536, 0.22, 0.5828],
+      }, {
+        frame: 1034,
+        position: [-2.4536, 0.22, 0.5828],
+      }],
+      rotation: [0, -0.0273, 0],
+    }, {
+      id: 'crack1',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-1.1634, -0.45, 1.2432],
+      }, {
+        frame: 922,
+        position: [-1.1634, -0.45, 1.2432],
+      }, {
+        frame: 926,
+        position: [-1.1634, 0.22, 1.2432],
+      }, {
+        frame: 1034,
+        position: [-1.1634, 0.22, 1.2432],
+      }],
+      rotation: [0, -0.3843, 0],
     }, {
       id: 'crack2',
       shape: 'box',
-      size: [0.65, 0.14, 3.8],
-      color: '#000000',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
       keyframes: [{
         frame: 911,
-        position: [-4, 0.08, 0.5],
+        position: [0.2425, -0.45, 0.2227],
+      }, {
+        frame: 925,
+        position: [0.2425, -0.45, 0.2227],
+      }, {
+        frame: 929,
+        position: [0.2425, 0.22, 0.2227],
       }, {
         frame: 1034,
-        position: [-4, 0.08, 0.5],
+        position: [0.2425, 0.22, 0.2227],
       }],
+      rotation: [0, 0.2149, 0],
     }, {
       id: 'crack3',
       shape: 'box',
-      size: [2.2, 0.14, 0.5],
-      color: '#000000',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
       keyframes: [{
         frame: 911,
-        position: [-2.6, 0.08, 1.6],
+        position: [-2.8551, 0.22, 1.2782],
       }, {
         frame: 1034,
-        position: [-2.6, 0.08, 1.6],
+        position: [-2.8551, 0.22, 1.2782],
       }],
+      rotation: [0, -0.8999, 0],
     }, {
       id: 'crack4',
       shape: 'box',
-      size: [2.2, 0.14, 0.5],
-      color: '#000000',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
       keyframes: [{
         frame: 911,
-        position: [-5.4, 0.08, -0.6],
+        position: [-2.5316, -0.45, 2.6911],
+      }, {
+        frame: 931,
+        position: [-2.5316, -0.45, 2.6911],
+      }, {
+        frame: 935,
+        position: [-2.5316, 0.22, 2.6911],
       }, {
         frame: 1034,
-        position: [-5.4, 0.08, -0.6],
+        position: [-2.5316, 0.22, 2.6911],
       }],
+      rotation: [0, -1.257, 0],
+    }, {
+      id: 'crack5',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-0.8462, -0.45, 3.1121],
+      }, {
+        frame: 934,
+        position: [-0.8462, -0.45, 3.1121],
+      }, {
+        frame: 938,
+        position: [-0.8462, 0.22, 3.1121],
+      }, {
+        frame: 1034,
+        position: [-0.8462, 0.22, 3.1121],
+      }],
+      rotation: [0, -0.6578, 0],
+    }, {
+      id: 'crack6',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-3.4828, 0.22, 1.4464],
+      }, {
+        frame: 1034,
+        position: [-3.4828, 0.22, 1.4464],
+      }],
+      rotation: [0, -1.5981, 0],
+    }, {
+      id: 'crack7',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-4.1432, -0.45, 2.7366],
+      }, {
+        frame: 940,
+        position: [-4.1432, -0.45, 2.7366],
+      }, {
+        frame: 944,
+        position: [-4.1432, 0.22, 2.7366],
+      }, {
+        frame: 1034,
+        position: [-4.1432, 0.22, 2.7366],
+      }],
+      rotation: [0, -1.9551, 0],
+    }, {
+      id: 'crack8',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-3.1227, -0.45, 4.1425],
+      }, {
+        frame: 943,
+        position: [-3.1227, -0.45, 4.1425],
+      }, {
+        frame: 947,
+        position: [-3.1227, 0.22, 4.1425],
+      }, {
+        frame: 1034,
+        position: [-3.1227, 0.22, 4.1425],
+      }],
+      rotation: [0, -1.3559, 0],
+    }, {
+      id: 'crack9',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-4.2227, 0.22, 0.975],
+      }, {
+        frame: 1034,
+        position: [-4.2227, 0.22, 0.975],
+      }],
+      rotation: [0, -2.558, 0],
+    }, {
+      id: 'crack10',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-5.6584, -0.45, 1.1741],
+      }, {
+        frame: 949,
+        position: [-5.6584, -0.45, 1.1741],
+      }, {
+        frame: 953,
+        position: [-5.6584, 0.22, 1.1741],
+      }, {
+        frame: 1034,
+        position: [-5.6584, 0.22, 1.1741],
+      }],
+      rotation: [0, -2.9151, 0],
+    }, {
+      id: 'crack11',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-6.2247, -0.45, 2.8164],
+      }, {
+        frame: 952,
+        position: [-6.2247, -0.45, 2.8164],
+      }, {
+        frame: 956,
+        position: [-6.2247, 0.22, 2.8164],
+      }, {
+        frame: 1034,
+        position: [-6.2247, 0.22, 2.8164],
+      }],
+      rotation: [0, -2.3158, 0],
+    }, {
+      id: 'crack12',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-4.3464, 0.22, 0.4172],
+      }, {
+        frame: 1034,
+        position: [-4.3464, 0.22, 0.4172],
+      }],
+      rotation: [0, -3.1689, 0],
+    }, {
+      id: 'crack13',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-5.6366, -0.45, -0.2432],
+      }, {
+        frame: 922,
+        position: [-5.6366, -0.45, -0.2432],
+      }, {
+        frame: 926,
+        position: [-5.6366, 0.22, -0.2432],
+      }, {
+        frame: 1034,
+        position: [-5.6366, 0.22, -0.2432],
+      }],
+      rotation: [0, -3.5259, 0],
+    }, {
+      id: 'crack14',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-7.0425, -0.45, 0.7773],
+      }, {
+        frame: 925,
+        position: [-7.0425, -0.45, 0.7773],
+      }, {
+        frame: 929,
+        position: [-7.0425, 0.22, 0.7773],
+      }, {
+        frame: 1034,
+        position: [-7.0425, 0.22, 0.7773],
+      }],
+      rotation: [0, -2.9267, 0],
+    }, {
+      id: 'crack15',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-3.9449, 0.22, -0.2782],
+      }, {
+        frame: 1034,
+        position: [-3.9449, 0.22, -0.2782],
+      }],
+      rotation: [0, -4.0415, 0],
+    }, {
+      id: 'crack16',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-4.2684, -0.45, -1.6911],
+      }, {
+        frame: 931,
+        position: [-4.2684, -0.45, -1.6911],
+      }, {
+        frame: 935,
+        position: [-4.2684, 0.22, -1.6911],
+      }, {
+        frame: 1034,
+        position: [-4.2684, 0.22, -1.6911],
+      }],
+      rotation: [0, -4.3986, 0],
+    }, {
+      id: 'crack17',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-5.9538, -0.45, -2.1121],
+      }, {
+        frame: 934,
+        position: [-5.9538, -0.45, -2.1121],
+      }, {
+        frame: 938,
+        position: [-5.9538, 0.22, -2.1121],
+      }, {
+        frame: 1034,
+        position: [-5.9538, 0.22, -2.1121],
+      }],
+      rotation: [0, -3.7994, 0],
+    }, {
+      id: 'crack18',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-3.3172, 0.22, -0.4464],
+      }, {
+        frame: 1034,
+        position: [-3.3172, 0.22, -0.4464],
+      }],
+      rotation: [0, -4.7397, 0],
+    }, {
+      id: 'crack19',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-2.6568, -0.45, -1.7366],
+      }, {
+        frame: 940,
+        position: [-2.6568, -0.45, -1.7366],
+      }, {
+        frame: 944,
+        position: [-2.6568, 0.22, -1.7366],
+      }, {
+        frame: 1034,
+        position: [-2.6568, 0.22, -1.7366],
+      }],
+      rotation: [0, -5.0967, 0],
+    }, {
+      id: 'crack20',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-3.6773, -0.45, -3.1425],
+      }, {
+        frame: 943,
+        position: [-3.6773, -0.45, -3.1425],
+      }, {
+        frame: 947,
+        position: [-3.6773, 0.22, -3.1425],
+      }, {
+        frame: 1034,
+        position: [-3.6773, 0.22, -3.1425],
+      }],
+      rotation: [0, -4.4975, 0],
+    }, {
+      id: 'crack21',
+      shape: 'box',
+      size: [1.9, 0.12, 0.46],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-2.6218, 0.22, -0.0449],
+      }, {
+        frame: 1034,
+        position: [-2.6218, 0.22, -0.0449],
+      }],
+      rotation: [0, -5.6123, 0],
+    }, {
+      id: 'crack22',
+      shape: 'box',
+      size: [1.7, 0.12, 0.34],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-1.2089, -0.45, -0.3684],
+      }, {
+        frame: 949,
+        position: [-1.2089, -0.45, -0.3684],
+      }, {
+        frame: 953,
+        position: [-1.2089, 0.22, -0.3684],
+      }, {
+        frame: 1034,
+        position: [-1.2089, 0.22, -0.3684],
+      }],
+      rotation: [0, -5.9694, 0],
+    }, {
+      id: 'crack23',
+      shape: 'box',
+      size: [1.55, 0.12, 0.24],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-0.7879, -0.45, -2.0538],
+      }, {
+        frame: 952,
+        position: [-0.7879, -0.45, -2.0538],
+      }, {
+        frame: 956,
+        position: [-0.7879, 0.22, -2.0538],
+      }, {
+        frame: 1034,
+        position: [-0.7879, 0.22, -2.0538],
+      }],
+      rotation: [0, -5.3701, 0],
+    }, {
+      id: 'crack24',
+      shape: 'box',
+      size: [1.2, 0.12, 0.22],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-1.2251, -0.45, 2.333],
+      }, {
+        frame: 919,
+        position: [-1.2251, -0.45, 2.333],
+      }, {
+        frame: 923,
+        position: [-1.2251, 0.22, 2.333],
+      }, {
+        frame: 1034,
+        position: [-1.2251, 0.22, 2.333],
+      }],
+      rotation: [0, 0.1764, 0],
+    }, {
+      id: 'crack25',
+      shape: 'box',
+      size: [1.2, 0.12, 0.22],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-5.2397, -0.45, 2.7865],
+      }, {
+        frame: 922,
+        position: [-5.2397, -0.45, 2.7865],
+      }, {
+        frame: 926,
+        position: [-5.2397, 0.22, 2.7865],
+      }, {
+        frame: 1034,
+        position: [-5.2397, 0.22, 2.7865],
+      }],
+      rotation: [0, -2.7944, 0],
+    }, {
+      id: 'crack26',
+      shape: 'box',
+      size: [1.2, 0.12, 0.22],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-6.0749, -0.45, -0.467],
+      }, {
+        frame: 925,
+        position: [-6.0749, -0.45, -0.467],
+      }, {
+        frame: 929,
+        position: [-6.0749, 0.22, -0.467],
+      }, {
+        frame: 1034,
+        position: [-6.0749, 0.22, -0.467],
+      }],
+      rotation: [0, -3.0152, 0],
+    }, {
+      id: 'crack27',
+      shape: 'box',
+      size: [1.2, 0.12, 0.22],
+      color: '#111827',
+      keyframes: [{
+        frame: 911,
+        position: [-2.3397, -0.45, -2.2365],
+      }, {
+        frame: 928,
+        position: [-2.3397, -0.45, -2.2365],
+      }, {
+        frame: 932,
+        position: [-2.3397, 0.22, -2.2365],
+      }, {
+        frame: 1034,
+        position: [-2.3397, 0.22, -2.2365],
+      }],
+      rotation: [0, -5.886, 0],
+    }, {
+      id: 'crack-core',
+      shape: 'box',
+      size: [3.1, 0.1, 2.6],
+      color: '#1F2937',
+      keyframes: [{
+        frame: 911,
+        position: [-3.4, 0.2, 0.5],
+      }, {
+        frame: 1034,
+        position: [-3.4, 0.2, 0.5],
+      }],
+      rotation: [0, 0.4, 0],
     }],
   }],
   captions: [{
