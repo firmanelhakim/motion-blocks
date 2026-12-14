@@ -1,20 +1,27 @@
 """A SPORTS CAR COSTS 412 HOURS IN THIS ECONOMY - One Strange Rule batch.
 
-Script 9 of 10 (the maintainer, 2026-12-14): currency is time spent waiting in
-line; a founder's ZeroWait app eliminates waiting and crashes the economy.
+Fix round 1 staging: hook is a wide static profile shot - low red sports
+car (sleek body, glass cabin, spoiler, four attached wheels with hubs)
+whole in frame left, a diagonal queue of three townsfolk beside it, front
+of queue pointing with the "412 HOURS" bubble. All cameras pulled back
+(z ~25-29, fov 54) so whole bodies and signs stay in frame, no cropped
+foreground backs. Launch raises a big seven-segment "00:00" board.
+Crash is staged at a school_exterior relabelled "ZeroWait HQ" (office
+building/sign), founder whole in the foreground, queue behind him, and
+the two bubbles are staggered in time so they never overlap. Loop scene
+repeats the hook composition exactly (same static camera, positions,
+car, bubble) so the final frame matches frame 0.
 
-Cast (fresh): lead = ClassicNoob founder. Queue of R6 townsfolk reused
-across scenes; line-stander billionaire in a suit.
-
-Staging: sports car = red fx boxes (body, cabin, spoiler) + sphere wheels,
-"412 HOURS" chat bubble; queues = R6 lines facing the shop wall / DMV sign
-(school_exterior with schoolName "DMV", gold facet statues, red rope boxes);
-app launch = queue walks off, "00:00" bubble; crash = new queue outside the
-founder. Loop ending mirrors the hook car + queue framing.
-
-Build: python scripts/make_short.py stories/waiting_line_money.py --stills
+Build: python scripts/make_short.py stories/waiting_line_money.py --skip-tts --stills
 """
-from shorts.scene import HALF, OFF, cover, face, hold, kf, medium, shot, static_shot, wide  # noqa: F401
+import math
+
+from shorts.scene import HALF, OFF, cover as _cover, face, hold, kf, shot  # noqa: F401
+
+
+def cover(a, b, makers):
+    return _cover(a, b, makers, target_sec=2.0)
+
 
 TITLE = "A SPORTS CAR COSTS 412 HOURS IN THIS ECONOMY"
 
@@ -58,55 +65,171 @@ CAST = {
              "top": {"style": "suit", "color": "navy", "secondary": "gold"},
              "accessories": ["sunglasses"]},
     "q1": {"extends": "real_mom", "hair": {"style": "wavyLong", "color": "auburn"},
-           "top": {"style": "blouse", "color": "rose"}},
+           "top": {"style": "blouse", "color": "rose"}, "scale": 0.85},
     "q2": {"extends": "dad", "hair": {"style": "buzz", "color": "black"},
-           "top": {"style": "polo", "color": "olive"}},
+           "top": {"style": "polo", "color": "olive"}, "scale": 0.85},
     "q3": {"extends": "teen_girl", "hair": {"style": "pigtails", "color": "blue"},
-           "top": {"style": "hoodie", "color": "cyan", "secondary": "white"}},
+           "top": {"style": "hoodie", "color": "cyan", "secondary": "white"}, "scale": 0.85},
     "q4": {"extends": "grandpa", "hair": {"style": "grandpa", "color": "white"},
-           "top": {"style": "sweater", "color": "brown"}},
+           "top": {"style": "sweater", "color": "brown"}, "scale": 0.85},
 }
 
-QUEUE_X = -4.6
-QUEUE_Z = [-2.2, 2.4, 7.0]  # 4.6 studs apart, facing the shop wall (-Z)
+
+def cam(a, b, cx=0, dist=21.5, ty=3.5):
+    """Pulled-back wide shot (z=dist; farther hits the buildings across
+    the street): whole bodies, signs whole, captions clear."""
+    return shot(a, b, [cx, 6.4, dist], [cx, 6.1, dist - 0.8],
+                [cx, ty, 0], [cx, ty, 0], 60)
+
+
+def school_cam(a, b, cx=0, dist=30, ty=4.2):
+    """Schoolyard is open, so the camera can sit much farther back."""
+    return shot(a, b, [cx, 6.4, dist], [cx, 6.1, dist - 1.2],
+                [cx, ty, 0], [cx, ty, 0], 54)
+
+
+def static_cam(a, b, cx=0, dist=19, ty=3.5):
+    """Fully static camera so hook frame 0 and loop final frame match."""
+    return shot(a, b, [cx, 6.4, dist], [cx, 6.4, dist],
+                [cx, ty, 0], [cx, ty, 0], 60)
+
+
+def box(fid, a, b, pos, size, color, rot=None, emissive=None, ei=0.6, rough=0.5):
+    d = {"id": fid, "shape": "box", "size": size, "color": color, "roughness": rough,
+         "keyframes": [{"frame": a, "position": list(pos)},
+                       {"frame": b, "position": list(pos)}]}
+    if rot:
+        d["rotation"] = rot
+    if emissive:
+        d["emissive"] = emissive
+        d["emissiveIntensity"] = ei
+    return d
 
 
 def sports_car(prefix, start, end, x, z):
+    """Low sleek sports car in side profile, nose to +X, whole in frame."""
+    red, dark, glass = "#DC2626", "#7F1D1D", "#1E3A5F"
     fx = [
-        {"id": prefix + "body", "shape": "box", "size": [5.6, 1.0, 2.4],
-         "color": "#DC2626", "roughness": 0.25,
-         "keyframes": [{"frame": start, "position": [x, 0.95, z]},
-                       {"frame": end, "position": [x, 0.95, z]}]},
-        {"id": prefix + "nose", "shape": "box", "size": [1.6, 0.55, 2.2],
-         "color": "#B91C1C", "roughness": 0.25,
-         "keyframes": [{"frame": start, "position": [x + 3.2, 0.72, z]},
-                       {"frame": end, "position": [x + 3.2, 0.72, z]}]},
-        {"id": prefix + "cabin", "shape": "box", "size": [2.4, 0.8, 2.0],
-         "color": "#111827", "roughness": 0.15,
-         "keyframes": [{"frame": start, "position": [x - 0.3, 1.78, z]},
-                       {"frame": end, "position": [x - 0.3, 1.85, z]}]},
-        {"id": prefix + "spoiler", "shape": "box", "size": [0.5, 0.18, 2.5],
-         "color": "#7F1D1D", "roughness": 0.3,
-         "keyframes": [{"frame": start, "position": [x - 2.9, 1.75, z]},
-                       {"frame": end, "position": [x - 2.9, 1.75, z]}]},
+        box(prefix + "skirt", start, end, [x, 0.46, z], [6.1, 0.36, 2.45], "#450A0A", rough=0.4),
+        box(prefix + "body", start, end, [x, 0.94, z], [5.8, 0.82, 2.3], red, rough=0.22),
+        # sloped nose wedge + hood stripe
+        box(prefix + "nose", start, end, [x + 3.15, 0.76, z], [2.0, 0.46, 2.12],
+            "#B91C1C", rot=[0, 0, -0.17], rough=0.22),
+        box(prefix + "stripe", start, end, [x + 1.55, 1.39, z], [3.4, 0.1, 0.55],
+            "#FFFFFF", rough=0.3),
+        box(prefix + "sidestripe", start, end, [x - 0.2, 0.98, z + 1.19],
+            [4.7, 0.2, 0.08], "#FFFFFF", rough=0.3),
+        # glass cabin with sloped windshield / rear window and red roof
+        box(prefix + "cabin", start, end, [x - 0.35, 1.68, z], [2.5, 0.74, 1.95],
+            glass, rough=0.12),
+        box(prefix + "windshield", start, end, [x + 1.0, 1.62, z], [1.35, 0.12, 1.85],
+            "#7DD3FC", rot=[0, 0, -0.52], rough=0.1),
+        box(prefix + "rearwindow", start, end, [x - 1.72, 1.62, z], [1.25, 0.12, 1.85],
+            "#7DD3FC", rot=[0, 0, 0.52], rough=0.1),
+        box(prefix + "roof", start, end, [x - 0.35, 2.12, z], [1.75, 0.16, 1.9],
+            red, rough=0.22),
+        # rear spoiler on two struts
+        box(prefix + "spoiler", start, end, [x - 3.25, 2.08, z], [0.78, 0.16, 2.72],
+            "#111827", rough=0.3),
+        box(prefix + "strut0", start, end, [x - 3.25, 1.62, z + 0.88],
+            [0.18, 0.8, 0.18], "#111827"),
+        box(prefix + "strut1", start, end, [x - 3.25, 1.62, z - 0.88],
+            [0.18, 0.8, 0.18], "#111827"),
+        # lights, mirror, exhaust, door shut-line
+        box(prefix + "head0", start, end, [x + 3.92, 0.86, z + 0.68],
+            [0.2, 0.3, 0.62], "#FEF9C3", emissive="#FDE68A", ei=0.9),
+        box(prefix + "head1", start, end, [x + 3.92, 0.86, z - 0.68],
+            [0.2, 0.3, 0.62], "#FEF9C3", emissive="#FDE68A", ei=0.9),
+        box(prefix + "tail0", start, end, [x - 2.98, 1.08, z + 0.72],
+            [0.16, 0.26, 0.66], "#EF4444", emissive="#DC2626", ei=0.8),
+        box(prefix + "mirror", start, end, [x + 0.95, 1.78, z + 1.12],
+            [0.42, 0.26, 0.14], dark),
+        box(prefix + "doorline", start, end, [x + 0.35, 0.95, z + 1.19],
+            [0.09, 0.78, 0.08], dark),
+        box(prefix + "exhaust", start, end, [x - 3.15, 0.42, z + 0.72],
+            [0.34, 0.22, 0.34], "#D1D5DB", rough=0.25),
     ]
-    for i, (dx, dz) in enumerate([(1.9, 1.25), (1.9, -1.25), (-1.9, 1.25), (-1.9, -1.25)]):
+    # four wheels tucked under the body, silver hubs on the camera side
+    for i, (dx, dz) in enumerate([(1.95, 1.02), (1.95, -1.02), (-1.95, 1.02), (-1.95, -1.02)]):
         fx.append({"id": f"{prefix}wheel{i}", "shape": "sphere", "radius": 0.62,
-                   "color": "#111827", "roughness": 0.6,
+                   "color": "#111827", "roughness": 0.65,
                    "keyframes": [{"frame": start, "position": [x + dx, 0.62, z + dz]},
                                  {"frame": end, "position": [x + dx, 0.62, z + dz]}]})
+        if dz > 0:
+            fx.append(box(f"{prefix}hub{i}", start, end, [x + dx, 0.62, z + 1.56],
+                          [0.54, 0.54, 0.14], "#E5E7EB", rough=0.25))
+            fx.append({"id": f"{prefix}hubcap{i}", "shape": "sphere", "radius": 0.15,
+                       "color": "#374151", "roughness": 0.4,
+                       "keyframes": [{"frame": start, "position": [x + dx, 0.62, z + 1.66]},
+                                     {"frame": end, "position": [x + dx, 0.62, z + 1.66]}]})
     return fx
+
+
+def queue_lane(prefix, start, end, p1, p2):
+    """Yellow floor strip marking the queue line from p1 to p2."""
+    cx, cz = (p1[0] + p2[0]) / 2, (p1[2] + p2[2]) / 2
+    length = math.hypot(p2[0] - p1[0], p2[2] - p1[2]) + 1.6
+    ang = math.atan2(p2[0] - p1[0], p2[2] - p1[2])
+    return [box(prefix + "lane", start, end, [cx, 0.07, cz], [0.4, 0.12, length],
+                "#FACC15", rot=[0, ang, 0], emissive="#A16207", ei=0.35)]
 
 
 def gold_stack(prefix, start, end, x, z):
     fx = []
-    for i, (dx, dy) in enumerate([(0, 0.35), (1.15, 0.35), (0.55, 1.05)]):
-        fx.append({"id": f"{prefix}{i}", "shape": "box", "size": [1.05, 0.62, 0.7],
-                   "color": "#FBBF24", "roughness": 0.3,
-                   "emissive": "#92400E", "emissiveIntensity": 0.25,
-                   "keyframes": [{"frame": start, "position": [x + dx, dy, z]},
-                                 {"frame": end, "position": [x + dx, dy, z]}]})
+    for i, (dx, dy) in enumerate([(0, 0.35), (1.15, 0.35), (0.55, 1.05), (0.55, 1.72)]):
+        fx.append(box(f"{prefix}{i}", start, end, [x + dx, dy, z], [1.05, 0.62, 0.72],
+                      "#FBBF24", emissive="#92400E", ei=0.3, rough=0.3))
     return fx
+
+
+def zero_board(prefix, keys, cx, z):
+    """Big dark board with seven-segment 00:00 digits; keys=[(frame, board_cy)]."""
+    def moving(fid, dx, dy, dz, size, color, emissive=None):
+        d = {"id": fid, "shape": "box", "size": size, "color": color, "roughness": 0.45,
+             "keyframes": [{"frame": f, "position": [cx + dx, cy + dy, z + dz]}
+                           for f, cy in keys]}
+        if emissive:
+            d["emissive"] = emissive
+            d["emissiveIntensity"] = 0.85
+        return d
+
+    fx = [moving(prefix + "board", 0, 0, 0, [5.1, 2.15, 0.24], "#111827"),
+          moving(prefix + "post0", -2.0, -2.7, -0.1, [0.3, 4.8, 0.3], "#374151"),
+          moving(prefix + "post1", 2.0, -2.7, -0.1, [0.3, 4.8, 0.3], "#374151")]
+    # digit segments for "0": top, bottom, upper/lower left+right
+    segs = [(0, 0.62, [0.72, 0.17, 0.1]), (0, -0.62, [0.72, 0.17, 0.1]),
+            (-0.36, 0.32, [0.17, 0.55, 0.1]), (0.36, 0.32, [0.17, 0.55, 0.1]),
+            (-0.36, -0.32, [0.17, 0.55, 0.1]), (0.36, -0.32, [0.17, 0.55, 0.1])]
+    for di, dx in enumerate([-1.82, -0.88, 0.88, 1.82]):
+        for si, (sx, sy, size) in enumerate(segs):
+            fx.append(moving(f"{prefix}d{di}s{si}", dx + sx, sy, 0.2, size,
+                             "#FFFFFF", emissive="#FDE68A"))
+    for ci, cy in enumerate([0.34, -0.34]):
+        fx.append(moving(f"{prefix}colon{ci}", 0, cy, 0.2, [0.2, 0.2, 0.1],
+                         "#FFFFFF", emissive="#FDE68A"))
+    return fx
+
+
+# Hook / loop composition (identical in both scenes).
+HOOK_Q = [[1.6, 0, 4.2], [4.0, 0, 0.8], [6.0, 0, -2.6]]
+CAR_X, CAR_Z = -3.4, -1.2
+
+
+def hook_scene(sid, start, end, prefix):
+    return {
+        "id": sid, "location": "shop",
+        "startFrame": start, "endFrame": end,
+        "cameraShots": cover(start, end, [
+            lambda a, b: static_cam(a, b, cx=0.2, dist=21.5, ty=3.4)]),
+        "fx": sports_car(prefix + "car", start, end, CAR_X, CAR_Z)
+              + queue_lane(prefix, start, end, HOOK_Q[0], HOOK_Q[2]),
+        "characters": {
+            "q1": [kf(start, HOOK_Q[0], -1.15, "point", "shocked", bubble="412 HOURS"),
+                   kf(end, HOOK_Q[0], -1.15, "point", "shocked", bubble="412 HOURS")],
+            "q2": hold(start, end, HOOK_Q[1], -1.15, "idle", "deadpan"),
+            "q3": hold(start, end, HOOK_Q[2], -1.15, "idle", "deadpan"),
+        },
+    }
 
 
 def scenes(T):
@@ -116,171 +239,125 @@ def scenes(T):
     S4 = B["b5"] - 1    # DMV luxury bank (school_exterior as DMV)
     S5 = B["b6"] - 1    # slowest grocery lane fight (shop)
     S6 = B["b8"] - 1    # app launch, lines vanish (street)
-    S7 = B["b10"] - 1   # crash: queue outside founder office (shop)
+    S7 = B["b10"] - 1   # crash: queue outside founder office (ZeroWait HQ)
     S8 = B["b12"] - 1   # loop hook mirror
 
-    FOUNDER_P = [3.4, 0, 3.2]
-    scenes = []
+    scenes = [hook_scene("hook", 0, S2, "")]
 
-    # 1. HOOK - shop: sports car, 412 HOURS bubble, queue to a blank wall
-    scenes.append({
-        "id": "hook", "location": "shop",
-        "startFrame": 0, "endFrame": S2,
-        "cameraShots": cover(0, S2, [
-            lambda a, b: shot(a, b, [-6.5, 7.2, 17.5], [-6.0, 6.9, 16.8], [0.5, 3.0, 0.5], [0.5, 3.0, 0.5], 54),
-            lambda a, b: shot(a, b, [5.5, 5.6, 16], [5.0, 5.3, 15], [1.5, 3.2, 1], [1.5, 3.2, 1], 52),
-        ]),
-        "fx": sports_car("car", 0, S2, 3.2, -1.6),
-        "characters": {
-            "founder": [kf(0, [0.2, 0, 2.6], 0.45, "point", "smile", bubble="412 HOURS"),
-                        kf(S2, [0.2, 0, 2.6], 0.45, "point", "smile")],
-            "q1": hold(0, S2, [QUEUE_X, 0, QUEUE_Z[0]], 3.14, "idle", "deadpan"),
-            "q2": hold(0, S2, [QUEUE_X, 0, QUEUE_Z[1]], 3.14, "idle", "deadpan"),
-            "q3": hold(0, S2, [QUEUE_X, 0, QUEUE_Z[2]], 3.14, "idle", "deadpan"),
-        },
-    })
-
-    # 2. STAKES - street: founder + phone, ZeroWait pitch
+    # 2. STAKES - street: founder whole left, queue behind right, phone in hand
     scenes.append({
         "id": "founder", "location": "street",
         "startFrame": S2, "endFrame": S3,
-        "cameraShots": cover(S2, S3, [
-            lambda a, b: medium(a, b, FOUNDER_P, dist=12.5),
-            lambda a, b: wide(a, b, [0, 0, 1], 21),
-        ]),
-        "fx": [{"id": "phone", "shape": "blank-phone", "scale": 0.26, "color": "#111827",
-                "keyframes": [{"frame": S2, "position": [4.7, 2.8, 4.4]},
-                              {"frame": S3, "position": [4.7, 2.8, 4.4]}]}],
+        "cameraShots": cover(S2, S3, [lambda a, b: cam(a, b, cx=0.2, dist=21.5, ty=3.5)]),
+        "fx": [{"id": "phone", "shape": "blank-phone", "scale": 0.34, "color": "#111827",
+                "keyframes": [{"frame": S2, "position": [-1.9, 3.1, 3.4]},
+                              {"frame": S3, "position": [-1.9, 3.1, 3.4]}]}],
         "characters": {
-            "founder": [kf(S2, FOUNDER_P, 0.3, "point", "smile", bubble="ZeroWait app!"),
-                        kf(S3, FOUNDER_P, 0.3, "celebrate", "smile")],
-            "q1": hold(S2, S3, [-3.8, 0, 0.6], 3.14, "idle", "deadpan"),
-            "q2": hold(S2, S3, [-3.8, 0, 5.2], 3.14, "idle", "deadpan"),
+            "founder": [kf(S2, [-3.6, 0, 2.2], 0.35, "point", "smile", bubble="ZeroWait app!"),
+                        kf(B["b3"], [-3.6, 0, 2.2], 0.35, "celebrate", "smile"),
+                        kf(S3, [-3.6, 0, 2.2], 0.35, "celebrate", "smile")],
+            "q1": hold(S2, S3, [1.4, 0, 1.2], face([1.4, 0, 1.2], [-3.6, 0, 2.2]), "idle", "deadpan"),
+            "q2": hold(S2, S3, [3.9, 0, -2.6], face([3.9, 0, -2.6], [-3.6, 0, 2.2]), "idle", "deadpan"),
         },
     })
 
-    # 3. BILLIONAIRE - shop queue front: suit, gold, sunglasses
+    # 3. BILLIONAIRE - shop: suit + gold stacks, queue behind him
     scenes.append({
         "id": "billionaire", "location": "shop",
         "startFrame": S3, "endFrame": S4,
-        "cameraShots": cover(S3, S4, [
-            lambda a, b: shot(a, b, [-7.5, 7.2, 16.5], [-7.0, 6.9, 15.8], [-2.0, 3.0, 0.5], [-2.0, 3.0, 0.5], 54),
-            lambda a, b: medium(a, b, [-2.2, 0, -0.6], dist=12.5),
-        ]),
-        "fx": gold_stack("gold", S3, S4, -0.6, -2.4),
+        "cameraShots": cover(S3, S4, [lambda a, b: cam(a, b, cx=0.2, dist=21.5, ty=3.5)]),
+        "fx": gold_stack("gold", S3, S4, -0.9, -2.2) + gold_stack("goldb", S3, S4, 0.9, -2.8),
         "characters": {
-            "rich": [kf(S3, [-2.2, 0, -0.6], 0.35, "celebrate", "cool", bubble="10,000 hours rich."),
-                     kf(S4, [-2.2, 0, -0.6], 0.35, "celebrate", "cool")],
-            "q1": hold(S3, S4, [QUEUE_X - 1.6, 0, QUEUE_Z[1]], 3.14, "idle", "deadpan"),
-            "q2": hold(S3, S4, [QUEUE_X - 1.6, 0, QUEUE_Z[2]], 3.14, "idle", "deadpan"),
+            "rich": [kf(S3, [-2.5, 0, 1.8], 0.3, "celebrate", "cool", bubble="10,000 hours rich."),
+                     kf(S4, [-2.5, 0, 1.8], 0.3, "celebrate", "cool")],
+            "q1": hold(S3, S4, [1.9, 0, 0.8], face([1.6, 0, 0.8], [-2.5, 0, 1.8]), "idle", "deadpan"),
+            "q2": hold(S3, S4, [4.8, 0, -2.4], face([4.8, 0, -2.4], [-2.5, 0, 1.8]), "idle", "deadpan"),
         },
     })
 
-    # 4. DMV BANK - school exterior relabelled DMV, gold statues, velvet rope
-    statues = [{"id": f"statue{i}", "shape": "facet", "radius": 1.15, "detail": 0,
+    # 4. DMV BANK - school exterior relabelled DMV, gold statues, red carpet
+    statues = [{"id": f"statue{i}", "shape": "facet", "radius": 1.25, "detail": 0,
                 "color": "#F59E0B", "roughness": 0.3,
-                "emissive": "#92400E", "emissiveIntensity": 0.3,
-                "keyframes": [{"frame": S4, "position": [sx, 1.15, -3.4]},
-                              {"frame": S5, "position": [sx, 1.15, -3.4]}]}
-               for i, sx in enumerate([-5.6, 5.6])]
-    ropes = [{"id": f"rope{i}", "shape": "box", "size": [2.6, 0.22, 0.22],
-              "color": "#991B1B", "roughness": 0.8,
-              "keyframes": [{"frame": S4, "position": [rx, 1.55, 0.6]},
-                            {"frame": S5, "position": [rx, 1.55, 0.6]}]}
-             for i, rx in enumerate([-3.4, 0.0, 3.4])]
+                "emissive": "#92400E", "emissiveIntensity": 0.35,
+                "keyframes": [{"frame": S4, "position": [sx, 1.5, -2.6]},
+                              {"frame": S5, "position": [sx, 1.5, -2.6]}]}
+               for i, sx in enumerate([-6.2, 6.2])]
     scenes.append({
         "id": "dmv", "location": "school_exterior", "schoolName": "DMV",
         "startFrame": S4, "endFrame": S5,
-        "cameraShots": cover(S4, S5, [
-            lambda a, b: wide(a, b, [0, 0, 1], 23),
-            lambda a, b: shot(a, b, [-4, 6, 17], [-3.5, 5.7, 16], [0, 3.8, 0], [0, 3.8, 0], 54),
-        ]),
-        "fx": statues + ropes,
+        "cameraShots": cover(S4, S5, [lambda a, b: school_cam(a, b, cx=0, dist=30, ty=4.3)]),
+        "fx": statues + [box("carpet", S4, S5, [0, 0.07, 1.2], [8.6, 0.14, 3.4], "#991B1B", rough=0.9)],
         "characters": {
-            "q1": hold(S4, S5, [-2.3, 0, 2.6], 3.14, "idle", "smile"),
-            "q2": hold(S4, S5, [2.3, 0, 2.6], 3.14, "idle", "smile"),
-            "q3": [kf(S4, [0, 0, 6.8], 3.14, "idle", "smile", bubble="Luxury waiting."),
-                   kf(S5, [0, 0, 6.8], 3.14, "idle", "smile")],
+            "q1": hold(S4, S5, [-4.6, 0, 1.4], 0.15, "wave", "smile"),
+            "q2": [kf(S4, [0, 0, 0.6], 0, "celebrate", "smile", bubble="Luxury waiting."),
+                   kf(S5, [0, 0, 0.6], 0, "celebrate", "smile")],
+            "q3": hold(S4, S5, [4.6, 0, 1.4], -0.15, "wave", "smile"),
         },
     })
 
-    # 5. SLOWEST LANE - shop: shoppers sprint to join the longest queue
+    # 5. SLOWEST LANE - shop: queue diagonal left, shoppers sprint to join its end
     scenes.append({
         "id": "slow_lane", "location": "shop",
         "startFrame": S5, "endFrame": S6,
-        "cameraShots": cover(S5, S6, [
-            lambda a, b: shot(a, b, [-8, 7.8, 18.5], [-7.5, 7.5, 17.8], [-1.0, 3.0, 2.0], [-1.0, 3.0, 2.0], 54),
-            lambda a, b: shot(a, b, [2.5, 6.2, 15], [2.1, 5.9, 14.3], [-4.2, 3.2, 3.5], [-4.2, 3.2, 3.5], 52),
-        ]),
+        "cameraShots": cover(S5, S6, [lambda a, b: cam(a, b, cx=0.2, dist=21.5, ty=3.4)]),
+        "fx": queue_lane("slow", S5, S6, [-4.9, 0, -1.6], [0.9, 0, 4.1]),
         "characters": {
-            "q1": hold(S5, S6, [QUEUE_X, 0, QUEUE_Z[0]], 3.14, "idle", "smile"),
-            "q2": hold(S5, S6, [QUEUE_X, 0, QUEUE_Z[1]], 3.14, "idle", "smile"),
-            "q3": [kf(S5, [5.6, 0, 7.4], -HALF, "sprint", "panic", bubble="Slowest lane!"),
-                   kf(B["b6"] + 44, [QUEUE_X + 0.4, 0, QUEUE_Z[2]], -HALF, "sprint", "panic"),
-                   kf(S6, [QUEUE_X, 0, QUEUE_Z[2]], 3.14, "idle", "laugh")],
-            "q4": [kf(S5, [6.2, 0, 2.8], -HALF, "sprint", "shocked"),
-                   kf(S6, [1.2, 0, QUEUE_Z[1]], -HALF, "sprint", "shocked")],
+            "q1": hold(S5, S6, [-4.9, 0, -1.6], -HALF, "idle", "smile"),
+            "q2": hold(S5, S6, [-2.3, 0, 1.6], -HALF, "idle", "smile"),
+            "q3": [kf(S5, [5.4, 0, 3.0], -HALF, "sprint", "panic", bubble="Slowest lane!"),
+                   kf(B["b6"] + 40, [2.2, 0, 3.8], -HALF, "sprint", "panic"),
+                   kf(S6, [0.9, 0, 4.1], -HALF, "idle", "laugh")],
+            "q4": [kf(S5, [5.8, 0, -2.6], -HALF + 0.3, "sprint", "shocked"),
+                   kf(S6, [3.2, 0, -0.8], -HALF, "idle", "shocked")],
         },
     })
 
-    # 6. LAUNCH - street: founder taps, queue walks off, balances hit zero
+    # 6. LAUNCH - street: founder taps, 00:00 board rises, queue walks off right
     scenes.append({
         "id": "launch", "location": "street",
         "startFrame": S6, "endFrame": S7,
-        "cameraShots": cover(S6, S7, [
-            lambda a, b: medium(a, b, FOUNDER_P, dist=12.5),
-            lambda a, b: wide(a, b, [0, 0, 1.5], 22),
-        ]),
-        "fx": [{"id": "phone2", "shape": "blank-phone", "scale": 0.26, "color": "#111827",
-                "keyframes": [{"frame": S6, "position": [4.7, 2.8, 4.4]},
-                              {"frame": S7, "position": [4.7, 2.8, 4.4]}]}],
+        "cameraShots": cover(S6, S7, [lambda a, b: cam(a, b, cx=0.2, dist=21.5, ty=3.7)]),
+        "fx": zero_board("zero", [(S6, -2.2), (B["b9"] - 8, -2.2),
+                                  (B["b9"] + 16, 5.6), (S7, 5.6)], cx=0.6, z=-3.8)
+              + [{"id": "phone2", "shape": "blank-phone", "scale": 0.34, "color": "#111827",
+                  "keyframes": [{"frame": S6, "position": [-2.1, 3.1, 3.6]},
+                                {"frame": S7, "position": [-2.1, 3.1, 3.6]}]}],
         "characters": {
-            "founder": [kf(S6, FOUNDER_P, 0.3, "point", "smile", bubble="LAUNCH!"),
-                        kf(B["b9"], FOUNDER_P, 0.3, "celebrate", "smile"),
-                        kf(S7, FOUNDER_P, 0.3, "idle", "shocked", bubble="00:00 ?!")],
-            "q1": [kf(S6, [-3.8, 0, 0.6], HALF, "idle", "smile"),
-                   kf(B["b9"] + 10, [-3.8, 0, 0.6], -HALF, "walk", "smile"),
-                   kf(S7, [-9.6, 0, 0.6], -HALF, "walk", "smile")],
-            "q2": [kf(S6, [-3.8, 0, 5.2], HALF, "idle", "smile"),
-                   kf(B["b9"] + 16, [-3.8, 0, 5.2], -HALF, "walk", "smile"),
-                   kf(S7, [-9.6, 0, 5.2], -HALF, "walk", "smile")],
+            "founder": [kf(S6, [-3.8, 0, 2.4], 0.35, "point", "smile", bubble="LAUNCH!"),
+                        kf(B["b9"] + 16, [-3.8, 0, 2.4], 0.2, "celebrate", "shocked",
+                           bubble="00:00", bubble_anchor=[0.6, 7.3, -3.8]),
+                        kf(S7, [-3.8, 0, 2.4], 0.2, "idle", "shocked")],
+            "q1": [kf(S6, [1.8, 0, 2.8], HALF, "idle", "smile"),
+                   kf(B["b9"] + 8, [1.8, 0, 2.8], HALF, "walk", "smile"),
+                   kf(S7, [5.2, 0, 2.4], HALF, "walk", "smile")],
+            "q2": [kf(S6, [2.2, 0, -2.6], HALF, "idle", "smile"),
+                   kf(B["b9"] + 14, [2.2, 0, -2.6], HALF, "walk", "smile"),
+                   kf(S7, [6.2, 0, -3.0], HALF, "walk", "smile")],
         },
     })
 
-    # 7. CRASH - shop: empty shelves vibe, queue forms outside founder office
+    # 7. CRASH - office: ZeroWait HQ building, founder foreground, queue behind,
+    # bubbles staggered (founder first, lunch line later) so they never overlap
+    founder_p = [-3.9, 0, 3.0]
     scenes.append({
-        "id": "crash", "location": "shop",
+        "id": "crash", "location": "school_exterior", "schoolName": "ZeroWait HQ",
         "startFrame": S7, "endFrame": S8,
-        "cameraShots": cover(S7, S8, [
-            lambda a, b: shot(a, b, [-7, 7.4, 17.5], [-6.5, 7.1, 16.8], [1.2, 3.0, 2.0], [1.2, 3.0, 2.0], 54),
-            lambda a, b: shot(a, b, [7.5, 6.2, 13.5], [7.1, 5.9, 12.8], [2.4, 3.4, 0.8], [2.4, 3.4, 0.8], 52),
-        ]),
+        "cameraShots": cover(S7, S8, [lambda a, b: school_cam(a, b, cx=0.7, dist=29, ty=4.2)]),
+        "fx": queue_lane("crash", S7, S8, [0.1, 0, 0.7], [6.7, 0, -4.1]),
         "characters": {
-            "founder": [kf(S7, [2.6, 0, -0.8], 0.1, "idle", "panic", bubble="I broke money."),
-                        kf(S8, [2.6, 0, -0.8], 0.1, "idle", "panic")],
-            "q1": [kf(S7, [2.6, 0, 3.8], 3.14, "idle", "angry", bubble="Can't afford lunch!"),
-                   kf(S8, [2.6, 0, 3.8], 3.14, "idle", "angry")],
-            "q2": hold(S7, S8, [2.6, 0, 8.4], 3.14, "idle", "deadpan"),
-            "q3": hold(S7, S8, [-2.6, 0, 6.2], 3.14, "idle", "deadpan"),
+            "founder": [kf(S7, founder_p, 0.15, "idle", "panic", bubble="I broke money."),
+                        kf(B["b11"] - 24, founder_p, 0.15, "idle", "panic"),
+                        kf(S8, founder_p, 0.15, "idle", "panic")],
+            "q1": [kf(S7, [0.1, 0, 0.7], face([0.1, 0, 0.7], founder_p), "idle", "angry"),
+                   kf(B["b11"] + 8, [0.1, 0, 0.7], face([0.1, 0, 0.7], founder_p),
+                      "point", "angry", bubble="Can't afford lunch!"),
+                   kf(S8, [0.1, 0, 0.7], face([0.1, 0, 0.7], founder_p), "point", "angry")],
+            "q2": hold(S7, S8, [3.5, 0, -1.7], face([3.5, 0, -1.7], founder_p), "idle", "deadpan"),
+            "q3": hold(S7, S8, [6.7, 0, -4.1], face([6.7, 0, -4.1], founder_p), "idle", "deadpan"),
         },
     })
 
-    # 8. LOOP - shop mirror of hook: car, queue, 412 HOURS
-    scenes.append({
-        "id": "loop", "location": "shop",
-        "startFrame": S8, "endFrame": END,
-        "cameraShots": cover(S8, END, [
-            lambda a, b: shot(a, b, [-6.5, 7.2, 17.5], [-6.0, 6.9, 16.8], [0.5, 3.0, 0.5], [0.5, 3.0, 0.5], 54),
-            lambda a, b: shot(a, b, [5.5, 5.6, 16], [5.0, 5.3, 15], [1.5, 3.2, 1], [1.5, 3.2, 1], 52),
-        ]),
-        "fx": sports_car("loopcar", S8, END, 3.2, -1.6),
-        "characters": {
-            "founder": [kf(S8, [0.2, 0, 2.6], 0.45, "point", "smile", bubble="412 HOURS"),
-                        kf(END, [0.2, 0, 2.6], 0.45, "point", "smile")],
-            "q1": hold(S8, END, [QUEUE_X, 0, QUEUE_Z[0]], 3.14, "idle", "deadpan"),
-            "q2": hold(S8, END, [QUEUE_X, 0, QUEUE_Z[1]], 3.14, "idle", "deadpan"),
-            "q3": hold(S8, END, [QUEUE_X, 0, QUEUE_Z[2]], 3.14, "idle", "deadpan"),
-        },
-    })
+    # 8. LOOP - exact mirror of the hook composition
+    scenes.append(hook_scene("loop", S8, END, "loop"))
 
     return scenes

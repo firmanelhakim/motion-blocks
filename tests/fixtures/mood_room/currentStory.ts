@@ -95,20 +95,20 @@ export const CURRENT_STORY: MotionBlocksStory = {
     endFrame: 128,
     cameraShots: [{
       startFrame: 0,
-      endFrame: 64,
-      fromPos: [0, 6.2, 17.5],
-      toPos: [0, 6.2, 17.5],
-      fromTarget: [0, 3.6, 0.5],
-      toTarget: [0, 3.6, 0.5],
-      fov: 54,
+      endFrame: 62,
+      fromPos: [0, 6.4, 18],
+      toPos: [0, 6.4, 18],
+      fromTarget: [0, 3.7, 0.5],
+      toTarget: [0, 3.7, 0.5],
+      fov: 56,
     }, {
-      startFrame: 64,
+      startFrame: 62,
       endFrame: 128,
-      fromPos: [0, 5.6, 13.5],
-      toPos: [0.0, 5.3, 12.3],
-      fromTarget: [0, 4.3, 1.0],
-      toTarget: [0.0, 4.3, 1.0],
-      fov: 50,
+      fromPos: [0, 6.0, 16.5],
+      toPos: [0, 6.0, 16.5],
+      fromTarget: [0, 3.6, -1],
+      toTarget: [0, 3.6, -1],
+      fov: 55,
     }],
     fx: [{
       id: 'hookwallL',
@@ -118,16 +118,16 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.95,
       keyframes: [{
         frame: 0,
-        position: [-8.5, 5, -0.5],
+        position: [-7.6, 5, -0.5],
+      }, {
+        frame: 6,
+        position: [-7.6, 5, -0.5],
       }, {
         frame: 30,
-        position: [-8.5, 5, -0.5],
-      }, {
-        frame: 48,
-        position: [-2.6, 5, -0.5],
+        position: [-2.8, 5, -0.5],
       }, {
         frame: 128,
-        position: [-2.6, 5, -0.5],
+        position: [-2.8, 5, -0.5],
       }],
     }, {
       id: 'hookwallR',
@@ -137,16 +137,16 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.95,
       keyframes: [{
         frame: 0,
-        position: [8.5, 5, -0.5],
+        position: [7.6, 5, -0.5],
+      }, {
+        frame: 6,
+        position: [7.6, 5, -0.5],
       }, {
         frame: 30,
-        position: [8.5, 5, -0.5],
-      }, {
-        frame: 48,
-        position: [2.6, 5, -0.5],
+        position: [2.8, 5, -0.5],
       }, {
         frame: 128,
-        position: [2.6, 5, -0.5],
+        position: [2.8, 5, -0.5],
       }],
     }, {
       id: 'phone',
@@ -155,10 +155,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#111827',
       keyframes: [{
         frame: 0,
-        position: [1.7, 2.7, 2.3],
+        position: [1.3, 2.95, 1.9],
       }, {
         frame: 128,
-        position: [1.7, 2.7, 2.3],
+        position: [1.3, 2.95, 1.9],
       }],
     }],
     characters: {
@@ -170,13 +170,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         expression: 'smile',
         chatBubble: 'We\'re done.',
       }, {
-        frame: 34,
+        frame: 20,
         position: [0.0, 0.0, 1.0],
         rotationY: 0.15,
         anim: 'idle',
         expression: 'shocked',
       }, {
-        frame: 50,
+        frame: 34,
         position: [0.0, 0.0, 1.0],
         rotationY: 0.1,
         anim: 'idle',
@@ -199,27 +199,27 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 128,
       endFrame: 193,
-      fromPos: [0, 6.0, 16.5],
-      toPos: [0, 6.0, 16.5],
-      fromTarget: [0, 3.5, 0],
-      toTarget: [0, 3.5, 0],
-      fov: 54,
+      fromPos: [0, 6.9, 19.5],
+      toPos: [0, 6.9, 19.5],
+      fromTarget: [0, 3.9, -1],
+      toTarget: [0, 3.9, -1],
+      fov: 56,
     }, {
       startFrame: 193,
       endFrame: 257,
-      fromPos: [0, 5.6, 12.2],
-      toPos: [0.0, 5.3, 11.0],
-      fromTarget: [0, 4.3, 0.2],
-      toTarget: [0.0, 4.3, 0.2],
-      fov: 50,
+      fromPos: [0, 6.5, 18],
+      toPos: [0, 6.5, 18],
+      fromTarget: [0, 3.8, -1],
+      toTarget: [0, 3.8, -1],
+      fov: 55,
     }, {
       startFrame: 257,
       endFrame: 322,
-      fromPos: [0, 6.0, 16.5],
-      toPos: [0, 6.0, 16.5],
-      fromTarget: [0, 3.5, 0],
-      toTarget: [0, 3.5, 0],
-      fov: 54,
+      fromPos: [0, 6.9, 19.5],
+      toPos: [0, 6.9, 19.5],
+      fromTarget: [0, 3.9, -1],
+      toTarget: [0, 3.9, -1],
+      fov: 56,
     }],
     fx: [{
       id: 'cellwallL',
@@ -229,10 +229,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.95,
       keyframes: [{
         frame: 128,
-        position: [-3.6, 5, -0.5],
+        position: [-3.5, 5, -0.5],
       }, {
         frame: 322,
-        position: [-3.6, 5, -0.5],
+        position: [-3.5, 5, -0.5],
       }],
     }, {
       id: 'cellwallR',
@@ -242,10 +242,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.95,
       keyframes: [{
         frame: 128,
-        position: [3.6, 5, -0.5],
+        position: [3.5, 5, -0.5],
       }, {
         frame: 322,
-        position: [3.6, 5, -0.5],
+        position: [3.5, 5, -0.5],
       }],
     }, {
       id: 'bar0',
@@ -255,13 +255,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 128,
-        position: [-3.0, 3.75, 3.2],
-      }, {
-        frame: 225,
-        position: [-3.0, 3.75, 3.2],
+        position: [-3.3, 3.75, 2.6],
       }, {
         frame: 322,
-        position: [-3.0, 3.75, 3.2],
+        position: [-3.3, 3.75, 2.6],
       }],
     }, {
       id: 'bar1',
@@ -271,13 +268,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 128,
-        position: [-2.0, 3.75, 3.2],
-      }, {
-        frame: 225,
-        position: [-2.0, 3.75, 3.2],
+        position: [-2.2, 3.75, 2.6],
       }, {
         frame: 322,
-        position: [-2.0, 3.75, 3.2],
+        position: [-2.2, 3.75, 2.6],
       }],
     }, {
       id: 'bar2',
@@ -287,13 +281,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 128,
-        position: [-1.0, 3.75, 3.2],
-      }, {
-        frame: 225,
-        position: [-1.0, 3.75, 3.2],
+        position: [-1.1, 3.75, 2.6],
       }, {
         frame: 322,
-        position: [-1.0, 3.75, 3.2],
+        position: [-1.1, 3.75, 2.6],
       }],
     }, {
       id: 'bar3',
@@ -303,13 +294,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 128,
-        position: [0.0, 3.75, 3.2],
-      }, {
-        frame: 225,
-        position: [0.0, 3.75, 3.2],
+        position: [1.1, 3.75, 2.6],
       }, {
         frame: 322,
-        position: [0.0, 3.75, 3.2],
+        position: [1.1, 3.75, 2.6],
       }],
     }, {
       id: 'bar4',
@@ -319,13 +307,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 128,
-        position: [1.0, 3.75, 3.2],
-      }, {
-        frame: 225,
-        position: [1.0, 3.75, 3.2],
+        position: [2.2, 3.75, 2.6],
       }, {
         frame: 322,
-        position: [1.0, 3.75, 3.2],
+        position: [2.2, 3.75, 2.6],
       }],
     }, {
       id: 'bar5',
@@ -335,29 +320,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 128,
-        position: [2.0, 3.75, 3.2],
-      }, {
-        frame: 225,
-        position: [2.0, 3.75, 3.2],
+        position: [3.3, 3.75, 2.6],
       }, {
         frame: 322,
-        position: [2.0, 3.75, 3.2],
-      }],
-    }, {
-      id: 'bar6',
-      shape: 'box',
-      size: [0.22, 7.5, 0.22],
-      color: '#1F2937',
-      roughness: 0.5,
-      keyframes: [{
-        frame: 128,
-        position: [3.0, 3.75, 3.2],
-      }, {
-        frame: 225,
-        position: [3.0, 3.75, 3.2],
-      }, {
-        frame: 322,
-        position: [3.0, 3.75, 3.2],
+        position: [3.3, 3.75, 2.6],
       }],
     }, {
       id: 'bartop',
@@ -367,26 +333,23 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 128,
-        position: [0, 7.4, 3.2],
-      }, {
-        frame: 225,
-        position: [0, 7.4, 3.2],
+        position: [0, 7.4, 2.6],
       }, {
         frame: 322,
-        position: [0, 7.4, 3.2],
+        position: [0, 7.4, 2.6],
       }],
     }],
     characters: {
       prisoner: [{
         frame: 128,
-        position: [0.0, 0.0, 0.2],
+        position: [0.0, 0.0, -0.4],
         rotationY: 0.2,
         anim: 'idle',
         expression: 'deadpan',
         chatBubble: 'Maximum security.',
       }, {
         frame: 322,
-        position: [0.0, 0.0, 0.2],
+        position: [0.0, 0.0, -0.4],
         rotationY: 0.2,
         anim: 'idle',
         expression: 'deadpan',
@@ -401,19 +364,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 322,
       endFrame: 396,
-      fromPos: [0, 7.4, 21.6],
-      toPos: [0, 7.0, 19.1],
-      fromTarget: [0, 4.8, -0.4],
-      toTarget: [0, 4.7, -0.4],
+      fromPos: [0, 7.6, 22],
+      toPos: [0, 7.6, 22],
+      fromTarget: [0, 4.1, -1],
+      toTarget: [0, 4.1, -1],
       fov: 58,
     }, {
       startFrame: 396,
       endFrame: 469,
-      fromPos: [0, 5.6, 15.6],
-      toPos: [0.0, 5.3, 14.4],
-      fromTarget: [0, 4.3, 0.6],
-      toTarget: [0.0, 4.3, 0.6],
-      fov: 50,
+      fromPos: [0, 7.2, 20.5],
+      toPos: [0, 7.2, 20.5],
+      fromTarget: [0, 4.0, -1],
+      toTarget: [0, 4.0, -1],
+      fov: 57,
     }],
     fx: [{
       id: 'lobwallL',
@@ -423,10 +386,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.95,
       keyframes: [{
         frame: 322,
-        position: [-5.2, 5, -0.5],
+        position: [-5.6, 5, -0.5],
       }, {
         frame: 469,
-        position: [-9.0, 5, -0.5],
+        position: [-8.8, 5, -0.5],
       }],
     }, {
       id: 'lobwallR',
@@ -436,49 +399,49 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.95,
       keyframes: [{
         frame: 322,
-        position: [5.2, 5, -0.5],
+        position: [5.6, 5, -0.5],
       }, {
         frame: 469,
-        position: [9.0, 5, -0.5],
+        position: [8.8, 5, -0.5],
       }],
     }],
     characters: {
       comedian: [{
         frame: 322,
-        position: [0.0, 0.0, 0.6],
+        position: [0.0, 0.0, -1.0],
         rotationY: 0.2,
         anim: 'dance',
         expression: 'laugh',
         chatBubble: 'Tough crowd!',
       }, {
         frame: 469,
-        position: [0.0, 0.0, 0.6],
+        position: [0.0, 0.0, -1.0],
         rotationY: 0.2,
         anim: 'celebrate',
         expression: 'laugh',
       }],
       tenant_a: [{
         frame: 322,
-        position: [-4.8, 0.0, 1.6],
+        position: [-3.2, 0.0, 2.4],
         rotationY: 0.5,
         anim: 'celebrate',
         expression: 'laugh',
       }, {
         frame: 469,
-        position: [-4.8, 0.0, 1.6],
+        position: [-3.2, 0.0, 2.4],
         rotationY: 0.5,
         anim: 'celebrate',
         expression: 'laugh',
       }],
       tenant_b: [{
         frame: 322,
-        position: [4.8, 0.0, 1.6],
+        position: [3.2, 0.0, 2.4],
         rotationY: -0.5,
         anim: 'celebrate',
         expression: 'laugh',
       }, {
         frame: 469,
-        position: [4.8, 0.0, 1.6],
+        position: [3.2, 0.0, 2.4],
         rotationY: -0.5,
         anim: 'celebrate',
         expression: 'laugh',
@@ -493,81 +456,78 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 469,
       endFrame: 536,
-      fromPos: [0, 6.2, 17],
-      toPos: [0, 6.2, 17],
-      fromTarget: [0, 3.6, 0],
-      toTarget: [0, 3.6, 0],
-      fov: 54,
+      fromPos: [0, 7.3, 20.5],
+      toPos: [0, 7.3, 20.5],
+      fromTarget: [0, 4.0, -1],
+      toTarget: [0, 4.0, -1],
+      fov: 57,
     }, {
       startFrame: 536,
       endFrame: 603,
-      fromPos: [-1.5, 5.6, 13.3],
-      toPos: [-1.5, 5.3, 12.1],
-      fromTarget: [-1.5, 4.3, 0.8],
-      toTarget: [-1.5, 4.3, 0.8],
-      fov: 50,
+      fromPos: [0, 7.0, 19.5],
+      toPos: [0, 7.0, 19.5],
+      fromTarget: [0, 3.9, -1],
+      toTarget: [0, 3.9, -1],
+      fov: 56,
     }],
     fx: [{
       id: 'argwallL',
       shape: 'box',
       size: [1.2, 10, 11],
-      color: '#FCA5A5',
+      color: '#F472B6',
       roughness: 0.95,
       keyframes: [{
         frame: 469,
-        position: [-9.0, 5, -0.5],
+        position: [-6.6, 5, -0.5],
       }, {
         frame: 603,
-        position: [-9.0, 5, -0.5],
+        position: [-4.3, 5, -0.5],
       }],
     }, {
       id: 'argwallR',
       shape: 'box',
       size: [1.2, 10, 11],
-      color: '#FCA5A5',
+      color: '#F472B6',
       roughness: 0.95,
       keyframes: [{
         frame: 469,
-        position: [8.5, 5, -0.5],
-      }, {
-        frame: 488,
-        position: [8.5, 5, -0.5],
+        position: [6.6, 5, -0.5],
       }, {
         frame: 603,
-        position: [3.1, 5, -0.5],
+        position: [4.3, 5, -0.5],
       }],
     }],
     characters: {
       tenant_a: [{
         frame: 469,
-        position: [-3.6, 0.0, 0.8],
+        position: [-2.5, 0.0, 1.2],
         rotationY: 0.7,
         anim: 'point',
         expression: 'angry',
         chatBubble: 'YOU NEVER LISTEN!',
       }, {
         frame: 603,
-        position: [-3.6, 0.0, 0.8],
+        position: [-2.5, 0.0, 1.2],
         rotationY: 0.7,
         anim: 'point',
         expression: 'angry',
       }],
       tenant_b: [{
         frame: 469,
-        position: [1.2, 0.0, 0.8],
+        position: [2.5, 0.0, 1.2],
         rotationY: -0.7,
         anim: 'point',
         expression: 'angry',
         chatBubble: 'ME?!',
       }, {
-        frame: 492,
-        position: [1.2, 0.0, 0.8],
+        frame: 510,
+        position: [2.5, 0.0, 1.2],
         rotationY: -0.4,
         anim: 'idle',
         expression: 'panic',
       }, {
         frame: 603,
-        position: [1.0, 0.0, 0.8],
+        position: [2.5, 0.0, 1.2],
         rotationY: -0.4,
         anim: 'idle',
         expression: 'panic',
@@ -582,19 +542,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 603,
       endFrame: 675,
-      fromPos: [0, 6.0, 16.5],
-      toPos: [0, 6.0, 16.5],
-      fromTarget: [0, 3.5, 0],
-      toTarget: [0, 3.5, 0],
-      fov: 54,
+      fromPos: [0, 7.8, 22.5],
+      toPos: [0, 7.8, 22.5],
+      fromTarget: [0, 4.1, -1],
+      toTarget: [0, 4.1, -1],
+      fov: 58,
     }, {
       startFrame: 675,
       endFrame: 747,
-      fromPos: [0, 5.6, 12.2],
-      toPos: [0.0, 5.3, 11.0],
-      fromTarget: [0, 4.3, 0.2],
-      toTarget: [0.0, 4.3, 0.2],
-      fov: 50,
+      fromPos: [0, 7.4, 21],
+      toPos: [0, 7.4, 21],
+      fromTarget: [0, 4.0, -1],
+      toTarget: [0, 4.0, -1],
+      fov: 57,
     }],
     fx: [{
       id: 'miswallL',
@@ -604,10 +564,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.95,
       keyframes: [{
         frame: 603,
-        position: [-3.2, 5, -0.5],
+        position: [-3.3, 5, -0.5],
       }, {
         frame: 747,
-        position: [-3.0, 5, -0.5],
+        position: [-3.1, 5, -0.5],
       }],
     }, {
       id: 'miswallR',
@@ -617,10 +577,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.95,
       keyframes: [{
         frame: 603,
-        position: [3.2, 5, -0.5],
+        position: [3.3, 5, -0.5],
       }, {
         frame: 747,
-        position: [3.0, 5, -0.5],
+        position: [3.1, 5, -0.5],
       }],
     }, {
       id: 'mbar0',
@@ -630,13 +590,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 603,
-        position: [-3.0, 3.75, 3.2],
-      }, {
-        frame: 675,
-        position: [-3.0, 3.75, 3.2],
+        position: [-3.3, 3.75, 2.6],
       }, {
         frame: 747,
-        position: [-3.0, 3.75, 3.2],
+        position: [-3.3, 3.75, 2.6],
       }],
     }, {
       id: 'mbar1',
@@ -646,13 +603,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 603,
-        position: [-2.0, 3.75, 3.2],
-      }, {
-        frame: 675,
-        position: [-2.0, 3.75, 3.2],
+        position: [-2.2, 3.75, 2.6],
       }, {
         frame: 747,
-        position: [-2.0, 3.75, 3.2],
+        position: [-2.2, 3.75, 2.6],
       }],
     }, {
       id: 'mbar2',
@@ -662,13 +616,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 603,
-        position: [-1.0, 3.75, 3.2],
-      }, {
-        frame: 675,
-        position: [-1.0, 3.75, 3.2],
+        position: [-1.1, 3.75, 2.6],
       }, {
         frame: 747,
-        position: [-1.0, 3.75, 3.2],
+        position: [-1.1, 3.75, 2.6],
       }],
     }, {
       id: 'mbar3',
@@ -678,13 +629,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 603,
-        position: [0.0, 3.75, 3.2],
-      }, {
-        frame: 675,
-        position: [0.0, 3.75, 3.2],
+        position: [1.1, 3.75, 2.6],
       }, {
         frame: 747,
-        position: [0.0, 3.75, 3.2],
+        position: [1.1, 3.75, 2.6],
       }],
     }, {
       id: 'mbar4',
@@ -694,13 +642,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 603,
-        position: [1.0, 3.75, 3.2],
-      }, {
-        frame: 675,
-        position: [1.0, 3.75, 3.2],
+        position: [2.2, 3.75, 2.6],
       }, {
         frame: 747,
-        position: [1.0, 3.75, 3.2],
+        position: [2.2, 3.75, 2.6],
       }],
     }, {
       id: 'mbar5',
@@ -710,29 +655,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 603,
-        position: [2.0, 3.75, 3.2],
-      }, {
-        frame: 675,
-        position: [2.0, 3.75, 3.2],
+        position: [3.3, 3.75, 2.6],
       }, {
         frame: 747,
-        position: [2.0, 3.75, 3.2],
-      }],
-    }, {
-      id: 'mbar6',
-      shape: 'box',
-      size: [0.22, 7.5, 0.22],
-      color: '#1F2937',
-      roughness: 0.5,
-      keyframes: [{
-        frame: 603,
-        position: [3.0, 3.75, 3.2],
-      }, {
-        frame: 675,
-        position: [3.0, 3.75, 3.2],
-      }, {
-        frame: 747,
-        position: [3.0, 3.75, 3.2],
+        position: [3.3, 3.75, 2.6],
       }],
     }, {
       id: 'mbartop',
@@ -742,66 +668,63 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 603,
-        position: [0, 7.4, 3.2],
-      }, {
-        frame: 675,
-        position: [0, 7.4, 3.2],
+        position: [0, 7.4, 2.6],
       }, {
         frame: 747,
-        position: [0, 7.4, 3.2],
+        position: [0, 7.4, 2.6],
       }],
     }, {
       id: 'greyfood',
       shape: 'box',
       size: [1.0, 0.35, 1.0],
       color: '#6B7280',
-      roughness: 1.0,
+      roughness: 0.85,
       keyframes: [{
         frame: 603,
-        position: [1.4, 0.2, 1.2],
+        position: [1.5, 0.2, 0.9],
       }, {
         frame: 747,
-        position: [1.4, 0.2, 1.2],
+        position: [1.5, 0.2, 0.9],
       }],
     }],
     characters: {
       prisoner: [{
         frame: 603,
-        position: [0.0, 0.0, 0.2],
+        position: [0.0, 0.0, -0.4],
         rotationY: 0.15,
         anim: 'idle',
         expression: 'deadpan',
         chatBubble: 'Grey food again.',
       }, {
         frame: 747,
-        position: [0.0, 0.0, 0.2],
+        position: [0.0, 0.0, -0.4],
         rotationY: 0.15,
         anim: 'idle',
         expression: 'deadpan',
       }],
       guard_a: [{
         frame: 603,
-        position: [-5.6, 0.0, 4.6],
-        rotationY: 0.6,
+        position: [-3.1, 0.0, 4.6],
+        rotationY: 0.35,
         anim: 'idle',
         expression: 'cool',
       }, {
         frame: 747,
-        position: [-5.6, 0.0, 4.6],
-        rotationY: 0.6,
+        position: [-3.1, 0.0, 4.6],
+        rotationY: 0.35,
         anim: 'idle',
         expression: 'cool',
       }],
       guard_b: [{
         frame: 603,
-        position: [5.6, 0.0, 4.6],
-        rotationY: -0.6,
+        position: [3.1, 0.0, 4.6],
+        rotationY: -0.35,
         anim: 'idle',
         expression: 'cool',
       }, {
         frame: 747,
-        position: [5.6, 0.0, 4.6],
-        rotationY: -0.6,
+        position: [3.1, 0.0, 4.6],
+        rotationY: -0.35,
         anim: 'idle',
         expression: 'cool',
       }],
@@ -815,19 +738,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 747,
       endFrame: 833,
-      fromPos: [0, 5.6, 12.2],
-      toPos: [0.0, 5.3, 11.0],
-      fromTarget: [0, 4.3, 0.2],
-      toTarget: [0.0, 4.3, 0.2],
-      fov: 50,
+      fromPos: [0, 7.8, 22.5],
+      toPos: [0, 7.8, 22.5],
+      fromTarget: [0, 4.1, -1],
+      toTarget: [0, 4.1, -1],
+      fov: 58,
     }, {
       startFrame: 833,
       endFrame: 920,
-      fromPos: [0, 6.0, 16.5],
-      toPos: [0, 6.0, 16.5],
-      fromTarget: [0, 3.5, 0],
-      toTarget: [0, 3.5, 0],
-      fov: 54,
+      fromPos: [0, 7.4, 21],
+      toPos: [0, 7.4, 21],
+      fromTarget: [0, 4.0, -1],
+      toTarget: [0, 4.0, -1],
+      fov: 57,
     }],
     fx: [{
       id: 'joywallL',
@@ -837,13 +760,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.95,
       keyframes: [{
         frame: 747,
-        position: [-3.0, 5, -0.5],
+        position: [-3.1, 5, -0.5],
       }, {
         frame: 831,
-        position: [-4.6, 5, -0.5],
+        position: [-5.0, 5, -0.5],
       }, {
         frame: 920,
-        position: [-7.5, 5, -0.5],
+        position: [-8.2, 5, -0.5],
       }],
     }, {
       id: 'joywallR',
@@ -853,13 +776,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.95,
       keyframes: [{
         frame: 747,
-        position: [3.0, 5, -0.5],
+        position: [3.1, 5, -0.5],
       }, {
         frame: 831,
-        position: [4.6, 5, -0.5],
+        position: [5.0, 5, -0.5],
       }, {
         frame: 920,
-        position: [7.5, 5, -0.5],
+        position: [8.2, 5, -0.5],
       }],
     }, {
       id: 'jbar0',
@@ -869,13 +792,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 747,
-        position: [-3.0, 3.75, 3.2],
+        position: [-3.3, 3.75, 2.6],
       }, {
         frame: 831,
-        position: [-4.65, 3.11, 3.2],
+        position: [-5.61, 3.75, 2.6],
       }, {
         frame: 920,
-        position: [-4.65, 2.15, 3.2],
+        position: [-6.27, -3.6, 2.6],
       }],
     }, {
       id: 'jbar1',
@@ -885,13 +808,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 747,
-        position: [-2.0, 3.75, 3.2],
+        position: [-2.2, 3.75, 2.6],
       }, {
         frame: 831,
-        position: [-3.1, 3.11, 3.2],
+        position: [-3.74, 3.75, 2.6],
       }, {
         frame: 920,
-        position: [-3.1, 2.15, 3.2],
+        position: [-4.18, -3.6, 2.6],
       }],
     }, {
       id: 'jbar2',
@@ -901,13 +824,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 747,
-        position: [-1.0, 3.75, 3.2],
+        position: [-1.1, 3.75, 2.6],
       }, {
         frame: 831,
-        position: [-1.55, 3.11, 3.2],
+        position: [-1.87, 3.75, 2.6],
       }, {
         frame: 920,
-        position: [-1.55, 2.15, 3.2],
+        position: [-2.09, -3.6, 2.6],
       }],
     }, {
       id: 'jbar3',
@@ -917,13 +840,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 747,
-        position: [0.0, 3.75, 3.2],
+        position: [1.1, 3.75, 2.6],
       }, {
         frame: 831,
-        position: [0.0, 3.11, 3.2],
+        position: [1.87, 3.75, 2.6],
       }, {
         frame: 920,
-        position: [0.0, 2.15, 3.2],
+        position: [2.09, -3.6, 2.6],
       }],
     }, {
       id: 'jbar4',
@@ -933,13 +856,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 747,
-        position: [1.0, 3.75, 3.2],
+        position: [2.2, 3.75, 2.6],
       }, {
         frame: 831,
-        position: [1.55, 3.11, 3.2],
+        position: [3.74, 3.75, 2.6],
       }, {
         frame: 920,
-        position: [1.55, 2.15, 3.2],
+        position: [4.18, -3.6, 2.6],
       }],
     }, {
       id: 'jbar5',
@@ -949,29 +872,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 747,
-        position: [2.0, 3.75, 3.2],
+        position: [3.3, 3.75, 2.6],
       }, {
         frame: 831,
-        position: [3.1, 3.11, 3.2],
+        position: [5.61, 3.75, 2.6],
       }, {
         frame: 920,
-        position: [3.1, 2.15, 3.2],
-      }],
-    }, {
-      id: 'jbar6',
-      shape: 'box',
-      size: [0.22, 7.5, 0.22],
-      color: '#1F2937',
-      roughness: 0.5,
-      keyframes: [{
-        frame: 747,
-        position: [3.0, 3.75, 3.2],
-      }, {
-        frame: 831,
-        position: [4.65, 3.11, 3.2],
-      }, {
-        frame: 920,
-        position: [4.65, 2.15, 3.2],
+        position: [6.27, -3.6, 2.6],
       }],
     }, {
       id: 'jbartop',
@@ -981,294 +888,1116 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.5,
       keyframes: [{
         frame: 747,
-        position: [0, 7.4, 3.2],
+        position: [0, 7.4, 2.6],
       }, {
         frame: 831,
-        position: [0, 6.76, 3.2],
+        position: [0, 7.4, 2.6],
       }, {
         frame: 920,
-        position: [0, 5.8, 3.2],
+        position: [0, -1.5, 2.6],
       }],
     }],
     characters: {
       prisoner: [{
         frame: 747,
-        position: [0.0, 0.0, 0.2],
+        position: [0.0, 0.0, -0.4],
         rotationY: 0.15,
         anim: 'idle',
         expression: 'deadpan',
       }, {
         frame: 831,
-        position: [0.0, 0.0, 0.2],
+        position: [0.0, 0.0, -0.4],
         rotationY: 0.2,
         anim: 'dance',
         expression: 'laugh',
         chatBubble: 'HA! HA! HA!',
       }, {
         frame: 920,
-        position: [0.0, 0.0, 0.2],
+        position: [0.0, 0.0, -0.4],
         rotationY: 0.2,
         anim: 'dance',
         expression: 'laugh',
       }],
       guard_a: [{
         frame: 747,
-        position: [-5.6, 0.0, 4.6],
-        rotationY: 0.6,
+        position: [-3.1, 0.0, 4.6],
+        rotationY: 0.35,
         anim: 'idle',
         expression: 'cool',
       }, {
-        frame: 920,
-        position: [-5.6, 0.0, 4.6],
-        rotationY: 0.6,
+        frame: 851,
+        position: [-3.1, 0.0, 4.6],
+        rotationY: 0.35,
         anim: 'idle',
         expression: 'shocked',
         chatBubble: 'The walls?!',
+      }, {
+        frame: 920,
+        position: [-3.1, 0.0, 4.6],
+        rotationY: 0.35,
+        anim: 'idle',
+        expression: 'panic',
       }],
       guard_b: [{
         frame: 747,
-        position: [5.6, 0.0, 4.6],
-        rotationY: -0.6,
+        position: [3.1, 0.0, 4.6],
+        rotationY: -0.35,
         anim: 'idle',
         expression: 'shocked',
       }, {
         frame: 920,
-        position: [5.6, 0.0, 4.6],
-        rotationY: -0.6,
+        position: [3.1, 0.0, 4.6],
+        rotationY: -0.35,
         anim: 'idle',
         expression: 'shocked',
       }],
     },
   }, {
     id: 'ballroom',
-    location: 'bedroom',
+    location: 'studio',
     variant: 'white',
     startFrame: 920,
-    endFrame: 1090,
+    endFrame: 1040,
     cameraShots: [{
       startFrame: 920,
-      endFrame: 1005,
-      fromPos: [0, 7.4, 22.6],
-      toPos: [0, 7.0, 20.1],
-      fromTarget: [0, 4.8, -0.4],
-      toTarget: [0, 4.7, -0.4],
+      endFrame: 980,
+      fromPos: [0, 8.0, 23],
+      toPos: [0, 8.0, 23],
+      fromTarget: [0, 4.3, -1],
+      toTarget: [0, 4.3, -1],
       fov: 58,
     }, {
-      startFrame: 1005,
-      endFrame: 1090,
-      fromPos: [0, 5.6, 15.2],
-      toPos: [0.0, 5.3, 14.0],
-      fromTarget: [0, 4.3, 2.2],
-      toTarget: [0.0, 4.3, 2.2],
-      fov: 50,
+      startFrame: 980,
+      endFrame: 1040,
+      fromPos: [0, 7.6, 21.5],
+      toPos: [0, 7.6, 21.5],
+      fromTarget: [0, 4.2, -1],
+      toTarget: [0, 4.2, -1],
+      fov: 57,
     }],
     fx: [{
-      id: 'ballwallL',
+      id: 'tile-3_-1',
       shape: 'box',
-      size: [1.2, 10, 11],
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-5.7, 0.06, -2.5],
+      }, {
+        frame: 1040,
+        position: [-5.7, 0.06, -2.5],
+      }],
+    }, {
+      id: 'tile-3_0',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
       color: '#FEF3C7',
-      roughness: 0.95,
+      roughness: 0.85,
       keyframes: [{
         frame: 920,
-        position: [-7.5, 5, -0.5],
+        position: [-5.7, 0.06, -0.6],
       }, {
-        frame: 937,
-        position: [-13.5, 5, -0.5],
-      }, {
-        frame: 1090,
-        position: [-13.5, 5, -0.5],
+        frame: 1040,
+        position: [-5.7, 0.06, -0.6],
       }],
     }, {
-      id: 'ballwallR',
+      id: 'tile-3_1',
       shape: 'box',
-      size: [1.2, 10, 11],
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-5.7, 0.06, 1.3],
+      }, {
+        frame: 1040,
+        position: [-5.7, 0.06, 1.3],
+      }],
+    }, {
+      id: 'tile-3_2',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
       color: '#FEF3C7',
-      roughness: 0.95,
+      roughness: 0.85,
       keyframes: [{
         frame: 920,
-        position: [7.5, 5, -0.5],
+        position: [-5.7, 0.06, 3.2],
       }, {
-        frame: 937,
-        position: [13.5, 5, -0.5],
-      }, {
-        frame: 1090,
-        position: [13.5, 5, -0.5],
+        frame: 1040,
+        position: [-5.7, 0.06, 3.2],
       }],
     }, {
-      id: 'bbar0',
+      id: 'tile-3_3',
       shape: 'box',
-      size: [0.22, 7.5, 0.22],
-      color: '#1F2937',
-      roughness: 0.5,
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
       keyframes: [{
         frame: 920,
-        position: [-3.0, 3.75, 3.2],
+        position: [-5.7, 0.06, 5.1],
       }, {
-        frame: 937,
-        position: [-6.9, 0.23, 3.2],
-      }, {
-        frame: 1090,
-        position: [-6.9, -5.05, 3.2],
+        frame: 1040,
+        position: [-5.7, 0.06, 5.1],
       }],
     }, {
-      id: 'bbar1',
+      id: 'tile-2_-1',
       shape: 'box',
-      size: [0.22, 7.5, 0.22],
-      color: '#1F2937',
-      roughness: 0.5,
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
       keyframes: [{
         frame: 920,
-        position: [-2.0, 3.75, 3.2],
+        position: [-3.8, 0.06, -2.5],
       }, {
-        frame: 937,
-        position: [-4.6, 0.23, 3.2],
-      }, {
-        frame: 1090,
-        position: [-4.6, -5.05, 3.2],
+        frame: 1040,
+        position: [-3.8, 0.06, -2.5],
       }],
     }, {
-      id: 'bbar2',
+      id: 'tile-2_0',
       shape: 'box',
-      size: [0.22, 7.5, 0.22],
-      color: '#1F2937',
-      roughness: 0.5,
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
       keyframes: [{
         frame: 920,
-        position: [-1.0, 3.75, 3.2],
+        position: [-3.8, 0.06, -0.6],
       }, {
-        frame: 937,
-        position: [-2.3, 0.23, 3.2],
-      }, {
-        frame: 1090,
-        position: [-2.3, -5.05, 3.2],
+        frame: 1040,
+        position: [-3.8, 0.06, -0.6],
       }],
     }, {
-      id: 'bbar3',
+      id: 'tile-2_1',
       shape: 'box',
-      size: [0.22, 7.5, 0.22],
-      color: '#1F2937',
-      roughness: 0.5,
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
       keyframes: [{
         frame: 920,
-        position: [0.0, 3.75, 3.2],
+        position: [-3.8, 0.06, 1.3],
       }, {
-        frame: 937,
-        position: [0.0, 0.23, 3.2],
-      }, {
-        frame: 1090,
-        position: [0.0, -5.05, 3.2],
+        frame: 1040,
+        position: [-3.8, 0.06, 1.3],
       }],
     }, {
-      id: 'bbar4',
+      id: 'tile-2_2',
       shape: 'box',
-      size: [0.22, 7.5, 0.22],
-      color: '#1F2937',
-      roughness: 0.5,
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
       keyframes: [{
         frame: 920,
-        position: [1.0, 3.75, 3.2],
+        position: [-3.8, 0.06, 3.2],
       }, {
-        frame: 937,
-        position: [2.3, 0.23, 3.2],
-      }, {
-        frame: 1090,
-        position: [2.3, -5.05, 3.2],
+        frame: 1040,
+        position: [-3.8, 0.06, 3.2],
       }],
     }, {
-      id: 'bbar5',
+      id: 'tile-2_3',
       shape: 'box',
-      size: [0.22, 7.5, 0.22],
-      color: '#1F2937',
-      roughness: 0.5,
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
       keyframes: [{
         frame: 920,
-        position: [2.0, 3.75, 3.2],
+        position: [-3.8, 0.06, 5.1],
       }, {
-        frame: 937,
-        position: [4.6, 0.23, 3.2],
-      }, {
-        frame: 1090,
-        position: [4.6, -5.05, 3.2],
+        frame: 1040,
+        position: [-3.8, 0.06, 5.1],
       }],
     }, {
-      id: 'bbar6',
+      id: 'tile-1_-1',
       shape: 'box',
-      size: [0.22, 7.5, 0.22],
-      color: '#1F2937',
-      roughness: 0.5,
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
       keyframes: [{
         frame: 920,
-        position: [3.0, 3.75, 3.2],
+        position: [-1.9, 0.06, -2.5],
       }, {
-        frame: 937,
-        position: [6.9, 0.23, 3.2],
-      }, {
-        frame: 1090,
-        position: [6.9, -5.05, 3.2],
+        frame: 1040,
+        position: [-1.9, 0.06, -2.5],
       }],
     }, {
-      id: 'bbartop',
+      id: 'tile-1_0',
       shape: 'box',
-      size: [7.4, 0.35, 0.35],
-      color: '#1F2937',
-      roughness: 0.5,
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
       keyframes: [{
         frame: 920,
-        position: [0, 7.4, 3.2],
+        position: [-1.9, 0.06, -0.6],
       }, {
-        frame: 937,
-        position: [0, 3.88, 3.2],
+        frame: 1040,
+        position: [-1.9, 0.06, -0.6],
+      }],
+    }, {
+      id: 'tile-1_1',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-1.9, 0.06, 1.3],
       }, {
-        frame: 1090,
-        position: [0, -1.4, 3.2],
+        frame: 1040,
+        position: [-1.9, 0.06, 1.3],
+      }],
+    }, {
+      id: 'tile-1_2',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-1.9, 0.06, 3.2],
+      }, {
+        frame: 1040,
+        position: [-1.9, 0.06, 3.2],
+      }],
+    }, {
+      id: 'tile-1_3',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-1.9, 0.06, 5.1],
+      }, {
+        frame: 1040,
+        position: [-1.9, 0.06, 5.1],
+      }],
+    }, {
+      id: 'tile0_-1',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [0.0, 0.06, -2.5],
+      }, {
+        frame: 1040,
+        position: [0.0, 0.06, -2.5],
+      }],
+    }, {
+      id: 'tile0_0',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [0.0, 0.06, -0.6],
+      }, {
+        frame: 1040,
+        position: [0.0, 0.06, -0.6],
+      }],
+    }, {
+      id: 'tile0_1',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [0.0, 0.06, 1.3],
+      }, {
+        frame: 1040,
+        position: [0.0, 0.06, 1.3],
+      }],
+    }, {
+      id: 'tile0_2',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [0.0, 0.06, 3.2],
+      }, {
+        frame: 1040,
+        position: [0.0, 0.06, 3.2],
+      }],
+    }, {
+      id: 'tile0_3',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [0.0, 0.06, 5.1],
+      }, {
+        frame: 1040,
+        position: [0.0, 0.06, 5.1],
+      }],
+    }, {
+      id: 'tile1_-1',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [1.9, 0.06, -2.5],
+      }, {
+        frame: 1040,
+        position: [1.9, 0.06, -2.5],
+      }],
+    }, {
+      id: 'tile1_0',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [1.9, 0.06, -0.6],
+      }, {
+        frame: 1040,
+        position: [1.9, 0.06, -0.6],
+      }],
+    }, {
+      id: 'tile1_1',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [1.9, 0.06, 1.3],
+      }, {
+        frame: 1040,
+        position: [1.9, 0.06, 1.3],
+      }],
+    }, {
+      id: 'tile1_2',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [1.9, 0.06, 3.2],
+      }, {
+        frame: 1040,
+        position: [1.9, 0.06, 3.2],
+      }],
+    }, {
+      id: 'tile1_3',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [1.9, 0.06, 5.1],
+      }, {
+        frame: 1040,
+        position: [1.9, 0.06, 5.1],
+      }],
+    }, {
+      id: 'tile2_-1',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [3.8, 0.06, -2.5],
+      }, {
+        frame: 1040,
+        position: [3.8, 0.06, -2.5],
+      }],
+    }, {
+      id: 'tile2_0',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [3.8, 0.06, -0.6],
+      }, {
+        frame: 1040,
+        position: [3.8, 0.06, -0.6],
+      }],
+    }, {
+      id: 'tile2_1',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [3.8, 0.06, 1.3],
+      }, {
+        frame: 1040,
+        position: [3.8, 0.06, 1.3],
+      }],
+    }, {
+      id: 'tile2_2',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [3.8, 0.06, 3.2],
+      }, {
+        frame: 1040,
+        position: [3.8, 0.06, 3.2],
+      }],
+    }, {
+      id: 'tile2_3',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [3.8, 0.06, 5.1],
+      }, {
+        frame: 1040,
+        position: [3.8, 0.06, 5.1],
+      }],
+    }, {
+      id: 'tile3_-1',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [5.7, 0.06, -2.5],
+      }, {
+        frame: 1040,
+        position: [5.7, 0.06, -2.5],
+      }],
+    }, {
+      id: 'tile3_0',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [5.7, 0.06, -0.6],
+      }, {
+        frame: 1040,
+        position: [5.7, 0.06, -0.6],
+      }],
+    }, {
+      id: 'tile3_1',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [5.7, 0.06, 1.3],
+      }, {
+        frame: 1040,
+        position: [5.7, 0.06, 1.3],
+      }],
+    }, {
+      id: 'tile3_2',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#FEF3C7',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [5.7, 0.06, 3.2],
+      }, {
+        frame: 1040,
+        position: [5.7, 0.06, 3.2],
+      }],
+    }, {
+      id: 'tile3_3',
+      shape: 'box',
+      size: [1.86, 0.12, 1.86],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [5.7, 0.06, 5.1],
+      }, {
+        frame: 1040,
+        position: [5.7, 0.06, 5.1],
+      }],
+    }, {
+      id: 'columnl',
+      shape: 'box',
+      size: [1.15, 9.2, 1.15],
+      color: '#F8FAFC',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-5.6, 4.6, -3.2],
+      }, {
+        frame: 1040,
+        position: [-5.6, 4.6, -3.2],
+      }],
+    }, {
+      id: 'capitall',
+      shape: 'box',
+      size: [1.8, 0.55, 1.8],
+      color: '#F59E0B',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-5.6, 9.4, -3.2],
+      }, {
+        frame: 1040,
+        position: [-5.6, 9.4, -3.2],
+      }],
+    }, {
+      id: 'colbasel',
+      shape: 'box',
+      size: [1.7, 0.7, 1.7],
+      color: '#F59E0B',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-5.6, 0.35, -3.2],
+      }, {
+        frame: 1040,
+        position: [-5.6, 0.35, -3.2],
+      }],
+    }, {
+      id: 'columnr',
+      shape: 'box',
+      size: [1.15, 9.2, 1.15],
+      color: '#F8FAFC',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [5.6, 4.6, -3.2],
+      }, {
+        frame: 1040,
+        position: [5.6, 4.6, -3.2],
+      }],
+    }, {
+      id: 'capitalr',
+      shape: 'box',
+      size: [1.8, 0.55, 1.8],
+      color: '#F59E0B',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [5.6, 9.4, -3.2],
+      }, {
+        frame: 1040,
+        position: [5.6, 9.4, -3.2],
+      }],
+    }, {
+      id: 'colbaser',
+      shape: 'box',
+      size: [1.7, 0.7, 1.7],
+      color: '#F59E0B',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [5.6, 0.35, -3.2],
+      }, {
+        frame: 1040,
+        position: [5.6, 0.35, -3.2],
+      }],
+    }, {
+      id: 'backwall',
+      shape: 'box',
+      size: [15, 10.4, 0.5],
+      color: '#FDE68A',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [0, 5.2, -5.6],
+      }, {
+        frame: 1040,
+        position: [0, 5.2, -5.6],
+      }],
+    }, {
+      id: 'arch_l',
+      shape: 'box',
+      size: [1.0, 6.8, 0.4],
+      color: '#B45309',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-3.1, 3.4, -5.2],
+      }, {
+        frame: 1040,
+        position: [-3.1, 3.4, -5.2],
+      }],
+    }, {
+      id: 'arch_r',
+      shape: 'box',
+      size: [1.0, 6.8, 0.4],
+      color: '#B45309',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [3.1, 3.4, -5.2],
+      }, {
+        frame: 1040,
+        position: [3.1, 3.4, -5.2],
+      }],
+    }, {
+      id: 'arch_top',
+      shape: 'box',
+      size: [7.2, 0.9, 0.4],
+      color: '#B45309',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [0, 7.1, -5.2],
+      }, {
+        frame: 1040,
+        position: [0, 7.1, -5.2],
+      }],
+    }, {
+      id: 'chandelier',
+      shape: 'ring',
+      radius: 1.7,
+      tube: 0.16,
+      color: '#F59E0B',
+      emissive: '#92400E',
+      emissiveIntensity: 0.5,
+      rotation: [1.5708, 0, 0],
+      keyframes: [{
+        frame: 920,
+        position: [0, 8.6, -1.2],
+      }, {
+        frame: 1040,
+        position: [0, 8.6, -1.2],
+      }],
+    }, {
+      id: 'chand_stem',
+      shape: 'box',
+      size: [0.18, 3.0, 0.18],
+      color: '#92400E',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [0, 10.2, -1.2],
+      }, {
+        frame: 1040,
+        position: [0, 10.2, -1.2],
+      }],
+    }, {
+      id: 'chand_bulb0',
+      shape: 'sphere',
+      radius: 0.34,
+      color: '#FDE68A',
+      emissive: '#F59E0B',
+      emissiveIntensity: 0.9,
+      keyframes: [{
+        frame: 920,
+        position: [1.7, 8.85, -1.2],
+      }, {
+        frame: 1040,
+        position: [1.7, 8.85, -1.2],
+      }],
+    }, {
+      id: 'chand_bulb1',
+      shape: 'sphere',
+      radius: 0.34,
+      color: '#FDE68A',
+      emissive: '#F59E0B',
+      emissiveIntensity: 0.9,
+      keyframes: [{
+        frame: 920,
+        position: [0.85, 8.85, 0.2722],
+      }, {
+        frame: 1040,
+        position: [0.85, 8.85, 0.2722],
+      }],
+    }, {
+      id: 'chand_bulb2',
+      shape: 'sphere',
+      radius: 0.34,
+      color: '#FDE68A',
+      emissive: '#F59E0B',
+      emissiveIntensity: 0.9,
+      keyframes: [{
+        frame: 920,
+        position: [-0.85, 8.85, 0.2722],
+      }, {
+        frame: 1040,
+        position: [-0.85, 8.85, 0.2722],
+      }],
+    }, {
+      id: 'chand_bulb3',
+      shape: 'sphere',
+      radius: 0.34,
+      color: '#FDE68A',
+      emissive: '#F59E0B',
+      emissiveIntensity: 0.9,
+      keyframes: [{
+        frame: 920,
+        position: [-1.7, 8.85, -1.2],
+      }, {
+        frame: 1040,
+        position: [-1.7, 8.85, -1.2],
+      }],
+    }, {
+      id: 'chand_bulb4',
+      shape: 'sphere',
+      radius: 0.34,
+      color: '#FDE68A',
+      emissive: '#F59E0B',
+      emissiveIntensity: 0.9,
+      keyframes: [{
+        frame: 920,
+        position: [-0.85, 8.85, -2.6722],
+      }, {
+        frame: 1040,
+        position: [-0.85, 8.85, -2.6722],
+      }],
+    }, {
+      id: 'chand_bulb5',
+      shape: 'sphere',
+      radius: 0.34,
+      color: '#FDE68A',
+      emissive: '#F59E0B',
+      emissiveIntensity: 0.9,
+      keyframes: [{
+        frame: 920,
+        position: [0.85, 8.85, -2.6722],
+      }, {
+        frame: 1040,
+        position: [0.85, 8.85, -2.6722],
+      }],
+    }, {
+      id: 'panel_l',
+      shape: 'box',
+      size: [1.1, 8.8, 7.5],
+      color: '#D1D5DB',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-4.4, 4.4, 0.4],
+      }, {
+        frame: 963,
+        position: [-7.3, 1.9, 0.4],
+      }, {
+        frame: 1040,
+        position: [-7.3, 1.9, 0.4],
+      }],
+      rotation: [0, 0, 0.42],
+    }, {
+      id: 'panel_r',
+      shape: 'box',
+      size: [1.1, 8.8, 7.5],
+      color: '#D1D5DB',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [4.4, 4.4, 0.4],
+      }, {
+        frame: 963,
+        position: [7.3, 1.9, 0.4],
+      }, {
+        frame: 1040,
+        position: [7.3, 1.9, 0.4],
+      }],
+      rotation: [0, 0, -0.42],
+    }, {
+      id: 'debris0',
+      shape: 'box',
+      size: [0.85, 0.85, 0.85],
+      color: '#9CA3AF',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-3.8, 6.5, 1.2],
+      }, {
+        frame: 963,
+        position: [-6.27, 0.5, 1.6],
+      }, {
+        frame: 1040,
+        position: [-6.27, 0.5, 1.6],
+      }],
+      rotation: [0.0, 0.3, 0.5],
+    }, {
+      id: 'debris1',
+      shape: 'box',
+      size: [0.85, 0.85, 0.85],
+      color: '#9CA3AF',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [3.8, 6.8, 1.2],
+      }, {
+        frame: 963,
+        position: [6.27, 0.5, 1.6],
+      }, {
+        frame: 1040,
+        position: [6.27, 0.5, 1.6],
+      }],
+      rotation: [0.4, 0.3, 0.5],
+    }, {
+      id: 'debris2',
+      shape: 'box',
+      size: [0.85, 0.85, 0.85],
+      color: '#9CA3AF',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-4.4, 3.2, 1.2],
+      }, {
+        frame: 963,
+        position: [-7.26, 0.5, 1.6],
+      }, {
+        frame: 1040,
+        position: [-7.26, 0.5, 1.6],
+      }],
+      rotation: [0.8, 0.3, 0.5],
+    }, {
+      id: 'debris3',
+      shape: 'box',
+      size: [0.85, 0.85, 0.85],
+      color: '#9CA3AF',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [4.4, 3.0, 1.2],
+      }, {
+        frame: 963,
+        position: [7.26, 0.5, 1.6],
+      }, {
+        frame: 1040,
+        position: [7.26, 0.5, 1.6],
+      }],
+      rotation: [1.2, 0.3, 0.5],
+    }, {
+      id: 'fallenbar0',
+      shape: 'box',
+      size: [0.22, 0.22, 7.5],
+      color: '#1F2937',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-4.9, 0.16, 1.4],
+      }, {
+        frame: 1040,
+        position: [-4.9, 0.16, 1.4],
+      }],
+    }, {
+      id: 'fallenbar1',
+      shape: 'box',
+      size: [0.22, 0.22, 7.5],
+      color: '#1F2937',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [-4.35, 0.16, 1.4],
+      }, {
+        frame: 1040,
+        position: [-4.35, 0.16, 1.4],
+      }],
+    }, {
+      id: 'fallenbar2',
+      shape: 'box',
+      size: [0.22, 0.22, 7.5],
+      color: '#1F2937',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [4.35, 0.16, 1.4],
+      }, {
+        frame: 1040,
+        position: [4.35, 0.16, 1.4],
+      }],
+    }, {
+      id: 'fallenbar3',
+      shape: 'box',
+      size: [0.22, 0.22, 7.5],
+      color: '#1F2937',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 920,
+        position: [4.9, 0.16, 1.4],
+      }, {
+        frame: 1040,
+        position: [4.9, 0.16, 1.4],
       }],
     }],
     characters: {
       prisoner: [{
         frame: 920,
-        position: [0.0, 0.0, 0.2],
+        position: [0.0, 0.0, -0.4],
         rotationY: 0.2,
         anim: 'dance',
         expression: 'laugh',
         chatBubble: 'FREEDOM!',
       }, {
-        frame: 1041,
-        position: [0.0, 0.0, 3.4],
-        rotationY: 0.3,
+        frame: 1040,
+        position: [0.0, 0.0, 1.0],
+        rotationY: 0.25,
         anim: 'dance',
-        expression: 'laugh',
-      }, {
-        frame: 1090,
-        position: [0.0, 0.0, 4.6],
-        rotationY: 0.3,
-        anim: 'celebrate',
         expression: 'laugh',
       }],
       guard_a: [{
         frame: 920,
-        position: [-5.8, 0.0, 4.8],
-        rotationY: 0.6,
+        position: [-3.1, 0.0, 4.6],
+        rotationY: 0.35,
         anim: 'idle',
         expression: 'panic',
       }, {
-        frame: 1090,
-        position: [-5.8, 0.0, 4.8],
-        rotationY: 0.6,
+        frame: 1040,
+        position: [-3.1, 0.0, 4.6],
+        rotationY: 0.35,
         anim: 'idle',
         expression: 'panic',
       }],
       guard_b: [{
         frame: 920,
-        position: [5.8, 0.0, 4.8],
-        rotationY: -0.6,
+        position: [3.1, 0.0, 4.6],
+        rotationY: -0.35,
         anim: 'idle',
         expression: 'panic',
       }, {
-        frame: 1090,
-        position: [5.8, 0.0, 4.8],
-        rotationY: -0.6,
+        frame: 1040,
+        position: [3.1, 0.0, 4.6],
+        rotationY: -0.35,
         anim: 'idle',
         expression: 'panic',
+      }],
+    },
+  }, {
+    id: 'escape',
+    location: 'street',
+    startFrame: 1040,
+    endFrame: 1090,
+    cameraShots: [{
+      startFrame: 1040,
+      endFrame: 1090,
+      fromPos: [0, 8.0, 23],
+      toPos: [0, 8.0, 23],
+      fromTarget: [0, 4.3, -1],
+      toTarget: [0, 4.3, -1],
+      fov: 58,
+    }],
+    fx: [{
+      id: 'breach_l',
+      shape: 'box',
+      size: [4.6, 8.0, 0.7],
+      color: '#9CA3AF',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 1040,
+        position: [-4.3, 4.0, -2.8],
+      }, {
+        frame: 1090,
+        position: [-4.3, 4.0, -2.8],
+      }],
+    }, {
+      id: 'breach_r',
+      shape: 'box',
+      size: [4.6, 8.0, 0.7],
+      color: '#9CA3AF',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 1040,
+        position: [4.3, 4.0, -2.8],
+      }, {
+        frame: 1090,
+        position: [4.3, 4.0, -2.8],
+      }],
+    }, {
+      id: 'breach_top',
+      shape: 'box',
+      size: [4.2, 1.2, 0.7],
+      color: '#9CA3AF',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 1040,
+        position: [0, 8.3, -2.8],
+      }, {
+        frame: 1090,
+        position: [0, 8.3, -2.8],
+      }],
+    }, {
+      id: 'breach_fallen',
+      shape: 'box',
+      size: [3.4, 0.7, 2.2],
+      color: '#6B7280',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 1040,
+        position: [-2.9, 0.8, -0.6],
+      }, {
+        frame: 1090,
+        position: [-2.9, 0.8, -0.6],
+      }],
+      rotation: [0.12, 0.4, 0.08],
+    }, {
+      id: 'breach_rubble',
+      shape: 'box',
+      size: [1.6, 0.9, 1.4],
+      color: '#6B7280',
+      roughness: 0.85,
+      keyframes: [{
+        frame: 1040,
+        position: [2.7, 0.45, -0.4],
+      }, {
+        frame: 1090,
+        position: [2.7, 0.45, -0.4],
+      }],
+      rotation: [0.3, 0.2, 0.4],
+    }],
+    characters: {
+      prisoner: [{
+        frame: 1040,
+        position: [0.0, 0.0, -2.2],
+        rotationY: 0.15,
+        anim: 'dance',
+        expression: 'laugh',
+      }, {
+        frame: 1063,
+        position: [0.0, 0.0, 1.2],
+        rotationY: 0.2,
+        anim: 'dance',
+        expression: 'laugh',
+        chatBubble: 'Freedom!',
+      }, {
+        frame: 1090,
+        position: [0.0, 0.0, 3.4],
+        rotationY: 0.2,
+        anim: 'celebrate',
+        expression: 'laugh',
+      }],
+      guard_a: [{
+        frame: 1040,
+        position: [-4.7, 0.0, 0.6],
+        rotationY: 0.7,
+        anim: 'idle',
+        expression: 'shocked',
+      }, {
+        frame: 1090,
+        position: [-4.7, 0.0, 0.6],
+        rotationY: 0.7,
+        anim: 'idle',
+        expression: 'shocked',
+      }],
+      guard_b: [{
+        frame: 1040,
+        position: [4.7, 0.0, 0.6],
+        rotationY: -0.7,
+        anim: 'idle',
+        expression: 'shocked',
+      }, {
+        frame: 1090,
+        position: [4.7, 0.0, 0.6],
+        rotationY: -0.7,
+        anim: 'idle',
+        expression: 'shocked',
       }],
     },
   }, {
@@ -1280,19 +2009,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 1090,
       endFrame: 1162,
-      fromPos: [0, 6.2, 17.5],
-      toPos: [0, 6.2, 17.5],
-      fromTarget: [0, 3.6, 0.5],
-      toTarget: [0, 3.6, 0.5],
-      fov: 54,
+      fromPos: [0, 6.0, 16.5],
+      toPos: [0, 6.0, 16.5],
+      fromTarget: [0, 3.6, -1],
+      toTarget: [0, 3.6, -1],
+      fov: 55,
     }, {
       startFrame: 1162,
       endFrame: 1234,
-      fromPos: [0, 5.6, 13.5],
-      toPos: [0.0, 5.3, 12.3],
-      fromTarget: [0, 4.3, 1.0],
-      toTarget: [0.0, 4.3, 1.0],
-      fov: 50,
+      fromPos: [0, 6.4, 18],
+      toPos: [0, 6.4, 18],
+      fromTarget: [0, 3.7, 0.5],
+      toTarget: [0, 3.7, 0.5],
+      fov: 56,
     }],
     fx: [{
       id: 'loopwallL',
@@ -1302,13 +2031,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.95,
       keyframes: [{
         frame: 1090,
-        position: [-8.5, 5, -0.5],
+        position: [-4.6, 5, -0.5],
       }, {
-        frame: 1131,
-        position: [-8.5, 5, -0.5],
+        frame: 1198,
+        position: [-7.6, 5, -0.5],
       }, {
         frame: 1234,
-        position: [-5.4, 5, -0.5],
+        position: [-7.6, 5, -0.5],
       }],
     }, {
       id: 'loopwallR',
@@ -1318,13 +2047,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.95,
       keyframes: [{
         frame: 1090,
-        position: [8.5, 5, -0.5],
+        position: [4.6, 5, -0.5],
       }, {
-        frame: 1131,
-        position: [8.5, 5, -0.5],
+        frame: 1198,
+        position: [7.6, 5, -0.5],
       }, {
         frame: 1234,
-        position: [5.4, 5, -0.5],
+        position: [7.6, 5, -0.5],
       }],
     }, {
       id: 'phone',
@@ -1333,32 +2062,34 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#111827',
       keyframes: [{
         frame: 1090,
-        position: [1.7, 2.7, 2.3],
+        position: [1.3, 2.95, 1.9],
       }, {
         frame: 1234,
-        position: [1.7, 2.7, 2.3],
+        position: [1.3, 2.95, 1.9],
       }],
     }],
     characters: {
       wing: [{
         frame: 1090,
         position: [0.0, 0.0, 1.0],
-        rotationY: 0.25,
-        anim: 'idle',
-        expression: 'smile',
-        chatBubble: 'We need to talk.',
-      }, {
-        frame: 1135,
-        position: [0.0, 0.0, 1.0],
         rotationY: 0.15,
         anim: 'idle',
         expression: 'shocked',
+        chatBubble: 'Another text?!',
+      }, {
+        frame: 1182,
+        position: [0.0, 0.0, 1.0],
+        rotationY: 0.25,
+        anim: 'idle',
+        expression: 'smile',
+        chatBubble: 'We\'re done.',
       }, {
         frame: 1234,
         position: [0.0, 0.0, 1.0],
-        rotationY: 0.1,
+        rotationY: 0.25,
         anim: 'idle',
-        expression: 'panic',
+        expression: 'smile',
+        chatBubble: 'We\'re done.',
       }],
     },
   }],
