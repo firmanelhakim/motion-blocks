@@ -20,9 +20,10 @@ import { EEVEE_LOOK } from '../look';
  * Math.random. (three's SSAOPass was deliberately NOT used: its sample
  * kernel is built with Math.random, so stills would differ run to run.)
  */
-export const EeveeLook: React.FC<{ enabled: boolean; isNight: boolean }> = ({
+export const EeveeLook: React.FC<{ enabled: boolean; isNight: boolean; storm?: boolean }> = ({
   enabled,
   isNight,
+  storm = false,
 }) => {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
@@ -49,18 +50,20 @@ export const EeveeLook: React.FC<{ enabled: boolean; isNight: boolean }> = ({
     const prevToneMapping = gl.toneMapping;
     const prevExposure = gl.toneMappingExposure;
     scene.environment = envTexture;
-    scene.environmentIntensity = isNight
-      ? EEVEE_LOOK.envIntensityNight
-      : EEVEE_LOOK.envIntensityDay;
+    scene.environmentIntensity = storm
+      ? 0.05
+      : isNight
+        ? EEVEE_LOOK.envIntensityNight
+        : EEVEE_LOOK.envIntensityDay;
     gl.toneMapping = THREE.ACESFilmicToneMapping;
-    gl.toneMappingExposure = isNight ? EEVEE_LOOK.exposureNight : EEVEE_LOOK.exposureDay;
+    gl.toneMappingExposure = storm ? 0.92 : isNight ? EEVEE_LOOK.exposureNight : EEVEE_LOOK.exposureDay;
     return () => {
       scene.environment = prevEnv;
       scene.environmentIntensity = prevEnvIntensity;
       gl.toneMapping = prevToneMapping;
       gl.toneMappingExposure = prevExposure;
     };
-  }, [enabled, envTexture, scene, gl, isNight]);
+  }, [enabled, envTexture, scene, gl, isNight, storm]);
 
   // Post chain: scene -> subtle bloom -> tone map + sRGB out. The render
   // target is multisampled (WebGL2 MSAA) so the composer does not lose

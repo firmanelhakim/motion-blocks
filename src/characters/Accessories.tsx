@@ -117,22 +117,32 @@ const Headphones: React.FC<{ color: string; secondary: string }> = ({ color, sec
  *  collarbone in front of the neck, band arcs behind the neck. */
 const NeckHeadphones: React.FC<{ color: string; secondary: string }> = ({ color, secondary }) => (
   <group position={[0, -0.5, 0]}>
-    {/* band behind the neck: torus upper half rotated to the back (-Z) */}
-    <mesh position={[0, 0.06, -0.02]} rotation={[-Math.PI / 2, 0, 0]}>
-      <torusGeometry args={[0.68, 0.06, 10, 32, Math.PI]} />
-      <meshStandardMaterial color={color} roughness={0.4} />
+    {/* band behind the neck: padded torus arc, thicker so it reads as a band */}
+    <mesh position={[0, 0.1, -0.04]} rotation={[-Math.PI / 2, 0, 0]} castShadow>
+      <torusGeometry args={[0.66, 0.085, 12, 36, Math.PI]} />
+      <meshStandardMaterial color={color} roughness={0.55} />
     </mesh>
     {[-1, 1].map((s) => (
-      <group key={s} position={[s * 0.64, 0, 0.46]} rotation={[0, s * 0.28, 0]}>
-        {/* ear cup: disc facing forward (+Z), front face clear of the torso */}
-        <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-          <cylinderGeometry args={[0.3, 0.3, 0.2, 20]} />
-          <meshStandardMaterial color={color} roughness={0.4} />
+      <group key={s} position={[s * 0.6, -0.04, 0.5]} rotation={[0.12, s * -0.32, s * 0.1]}>
+        {/* yoke arm from the band down to the cup */}
+        <mesh position={[s * 0.1, 0.34, -0.18]} rotation={[0.5, 0, s * -0.35]} castShadow>
+          <cylinderGeometry args={[0.045, 0.045, 0.55, 10]} />
+          <meshStandardMaterial color={secondary} roughness={0.35} metalness={0.4} />
         </mesh>
-        {/* red inner pad on the front face */}
-        <mesh position={[0, 0, 0.11]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.2, 0.2, 0.03, 20]} />
-          <meshStandardMaterial color={secondary} roughness={0.4} emissive={secondary} emissiveIntensity={0.2} />
+        {/* cup shell: rounded, deeper than wide — not a flat disc */}
+        <mesh scale={[1, 1.18, 0.72]} castShadow>
+          <sphereGeometry args={[0.3, 22, 18]} />
+          <meshStandardMaterial color={color} roughness={0.38} />
+        </mesh>
+        {/* ear cushion: fat torus pad on the front face */}
+        <mesh position={[0, 0, 0.17]} castShadow>
+          <torusGeometry args={[0.185, 0.085, 14, 28]} />
+          <meshStandardMaterial color="#27272A" roughness={0.85} />
+        </mesh>
+        {/* recessed driver cover inside the pad */}
+        <mesh position={[0, 0, 0.15]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.17, 0.17, 0.05, 24]} />
+          <meshStandardMaterial color={secondary} roughness={0.6} />
         </mesh>
       </group>
     ))}
@@ -240,6 +250,11 @@ export const HeadAccessory: React.FC<{ spec: AccessorySpec }> = ({ spec }) => {
       return null;
   }
 };
+
+/** True when the accessory sits on top of the head (hair gets flattened under it). */
+export function isHat(spec: AccessorySpec): boolean {
+  return spec.type === 'cap' || spec.type === 'backwardsCap' || spec.type === 'beanie' || spec.type === 'helmet';
+}
 
 export const FacialHairMesh: React.FC<{ type: FacialHair; color: string }> = ({ type, color }) => {
   if (type === 'mustache') {

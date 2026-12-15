@@ -23,6 +23,11 @@ export type LocationId =
   | 'dryseabed' // cracked dry seabed with beached boat (new, oceans-dried-up topic)
   | 'ice_street' // icy street with mirror reflection (new, no-friction topic)
   | 'studio' // plain empty studio set for prop close-ups (new, robot / phone)
+  | 'treehouse' // backyard treehouse at night
+  | 'treehouse_interior' // closed treehouse room, mullioned window
+  | 'archive' // filing-cabinet room, flash-cut
+  | 'stage' // mic on stage, flash-cut
+  | 'party' // LED string + filming phones, flash-cut
   // interiors
   | 'classroom'
   | 'hallway'
@@ -156,6 +161,21 @@ export const LOCATION_INFO: Record<LocationId, LocationInfo> = {
     label: 'Kitchen',
     camera: ROOM_CAM,
     notes: 'Counters, sink and stove along the back wall, fridge back-left, dining table right (x ≈ 8). Palette from scene.variant.',
+  },
+  archive: { exterior: false, label: 'Archive (flash-cut)', camera: { pos: [0, 4.5, 15], target: [0, 3.6, -6], fov: 46 }, notes: 'Cabinet rows + sweeping flashlight.' },
+  stage: { exterior: false, label: 'Stage mic (flash-cut)', camera: { pos: [0, 4.2, 14], target: [0, 3.4, 0], fov: 42 }, notes: 'Curtain, mic stand, spotlight.' },
+  party: { exterior: true, label: 'Party (flash-cut)', camera: { pos: [0, 4.2, 15], target: [0, 3.2, -2], fov: 46 }, notes: 'LED string, filming phones at edges.' },
+  treehouse: {
+    exterior: true,
+    label: 'Treehouse (backyard, night)',
+    camera: { pos: [-6, 4.5, 24], target: [0, 1.5, -2], fov: 50 },
+    notes: 'Platform floor y=0, backyard ground y=-9. Front (+Z) open with railing; actors x in [-6,6], z in [-4,3]. Built-in rain skips the interior. Scene flash=true adds a lightning light.',
+  },
+  treehouse_interior: {
+    exterior: false,
+    label: 'Treehouse interior (closed, window flash)',
+    camera: { pos: [-0.4, 4.15, 9.2], target: [0.2, 2.7, -1], fov: 44 },
+    notes: 'Closed room: floor y=0, back wall z=-5.5 with mullioned window hole x[0.4,4] y[2.2,6], side walls x=±7.5, beamed ceiling y=7.4. Flash directional outside window casts window-shaped pool. Reveal still only.',
   },
   bedroom: {
     exterior: false,

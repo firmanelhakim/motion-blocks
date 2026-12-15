@@ -183,6 +183,175 @@ function buildTaperedLockGeometry(
   return geo;
 }
 
+
+/**
+ * Box-braid weave texture: repeating chevron bands (the V-shaped segments
+ * of a three-strand plait) in color + bump. Modeled from a real pink
+ * box-braids reference (refs/pink-box-braids-ref.jpg): thick uniform
+ * strands, visible woven segments, dark parted scalp at the roots.
+ */
+function createBraidTextures(baseHex: string, highlightHex: string) {
+  const w = 128;
+  const h = 128; // one weave segment; repeats along the strand
+  const colorCanvas = document.createElement('canvas');
+  colorCanvas.width = w;
+  colorCanvas.height = h;
+  const ctx = colorCanvas.getContext('2d')!;
+  const bumpCanvas = document.createElement('canvas');
+  bumpCanvas.width = w;
+  bumpCanvas.height = h;
+  const bctx = bumpCanvas.getContext('2d')!;
+
+  const base = new THREE.Color(baseHex);
+  const hl = new THREE.Color(highlightHex);
+  const dark = base.clone().multiplyScalar(0.38);
+  const mid = base.clone().lerp(hl, 0.35);
+
+  ctx.fillStyle = `#${base.getHexString()}`;
+  ctx.fillRect(0, 0, w, h);
+  bctx.fillStyle = '#808080';
+  bctx.fillRect(0, 0, w, h);
+
+  // Two diagonal strand families crossing into chevrons.
+  const band = (c: CanvasRenderingContext2D, style: string, width: number, dir: 1 | -1, phase: number) => {
+    c.strokeStyle = style;
+    c.lineWidth = width;
+    c.lineCap = 'round';
+    for (let k = -2; k < 5; k++) {
+      c.beginPath();
+      const y0 = k * 32 + phase;
+      c.moveTo(-8, y0);
+      c.lineTo(w / 2, y0 + dir * 34);
+      c.lineTo(w + 8, y0);
+      c.stroke();
+    }
+  };
+  band(ctx, `#${dark.getHexString()}`, 19, 1, 18);
+  band(ctx, `#${mid.getHexString()}`, 12, 1, 10);
+  band(ctx, `#${hl.getHexString()}`, 6, 1, 6);
+  band(ctx, `#${dark.getHexString()}`, 12, -1, 50);
+  band(ctx, `#${hl.getHexString()}`, 4, -1, 42);
+  band(bctx, '#2A2A2A', 15, 1, 16);
+  band(bctx, '#D8D8D8', 9, 1, 9);
+  band(bctx, '#3A3A3A', 8, -1, 48);
+
+  const map = new THREE.CanvasTexture(colorCanvas);
+  map.wrapS = THREE.RepeatWrapping;
+  map.wrapT = THREE.RepeatWrapping;
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.needsUpdate = true;
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  bumpMap.wrapS = THREE.RepeatWrapping;
+  bumpMap.wrapT = THREE.RepeatWrapping;
+  bumpMap.needsUpdate = true;
+  return { map, bumpMap };
+}
+
+/** Dark scalp cap texture with parting lines (the box-part grid). */
+function createScalpTexture() {
+  const w = 512;
+  const h = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = '#3A2015';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#F5DDB0';
+  ctx.lineWidth = 30;
+  for (let i = 0; i <= 12; i++) {
+    ctx.beginPath();
+    ctx.moveTo((i * w) / 12, 0);
+    ctx.lineTo((i * w) / 12, h);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 0.85;
+  for (let j = 1; j < 4; j++) {
+    ctx.beginPath();
+    ctx.moveTo(0, (j * h) / 4);
+    ctx.lineTo(w, (j * h) / 4);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  const map = new THREE.CanvasTexture(canvas);
+  map.wrapS = THREE.RepeatWrapping;
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.needsUpdate = true;
+  return map;
+}
+
+/**
+ * One box braid: round strand along a curve, radius bulging per weave
+ * segment and tapering to a soft point. UV v repeats per segment so the
+ * chevron texture stays square along the whole length.
+ */
+function buildBraidGeometry(pts: V3[], radius = 0.088): THREE.BufferGeometry {
+  const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
+  const length = curve.getLength();
+  const segments = 72;
+  const radialSegments = 18;
+  const positions: number[] = [];
+  const normals: number[] = [];
+  const uvs: number[] = [];
+  const indices: number[] = [];
+  const frames = curve.computeFrenetFrames(segments, false);
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments;
+    const pt = curve.getPointAt(t);
+    const N = frames.normals[i];
+    const B = frames.binormals[i];
+    const taper = t < 0.08 ? 0.8 + (t / 0.08) * 0.2 : 1 - Math.max(0, (t - 0.72) / 0.28) * 0.55;
+    const bulge = 1 + 0.05 * Math.sin((t * length) / 0.19 * Math.PI * 2);
+    const r = radius * taper * bulge;
+    // Three-lobed cross-section twisting half a turn per weave segment:
+    // alternating lobes catch light like interlaced plait strands instead
+    // of a ribbed tube (the dreadlock read).
+    const twist = ((t * length) / 0.19) * Math.PI;
+    for (let j = 0; j <= radialSegments; j++) {
+      const u = j / radialSegments;
+      const theta = u * Math.PI * 2;
+      const lobe = 1 + 0.15 * Math.cos(3 * theta + twist);
+      const lx = Math.cos(theta) * r * lobe;
+      const ly = Math.sin(theta) * r * lobe;
+      positions.push(pt.x + B.x * lx + N.x * ly, pt.y + B.y * lx + N.y * ly, pt.z + B.z * lx + N.z * ly);
+      const nx = B.x * Math.cos(theta) + N.x * Math.sin(theta);
+      const ny = B.y * Math.cos(theta) + N.y * Math.sin(theta);
+      const nz = B.z * Math.cos(theta) + N.z * Math.sin(theta);
+      const len = Math.hypot(nx, ny, nz) || 1;
+      normals.push(nx / len, ny / len, nz / len);
+      uvs.push(u * 2, (t * length) / 0.19);
+    }
+  }
+  const stride = radialSegments + 1;
+  for (let i = 0; i < segments; i++) {
+    for (let j = 0; j < radialSegments; j++) {
+      const a = i * stride + j;
+      const b = (i + 1) * stride + j;
+      const c = (i + 1) * stride + (j + 1);
+      const d = i * stride + (j + 1);
+      indices.push(a, b, d);
+      indices.push(b, c, d);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+const Braid: React.FC<{ pts: V3[]; radius?: number; material: THREE.Material }> = ({
+  pts,
+  radius = 0.088,
+  material,
+}) => {
+  const key = JSON.stringify(pts) + radius;
+  const geo = useMemo(() => buildBraidGeometry(pts, radius), [key]);
+  return <mesh geometry={geo} material={material} castShadow receiveShadow />;
+};
+
 const TaperedLock: React.FC<{
   pts: V3[];
   width?: number;
@@ -284,6 +453,31 @@ export const HairSystem: React.FC<{
       side: THREE.DoubleSide,
     });
   }, [color, hl]);
+
+  const braidMat = useMemo(() => {
+    const { map, bumpMap } = createBraidTextures(color, hl);
+    return new THREE.MeshStandardMaterial({
+      map,
+      bumpMap,
+      bumpScale: 0.35,
+      emissive: new THREE.Color(color).multiplyScalar(0.16),
+      roughness: 0.3,
+      metalness: 0.04,
+      side: THREE.DoubleSide,
+    });
+  }, [color, hl]);
+
+  const scalpMat = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        map: createScalpTexture(),
+        emissive: new THREE.Color('#2A160C'),
+        emissiveIntensity: 0.65,
+        roughness: 0.55,
+        side: THREE.DoubleSide,
+      }),
+    []
+  );
 
   const hairMat = useMemo(() => {
     const { map, bumpMap } = createHairTextures(color, hl, ombre);
@@ -451,6 +645,68 @@ export const HairSystem: React.FC<{
     );
   }
 
+
+  // ---------------------------------------------------------------------------
+  // 'messyBangs': straight-across messy fringe + long sides/back (story lead).
+  // Fringe locks hang flat across the forehead to just above the brows,
+  // uneven lengths so it reads messy, not a helmet edge.
+  // ---------------------------------------------------------------------------
+  if (style === 'messyBangs') {
+    const fringe: { pts: V3[]; w: number }[] = [-0.52, -0.39, -0.26, -0.13, 0, 0.13, 0.26, 0.39, 0.52].map((x, i) => {
+      const endY = [0.32, 0.28, 0.34, 0.29, 0.33, 0.28, 0.34, 0.29, 0.32][i];
+      const lean = [0.03, -0.02, 0.01, 0.03, -0.02, 0.02, -0.03, 0.01, -0.03][i];
+      return {
+        w: 0.27,
+        pts: [
+          [x * 0.82, 0.68, 0.3],
+          [x * 0.95, 0.58, 0.58],
+          [x + lean * 0.5, 0.42, 0.68],
+          [x + lean, endY, 0.66],
+        ] as V3[],
+      };
+    });
+    const sideLocks: V3[][] = [-1, 1].flatMap((s) => [
+      [
+        [s * 0.56, 0.46, 0.34],
+        [s * 0.7, 0.12, 0.3],
+        [s * 0.67, -0.4, 0.28],
+        [s * 0.72, -0.9, 0.24],
+        [s * 0.65, -1.3, 0.27],
+      ],
+      [
+        [s * 0.6, 0.42, -0.05],
+        [s * 0.75, 0.02, 0.02],
+        [s * 0.71, -0.5, 0.05],
+        [s * 0.76, -0.98, 0.0],
+        [s * 0.68, -1.4, 0.05],
+      ],
+    ]);
+    const backWaves: V3[][] = [-0.56, -0.42, -0.28, -0.14, 0, 0.14, 0.28, 0.42, 0.56].map((x, idx) => {
+      const phase = (idx % 2 === 0 ? 1 : -1) * 0.07;
+      return [
+        [x * 0.85, 0.5, -0.28],
+        [x * 1.02, 0.15, -0.62],
+        [x * 1.08 + phase, -0.35, -0.68],
+        [x * 1.05 - phase, -0.88, -0.64],
+        [x * 1.0 + phase * 0.6, -1.42 - (idx % 3) * 0.08, -0.58],
+      ] as V3[];
+    });
+    return (
+      <group>
+        <SculptedCrown material={crownMat} backLength={1.35} volume={1.04} />
+        {fringe.map((f, i) => (
+          <TaperedLock key={`fr${i}`} pts={f.pts} width={f.w} depth={0.07} material={crownMat} />
+        ))}
+        {sideLocks.map((pts, i) => (
+          <TaperedLock key={`sh${i}`} pts={pts} width={0.26} depth={0.13} material={hairMat} />
+        ))}
+        {backWaves.map((pts, i) => (
+          <TaperedLock key={`bw${i}`} pts={pts} width={0.29} depth={0.14} material={hairMat} />
+        ))}
+      </group>
+    );
+  }
+
   // ---------------------------------------------------------------------------
   // 3. 'ponytail' or 'bun': Sleek Swept Crown + Face-Framing Curtain Bangs + High Ponytail/Bun
   // ---------------------------------------------------------------------------
@@ -558,6 +814,100 @@ export const HairSystem: React.FC<{
         <TaperedLock pts={rightTempleLock} width={0.23} depth={0.10} material={hairMat} />
         {sideAndBack.map((pts, i) => (
           <TaperedLock key={`bk${i}`} pts={pts} width={0.27} depth={0.12} material={hairMat} />
+        ))}
+      </group>
+    );
+  }
+
+
+  // ---------------------------------------------------------------------------
+  // 'boxBraids': individual segmented plaits from a dark parted scalp.
+  // Modeled from refs/pink-box-braids-ref.jpg — thick uniform strands,
+  // geometric parting visible at the crown, no bangs, face framed by the
+  // front braids, length to chest (front) / mid-back. Slightly low
+  // roughness so the strands carry a wet sheen in rain light.
+  // ---------------------------------------------------------------------------
+  if (style === 'boxBraids') {
+    const knotMat = new THREE.MeshStandardMaterial({
+      // dark plum-brown, not near-black: knots read as braid roots
+      // against the parted scalp, not black blobs (reveal iter. 7)
+      color: '#A86A86',
+      roughness: 0.5,
+    });
+
+    // Roots on three scalp rings (phi = angle from crown). Front-centre
+    // roots on the lowest ring are skipped so the forehead/face stay open;
+    // the front braids fall beside the cheeks instead.
+    const rings: { phi: number; count: number; offset: number; radius: number }[] = [
+      { phi: 0.34, count: 10, offset: 0.2, radius: 0.071 },
+      { phi: 0.74, count: 16, offset: 0.0, radius: 0.076 },
+      { phi: 1.1, count: 18, offset: 0.22, radius: 0.08 },
+      { phi: 1.32, count: 18, offset: 0.5, radius: 0.074 },
+    ];
+    const braids: { pts: V3[]; radius: number; root: V3 }[] = [];
+    rings.forEach((ring, ri) => {
+      for (let k = 0; k < ring.count; k++) {
+        const theta = ((k + ring.offset) / ring.count) * Math.PI * 2;
+        const sx = Math.sin(ring.phi) * Math.sin(theta);
+        const sz = Math.sin(ring.phi) * Math.cos(theta);
+        const sy = Math.cos(ring.phi);
+        const root: V3 = [sx * 0.66, 0.16 + sy * 0.6, sz * 0.66];
+        const front = sz > 0.55;
+        if (front && ((ri === 2 && Math.abs(sx) < 0.42) || (ri === 3 && Math.abs(sx) < 0.24))) continue;
+        const side = sx >= 0 ? 1 : -1;
+        // Fall line: out from the scalp, then straight down past the
+        // shoulder. Front braids are pushed out to frame the face and
+        // rest on the chest; back braids hang longer.
+        const hangX = front ? side * Math.max(Math.abs(sx) * 1.05, 0.68) : sx * 1.24;
+        const hangZ = front ? Math.max(sz * 1.02, 0.62) : sz * 1.22;
+        const tipY = front ? -1.62 - (k % 3) * 0.09 : sz < -0.4 ? -1.9 - (k % 3) * 0.08 : -1.74 - (k % 2) * 0.1;
+        const sway = ((k * 37 + ri * 11) % 5 - 2) * 0.02;
+        braids.push({
+          radius: ring.radius,
+          root,
+          pts: [
+            [root[0] * 0.92, root[1] - 0.04, root[2] * 0.92],
+            [root[0] * 1.12, root[1] + 0.1, root[2] * 1.12],
+            [hangX + sway, 0.28, hangZ],
+            [hangX + sway * 1.6, -0.62, hangZ + (front ? 0.14 : 0.02)],
+            [hangX + sway * 2, tipY, hangZ + (front ? 0.2 : 0.04)],
+          ],
+        });
+      }
+    });
+
+    return (
+      <group>
+        {/* Dark parted scalp: crown cap + side/back shell, face open */}
+        <mesh position={[0, 0.16, 0]} scale={[0.67, 0.62, 0.65]} material={scalpMat} castShadow>
+          <sphereGeometry args={[1, 28, 16, 0, Math.PI * 2, 0, 1.34]} />
+        </mesh>
+        <mesh position={[0, 0.02, -0.02]} material={scalpMat} castShadow>
+          <cylinderGeometry args={[0.675, 0.66, 0.72, 28, 1, true, Math.PI * 0.42, Math.PI * 1.16]} />
+        </mesh>
+        {braids.map((b, i) => (
+          <React.Fragment key={i}>
+            <mesh position={[b.root[0] * 1.04, b.root[1] + 0.03, b.root[2] * 1.04]} material={knotMat} castShadow>
+              <sphereGeometry args={[b.radius * 0.72, 10, 8]} />
+            </mesh>
+            <Braid pts={b.pts} radius={b.radius} material={braidMat} />
+          </React.Fragment>
+        ))}
+        {/* Rain drips clinging to the front braids (soaked read) */}
+        {[-1, 1].flatMap((sd) =>
+          [-0.25, -0.7, -1.15, -1.5].map((dy, di) => (
+            <mesh key={`drip${sd}-${di}`} position={[sd * (0.72 + (di % 2) * 0.05), dy, 0.92 - di * 0.03]}>
+              <sphereGeometry args={[0.035, 8, 8]} />
+              <meshStandardMaterial color="#BFDBFE" emissive="#7FA8E8" emissiveIntensity={0.5} roughness={0.1} transparent opacity={0.85} />
+            </mesh>
+          ))
+        )}
+        {/* Gold beads on the two front braid tips */}
+        {[-1, 1].map((sd) => (
+          <mesh key={sd} position={[sd * 0.7, -1.68, 0.86]} castShadow>
+            <sphereGeometry args={[0.085, 12, 10]} />
+            <meshStandardMaterial color="#F59E0B" metalness={0.75} roughness={0.25} />
+          </mesh>
         ))}
       </group>
     );

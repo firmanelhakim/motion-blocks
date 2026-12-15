@@ -192,14 +192,14 @@ export function createTopTexture(
     case 'hoodie':
       if (front) {
         ctx.fillStyle = secondary;
-        ctx.fillRect(SIZE * 0.33, 0, SIZE * 0.34, SIZE);
+        ctx.fillRect(SIZE * 0.27, 0, SIZE * 0.46, SIZE);
         ctx.strokeStyle = OUTLINE;
         ctx.lineWidth = 6;
         ctx.beginPath();
-        ctx.moveTo(SIZE * 0.33, 0);
-        ctx.lineTo(SIZE * 0.33, SIZE);
-        ctx.moveTo(SIZE * 0.67, 0);
-        ctx.lineTo(SIZE * 0.67, SIZE);
+        ctx.moveTo(SIZE * 0.27, 0);
+        ctx.lineTo(SIZE * 0.27, SIZE);
+        ctx.moveTo(SIZE * 0.73, 0);
+        ctx.lineTo(SIZE * 0.73, SIZE);
         ctx.stroke();
         ctx.strokeRect(SIZE * 0.08, SIZE * 0.58, SIZE * 0.2, SIZE * 0.28);
         ctx.strokeRect(SIZE * 0.72, SIZE * 0.58, SIZE * 0.2, SIZE * 0.28);

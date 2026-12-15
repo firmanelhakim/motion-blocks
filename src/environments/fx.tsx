@@ -11,6 +11,7 @@ import { BlueLightPlant } from '../components/BlueLightPlant';
 import { GiantFerns } from '../components/GiantFerns';
 import { BlockyVolcano } from '../components/BlockyVolcano';
 import { BlankPhone } from '../components/BlankPhone';
+import { CakeProp, LetterProp } from '../components/StoryProps';
 import { BlankMonitor } from '../components/BlankMonitor';
 import { LightningBolt } from '../components/LightningBolt';
 import { Rainfall } from '../components/Rainfall';
@@ -88,6 +89,12 @@ export const ScienceFxMesh: React.FC<{ fx: ScienceFx }> = ({ fx }) => {
   }
   if (fx.shape === 'rain') {
     return <Rainfall t={t} duration={3} position={p} rotation={rotation} scale={scale} />;
+  }
+  if (fx.shape === 'letter') {
+    return <LetterProp position={p} rotation={rotation} scale={scale} />;
+  }
+  if (fx.shape === 'cake') {
+    return <CakeProp position={p} rotation={rotation} scale={scale} />;
   }
   if (fx.shape === 'falling-tree') {
     // Tree ripped out by wind (earth_stops_5s, 2026-12-03): a RoundTree

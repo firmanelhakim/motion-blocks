@@ -106,6 +106,8 @@ export type HairStyle =
   | 'ponytail'
   | 'bun'
   | 'pigtails'
+  | 'messyBangs'
+  | 'boxBraids'
   | 'grandpa'
   | 'none';
 
@@ -190,6 +192,8 @@ export interface CharacterLook {
   facialHairColor?: ColorInput;
   freckles?: boolean;
   blush?: boolean;
+  /** Gold star sticker on one cheek. */
+  starSticker?: boolean;
   /** Whole-body size multiplier (1 = normal, 0.6 = toddler/baby). Feet stay on the ground. */
   scale?: number;
 }
@@ -207,6 +211,8 @@ export interface CharacterLookOverride {
   facialHairColor?: ColorInput;
   freckles?: boolean;
   blush?: boolean;
+  /** Gold star sticker on one cheek. */
+  starSticker?: boolean;
   /** Whole-body size multiplier (1 = normal, 0.6 = toddler/baby). Feet stay on the ground. */
   scale?: number;
 }
@@ -535,6 +541,7 @@ export function buildLook(input: CharacterLookInput | undefined, fallbackPreset:
       facialHairColor: input.facialHairColor,
       freckles: input.freckles,
       blush: input.blush,
+      starSticker: input.starSticker,
       scale: input.scale,
     }),
     hair: {

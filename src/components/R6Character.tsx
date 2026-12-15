@@ -15,6 +15,7 @@ import {
 } from '../characters/look';
 import { createJeansTexture, createSleeveTexture, createTopTexture, shade, sleeveColorFor } from '../characters/clothing';
 import { FacialHairMesh, HeadAccessory } from '../characters/Accessories';
+import { CakeProp, LetterProp } from './StoryProps';
 
 interface R6CharacterProps {
   /** Full look from the character constructor (see src/characters/look.ts). */
@@ -37,6 +38,7 @@ interface R6CharacterProps {
 interface FaceExtras {
   freckles?: boolean;
   blush?: boolean;
+  starSticker?: boolean;
   stubble?: string;
 }
 
@@ -93,6 +95,27 @@ function createFaceTexture(skinColor: string, expression: ExpressionId, extras: 
     ctx.globalAlpha = 1;
   }
 
+  if (extras.starSticker) {
+    // Gold star sticker on her left cheek (viewer right).
+    const sx = cx + 102;
+    const sy = cy + 20;
+    ctx.fillStyle = '#FBBF24';
+    ctx.strokeStyle = '#B45309';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? 88 : 40;
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const x = sx + Math.cos(a) * r;
+      const y = sy + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+
   ctx.fillStyle = '#141414';
   ctx.strokeStyle = '#141414';
   ctx.lineCap = 'round';
@@ -114,7 +137,7 @@ function createFaceTexture(skinColor: string, expression: ExpressionId, extras: 
     ctx.lineTo(cx + 28, cy + 52);
     ctx.stroke();
   } else if (expression === 'shocked' || expression === 'panic') {
-    // Expressive blocky terror/shock face like ref_1_t25
+    // Expressive Blocky terror/shock face like ref_1_t25
     ctx.fillStyle = '#FFFFFF';
     ctx.lineWidth = 11;
     ctx.beginPath();
@@ -149,6 +172,33 @@ function createFaceTexture(skinColor: string, expression: ExpressionId, extras: 
     ctx.roundRect(cx - 48, cy + 20, 96, 86, 24);
     ctx.fill();
     ctx.lineWidth = 13;
+    ctx.stroke();
+  } else if (expression === 'sad') {
+    // Crying: raised inner brows, wet eyes, tear streaks, frown.
+    ctx.lineWidth = 13;
+    ctx.beginPath();
+    ctx.moveTo(cx - 105, cy - 62);
+    ctx.lineTo(cx - 38, cy - 88);
+    ctx.moveTo(cx + 105, cy - 62);
+    ctx.lineTo(cx + 38, cy - 88);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(cx - 68, cy - 26, 21, 30, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + 68, cy - 26, 21, 30, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // tear streaks
+    ctx.strokeStyle = '#7DD3FC';
+    ctx.lineWidth = 13;
+    ctx.beginPath();
+    ctx.moveTo(cx - 68, cy + 8);
+    ctx.lineTo(cx - 74, cy + 66);
+    ctx.moveTo(cx + 68, cy + 8);
+    ctx.lineTo(cx + 74, cy + 66);
+    ctx.stroke();
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.arc(cx, cy + 96, 44, 1.18 * Math.PI, 1.82 * Math.PI, false);
     ctx.stroke();
   } else if (expression === 'angry') {
     ctx.lineWidth = 16;
@@ -260,7 +310,7 @@ function createFaceTexture(skinColor: string, expression: ExpressionId, extras: 
     ctx.lineTo(cx + 52, cy + 48);
     ctx.stroke();
   } else {
-    // Classic warm blocky smile with eyebrows
+    // Classic warm Blocky smile with eyebrows
     ctx.lineWidth = 12;
     ctx.beginPath();
     ctx.arc(cx - 66, cy - 58, 32, 1.2 * Math.PI, 1.8 * Math.PI, false);
@@ -371,7 +421,7 @@ function createWordCounterTexture(prop: PropId): THREE.CanvasTexture | null {
 }
 
 /**
- * Smoothly beveled blocky cylinder head geometry (rounded top and bottom rims).
+ * Smoothly beveled Blocky cylinder head geometry (rounded top and bottom rims).
  */
 function buildBeveledHeadGeometry(): THREE.BufferGeometry {
   const pts: THREE.Vector2[] = [];
@@ -407,13 +457,13 @@ const ArmSleeve: React.FC<{
   texture: THREE.Texture;
 }> = ({ skin, sleeves, color, texture }) => {
   const long = sleeves === 'long';
-  const cy = long ? -0.2 : 0.16;
-  const hh = long ? 1.44 : 0.74;
-  const th = long ? 1.34 : 0.66;
+  const cy = long ? -0.37 : 0.16;
+  const hh = long ? 1.78 : 0.74;
+  const th = long ? 1.68 : 0.66;
   // With sleeves the skin block only reaches a little inside the sleeve, so the
   // shoulder top is covered by clothing instead of showing a skin cap.
   const skinTop = sleeves === 'none' ? 0.5 : cy - hh / 2 + 0.2;
-  const skinH = skinTop + 1.5;
+  const skinH = skinTop + (long ? 1.32 : 1.5);
   return (
     <>
       <RoundedBox position={[0, skinTop - skinH / 2, 0]} args={[0.98, skinH, 0.98]} radius={0.08} smoothness={4} castShadow receiveShadow>
@@ -561,9 +611,10 @@ export const R6Character: React.FC<R6CharacterProps> = ({
       createFaceTexture(skin, expression, {
         freckles: look.freckles,
         blush: look.blush,
+        starSticker: look.starSticker,
         stubble: facialHair === 'stubble' || facialHair === 'beard' ? facialHairColor : undefined,
       }),
-    [skin, expression, look.freckles, look.blush, facialHair, facialHairColor]
+    [skin, expression, look.freckles, look.blush, look.starSticker, facialHair, facialHairColor]
   );
   const torsoMaterials = useMemo(() => {
     const mk = (face: 'front' | 'back' | 'side') =>
@@ -592,8 +643,7 @@ export const R6Character: React.FC<R6CharacterProps> = ({
     shoeSecondary: look.shoes.secondary ? resolveColor(look.shoes.secondary) : undefined,
   };
 
-  // Deterministic frame-based procedural joint rotations (composition fps,
-  // not a hardcoded 30 — the same code runs at any fps).
+  // Deterministic frame-based procedural joint rotations (30 fps)
   const t = frame / fps;
 
   let torsoOffsetY = 3.0;
@@ -733,6 +783,29 @@ export const R6Character: React.FC<R6CharacterProps> = ({
     lShoulderX = -2.2;
     rHipX = 0.5;
     lHipX = -0.5;
+  } else if (anim === 'hold') {
+    // Both arms forward and slightly in, holding a letter/cake two-handed
+    // (story pilot). Tiny tremble so a held letter reads alive.
+    const tremble = Math.sin(t * 13.0) * 0.012;
+    torsoOffsetY = 3.0 + Math.sin(t * 2.5) * 0.02;
+    rShoulderX = -1.08 + tremble;
+    lShoulderX = -1.08 - tremble;
+    rShoulderZ = 0.48;
+    lShoulderZ = -0.48;
+    neckRotX = 0.06;
+  } else if (anim === 'holdCake') {
+    // Cake OFFERED toward camera (reveal iteration 9): both arms
+    // raised forward and in, sleeves foreshortened, hand-block tips
+    // land ≈ torso-local [±0.95,-0.33,1.22] beside the plate; the
+    // cake prop's offer rig bridges from there to large palms under
+    // the front rim (mount [0,-0.62,1.35], scale 0.92).
+    torsoOffsetY = 3.0 + Math.sin(t * 2.5) * 0.02;
+    rShoulderX = -0.55;
+    lShoulderX = -0.55;
+    rShoulderZ = 0.14;
+    lShoulderZ = -0.14;
+    neckRotX = 0.03;
+    neckRotY = -0.08;
   } else if (anim === 'celebrate' || anim === 'dance') {
     const beat = t * 8.0;
     const sway = Math.sin(beat);
@@ -791,6 +864,17 @@ export const R6Character: React.FC<R6CharacterProps> = ({
           <boxGeometry args={[1.90, 1.90, 1.01]} />
         </mesh>
         {bottom.style === 'skirt' && <Skirt color={bottomColor} />}
+
+        {/* Two-handed held props (story pilot): mounted on the torso
+            front where the 'hold' anim puts the hands (y~2.75, z~1.35 in
+            actor space; torso group origin is y=3.0). */}
+        {prop === 'letter' && (
+          <LetterProp position={[0, -0.18, 1.28]} rotation={[0.16, 0, -0.03]} gripColor={skin} />
+        )}
+        {prop === 'cake' && <CakeProp position={[0, -0.82, 1.42]} scale={0.74} gripColor={skin} sleeveColor={sleeveColor} />}
+        {prop === 'cakeReveal' && (
+          <CakeProp position={[0, -0.95, 1.35]} scale={0.9} gripColor={skin} sleeveColor={sleeveColor} offer candleBoost />
+        )}
 
         {/* Backpack prop on back of torso */}
         {prop === 'backpack' && (

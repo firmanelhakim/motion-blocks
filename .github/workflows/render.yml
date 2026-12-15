@@ -50,6 +50,11 @@ on:
         required: false
         type: number
         default: 10
+      fps:
+        description: "Story fps (for duration verification)"
+        required: false
+        type: number
+        default: 30
 
 permissions:
   contents: read
@@ -193,6 +198,7 @@ jobs:
       - name: Verify the stitched video
         env:
           FRAMES: ${{ inputs.frames }}
+          FPS: ${{ inputs.fps }}
           STORY: ${{ inputs.story }}
         run: |
           # NB: -of csv=p=0 appends a trailing comma when the video stream
@@ -207,8 +213,8 @@ jobs:
           echo "frames=$frames duration=$duration audio=$audio"
           test "$frames" = "$FRAMES" || { echo "FAIL: expected $FRAMES frames, got $frames"; exit 1; }
           test "$audio" = "audio" || { echo "FAIL: no audio stream"; exit 1; }
-          python3 -c "import os,sys; d=float('$duration'); e=int(os.environ['FRAMES'])/30; sys.exit(0 if abs(d-e) < 0.15 else 1)" \
-            || { echo "FAIL: expected duration ~$FRAMES/30s, got $duration"; exit 1; }
+          python3 -c "import os,sys; d=float('$duration'); e=int(os.environ['FRAMES'])/int(os.environ['FPS']); sys.exit(0 if abs(d-e) < 0.15 else 1)" \
+            || { echo "FAIL: expected duration ~$FRAMES/${FPS}s, got $duration"; exit 1; }
           echo "OK: $frames frames, ${duration}s, audio present"
       - uses: actions/upload-artifact@v4
         with:

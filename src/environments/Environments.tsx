@@ -2,6 +2,9 @@ import React from 'react';
 import { HouseVariantId, LocationId } from '../types/schema';
 import { ScienceFx } from '../types/schema';
 import { LOCATION_INFO } from './locations';
+import { TreehouseEnvironment } from './treehouse';
+import { TreehouseInteriorEnvironment } from './treehouse-interior';
+import { ArchiveEnvironment, StageEnvironment, PartyEnvironment } from './flashcuts';
 import { TownExterior } from './town/TownMap';
 import { BeachEnvironment } from './beach';
 import { SpaceEnvironment } from './space';
@@ -24,11 +27,13 @@ export const EnvironmentSwitch: React.FC<{
   location: LocationId;
   isNight?: boolean;
   blackout?: boolean;
+  flash?: boolean;
+  minimal?: boolean;
   variant?: HouseVariantId;
   boardText?: string[];
   schoolName?: string;
   fx?: ScienceFx[];
-}> = ({ location, isNight = false, blackout = false, variant = 'blue', boardText, schoolName, fx }) => {
+}> = ({ location, isNight = false, blackout = false, flash = false, minimal = false, variant = 'blue', boardText, schoolName, fx }) => {
   // Unknown locations used to fall through to TownExterior silently, so a
   // typo in generated story data rendered the wrong set with no error.
   // Every valid location is in LOCATION_INFO; anything else is a bug.
@@ -62,6 +67,16 @@ export const EnvironmentSwitch: React.FC<{
       return <DrySeabedEnvironment fx={fx} />;
     case 'ice_street':
       return <IceStreetEnvironment fx={fx} />;
+    case 'treehouse':
+      return <TreehouseEnvironment night={isNight} flash={flash} minimal={minimal} fx={fx} />;
+    case 'treehouse_interior':
+      return <TreehouseInteriorEnvironment fx={fx} />;
+    case 'archive':
+      return <ArchiveEnvironment fx={fx} />;
+    case 'stage':
+      return <StageEnvironment fx={fx} />;
+    case 'party':
+      return <PartyEnvironment fx={fx} />;
     case 'studio':
       return <StudioEnvironment variant={variant} fx={fx} />;
     default:

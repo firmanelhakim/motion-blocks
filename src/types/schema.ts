@@ -15,7 +15,8 @@ export type ExpressionId =
   | 'angry'
   | 'cool'
   | 'laugh'
-  | 'deadpan';
+  | 'deadpan'
+  | 'sad';
 
 export type AnimationMode =
   | 'idle'
@@ -30,7 +31,9 @@ export type AnimationMode =
   | 'knocked'
   | 'panting'
   | 'celebrate'
-  | 'fly';
+  | 'fly'
+  | 'hold' // both arms forward, holding a letter/cake
+  | 'holdCake'; // arms forward/down/in, hands under a cake plate
 
 import type { HouseVariantId, LocationId } from '../environments/locations';
 export type { HouseVariantId, LocationId };
@@ -62,7 +65,10 @@ export type PropId =
   | 'counter_98'
   | 'counter_50'
   | 'counter_12'
-  | 'mouth_tape';
+  | 'mouth_tape'
+  | 'letter' // opened letter, held two-handed
+  | 'cake' // lit birthday cake, held two-handed
+  | 'cakeReveal'; // cake with oversized grip
 
 export interface CharacterKeyframe {
   frame: number;
@@ -136,7 +142,7 @@ export interface FxKeyframe {
  *  whole component (default 1); `radius` is ignored. */
 export interface ScienceFx {
   id: string;
-  shape: 'sphere' | 'box' | 'ring' | 'facet' | 'dome' | 'crescent' | 'fish' | 'bubbles' | 'brain' | 'clock' | 'blue-sun' | 'plant' | 'ferns' | 'volcano' | 'lightning' | 'rain' | 'robot' | 'blank-phone' | 'blank-monitor' | 'falling-tree'; // ring = flat torus (accretion disc); facet = low-poly icosahedron (rocks, ice)
+  shape: 'sphere' | 'box' | 'ring' | 'facet' | 'dome' | 'crescent' | 'fish' | 'bubbles' | 'brain' | 'clock' | 'blue-sun' | 'plant' | 'ferns' | 'volcano' | 'lightning' | 'rain' | 'robot' | 'blank-phone' | 'blank-monitor' | 'falling-tree' | 'letter' | 'cake'; // ring = flat torus (accretion disc); facet = low-poly icosahedron (rocks, ice)
   radius?: number; // sphere / facet
   scale?: number; // ported-asset shapes: uniform scale of the whole component (default 1)
   detail?: number; // facet: icosahedron detail (0 = 20 faces, 1 = 80 faces)
@@ -170,6 +176,13 @@ export interface SceneSegment {
    * dark. The sky and scene lighting stay night; only the lit props go
    * dark. Used by no_electricity ("the streets go dark"). Default off. */
   blackout?: boolean;
+  /** Lightning-flash light for this scene (treehouse reveal beat). */
+  flash?: boolean;
+  /** Storm night: global rig drops to dark cool ambient so practicals
+   * read as warm pools and a flash reads as lightning. */
+  storm?: boolean;
+  /** Minimal dressing: treehouse without posters/cushions/crates etc. */
+  minimal?: boolean;
   /** Animated science props (Moon, water blobs) rendered by the environment. */
   fx?: ScienceFx[];
   startFrame: number;

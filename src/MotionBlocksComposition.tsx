@@ -49,6 +49,8 @@ const STORY_ANIM_TO_CLIP: Record<AnimationMode, ClipName> = {
   panting: 'idle',
   celebrate: 'celebrate',
   fly: 'fly',
+  hold: 'idle',
+  holdCake: 'idle',
 };
 
 /** Clips that play once from their beginning instead of looping on global time. */
@@ -134,6 +136,8 @@ export const MotionBlocksComposition: React.FC<{
   }
 
   const exterior = LOCATION_INFO[currentScene.location]?.exterior ?? false;
+  const storm = currentScene.storm ?? false;
+  const flash = currentScene.flash ?? false;
   const overview = currentScene.location === 'town_overview';
   const skyColor = currentScene.skyColor || (currentScene.isNight ? '#090D16' : exterior ? '#38BDF8' : '#1E293B');
   // v3: ACES-compensated day sky (identity unless Eevee is on in daytime).
@@ -159,15 +163,12 @@ export const MotionBlocksComposition: React.FC<{
             then carries the ambient, so ambient + hemisphere come down. */}
         <ambientLight
           intensity={
-            currentScene.isNight
-              ? LOOK_EEVEE
-                ? EEVEE_LOOK.ambientNight
-                : 0.55
-              : LOOK_EEVEE
-                ? EEVEE_LOOK.ambientDay
-                : 0.85
+            flash ? 0.05 : storm ? 0.09
+              : currentScene.isNight
+                ? LOOK_EEVEE ? EEVEE_LOOK.ambientNight : 0.55
+                : LOOK_EEVEE ? EEVEE_LOOK.ambientDay : 0.85
           }
-          color={currentScene.isNight ? '#94A3B8' : '#F8FAFC'}
+          color={storm ? '#7C93B8' : currentScene.isNight ? '#94A3B8' : '#F8FAFC'}
         />
         <hemisphereLight
           args={[
@@ -178,13 +179,10 @@ export const MotionBlocksComposition: React.FC<{
             LOOK_EEVEE && !currentScene.isNight
               ? EEVEE_LOOK.hemisphereGroundDay
               : '#334155',
-            currentScene.isNight
-              ? LOOK_EEVEE
-                ? EEVEE_LOOK.hemisphereNight
-                : 0.65
-              : LOOK_EEVEE
-                ? EEVEE_LOOK.hemisphereDay
-                : 0.65,
+            flash ? 0.06 : storm ? 0.15
+              : currentScene.isNight
+                ? LOOK_EEVEE ? EEVEE_LOOK.hemisphereNight : 0.65
+                : LOOK_EEVEE ? EEVEE_LOOK.hemisphereDay : 0.65,
           ]}
           position={[0, 25, 0]}
         />
@@ -192,15 +190,12 @@ export const MotionBlocksComposition: React.FC<{
           key={overview ? 'sun-overview' : exterior ? 'sun-exterior' : 'sun-interior'}
           position={overview ? [60, 110, 70] : exterior ? [24, 44, 28] : [12, 22, 14]}
           intensity={
-            currentScene.isNight
-              ? LOOK_EEVEE
-                ? EEVEE_LOOK.sunNight
-                : 1.1
-              : LOOK_EEVEE
-                ? EEVEE_LOOK.sunDay
-                : 2.1
+            flash ? 0.02 : storm ? 0.48
+              : currentScene.isNight
+                ? LOOK_EEVEE ? EEVEE_LOOK.sunNight : 1.1
+                : LOOK_EEVEE ? EEVEE_LOOK.sunDay : 2.1
           }
-          color={currentScene.isNight ? '#CBD5E1' : '#FFFBEB'}
+          color={storm ? '#A8C4E8' : currentScene.isNight ? '#CBD5E1' : '#FFFBEB'}
           castShadow
           shadow-mapSize-width={overview || LOOK_EEVEE ? 2048 : 1024}
           shadow-mapSize-height={overview || LOOK_EEVEE ? 2048 : 1024}
@@ -216,26 +211,28 @@ export const MotionBlocksComposition: React.FC<{
             {/* Cool fill from the camera side — lifts shadow faces. */}
             <directionalLight
               position={[-18, 10, 26]}
-              intensity={currentScene.isNight ? EEVEE_LOOK.fillNight : EEVEE_LOOK.fillDay}
+              intensity={flash ? 0.01 : storm ? 0.12 : currentScene.isNight ? EEVEE_LOOK.fillNight : EEVEE_LOOK.fillDay}
               color="#DBEAFE"
             />
             {/* Cool rim from behind — separates characters from the set. */}
             <directionalLight
               position={[-10, 18, -30]}
-              intensity={currentScene.isNight ? EEVEE_LOOK.rimNight : EEVEE_LOOK.rimDay}
+              intensity={flash ? 0.32 : storm ? 0.35 : currentScene.isNight ? EEVEE_LOOK.rimNight : EEVEE_LOOK.rimDay}
               color="#BFDBFE"
             />
           </>
         )}
 
         {/* Eevee-style look: PMREM environment, ACES tone mapping, bloom. */}
-        <EeveeLook enabled={LOOK_EEVEE} isNight={currentScene.isNight ?? false} />
+        <EeveeLook enabled={LOOK_EEVEE} isNight={currentScene.isNight ?? false} storm={storm} />
 
         {/* Active 3D location (town anchor or interior set) */}
         <EnvironmentSwitch
           location={currentScene.location}
           isNight={currentScene.isNight}
           blackout={currentScene.blackout}
+          flash={currentScene.flash}
+          minimal={currentScene.minimal}
           variant={currentScene.variant}
           boardText={currentScene.boardText}
           schoolName={currentScene.schoolName}
