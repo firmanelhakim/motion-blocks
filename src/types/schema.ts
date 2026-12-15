@@ -35,7 +35,9 @@ export type AnimationMode =
   | 'hold' // both arms forward, holding a letter/cake
   | 'holdCake' // arms forward/down/in, hands under a cake plate
   | 'holdPhone' // right arm forward, phone in hand
-  | 'crumple'; // both arms pull in/down, crushing a letter to the pocket
+  | 'crumple' // both arms pull in/down, crushing a letter to the pocket
+  | 'skate' // riding stance, arms out for balance
+  | 'hug'; // both arms forward/out, embracing
 
 import type { HouseVariantId, LocationId } from '../environments/locations';
 export type { HouseVariantId, LocationId };
@@ -72,7 +74,15 @@ export type PropId =
   | 'cake' // lit birthday cake, held two-handed
   | 'cakeReveal' // cake with oversized grip
   | 'phone' // phone held in right hand (fingers wrap it)
-  | 'letterBall'; // crumpled letter ball
+  | 'letterBall' // crumpled letter ball
+  | 'envelope'
+  | 'giftBox'
+  | 'pen'
+  | 'mug'
+  | 'skateboard' // under feet
+  | 'skateboardHeld'
+  | 'basketball'
+  | 'snack'; // small packet in right hand
 
 export interface CharacterKeyframe {
   frame: number;
@@ -155,7 +165,7 @@ export interface FxKeyframe {
  *  whole component (default 1); `radius` is ignored. */
 export interface ScienceFx {
   id: string;
-  shape: 'sphere' | 'box' | 'ring' | 'facet' | 'dome' | 'crescent' | 'fish' | 'bubbles' | 'brain' | 'clock' | 'blue-sun' | 'plant' | 'ferns' | 'volcano' | 'lightning' | 'rain' | 'robot' | 'blank-phone' | 'blank-monitor' | 'falling-tree' | 'letter' | 'cake'; // ring = flat torus (accretion disc); facet = low-poly icosahedron (rocks, ice)
+  shape: 'sphere' | 'box' | 'ring' | 'facet' | 'dome' | 'crescent' | 'fish' | 'bubbles' | 'brain' | 'clock' | 'blue-sun' | 'plant' | 'ferns' | 'volcano' | 'lightning' | 'rain' | 'robot' | 'blank-phone' | 'blank-monitor' | 'falling-tree' | 'letter' | 'cake' | 'screen' | 'typewriter' | 'envelope' | 'skateboard' | 'basketball'; // ring = flat torus (accretion disc); facet = low-poly icosahedron (rocks, ice)
   radius?: number; // sphere / facet
   scale?: number; // ported-asset shapes: uniform scale of the whole component (default 1)
   detail?: number; // facet: icosahedron detail (0 = 20 faces, 1 = 80 faces)

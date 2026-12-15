@@ -284,7 +284,7 @@ export const ShortsHUD: React.FC<{
 
   // Clamp the caption font so over-wide chunks fit the band (see above).
   const captionMaxWidth = width - CAPTION_SIDE_MARGIN * 2;
-  const widthScale = width / 1080;
+  const widthScale = Math.min(width, height) / 1080;
   const captionFontSizePx = React.useMemo(
     () =>
       currentCaption
@@ -356,7 +356,7 @@ export const ShortsHUD: React.FC<{
       // Clamp so the bubble stays on screen. The tail is offset to keep
       // pointing at the speaker's head even when the bubble is pulled inward.
       const x = Math.max(MAX_BUBBLE_WIDTH / 2 + 12, Math.min(width - MAX_BUBBLE_WIDTH / 2 - 12, pt.x));
-      const y = Math.max(MIN_BUBBLE_TOP, pt.y);
+      const y = Math.max(MIN_BUBBLE_TOP * (Math.min(width, height) / 1080) * 1.6, pt.y);
       const tailOffsetX = Math.max(
         -(MAX_BUBBLE_WIDTH / 2 - 40),
         Math.min(MAX_BUBBLE_WIDTH / 2 - 40, headPt.x - x)
@@ -404,7 +404,7 @@ export const ShortsHUD: React.FC<{
             top: b.y,
             transform: `translate(-50%, -100%) scale(${b.popScale})`,
             transformOrigin: '50% 100%',
-            maxWidth: MAX_BUBBLE_WIDTH,
+            maxWidth: MAX_BUBBLE_WIDTH * (Math.min(width, height) / 1080) * 1.15,
           }}
         >
           {/* tail — a white diamond whose top half hides behind the bubble.
@@ -428,13 +428,13 @@ export const ShortsHUD: React.FC<{
               zIndex: 1,
               background: '#FFFFFF',
               color: '#111827',
-              fontSize: 40,
+              fontSize: 40 * (Math.min(width, height) / 1080),
               fontWeight: 800,
               lineHeight: 1.3,
               letterSpacing: '-0.5px',
               textAlign: 'center',
-              borderRadius: 28,
-              padding: '18px 28px',
+              borderRadius: 28 * (Math.min(width, height) / 1080),
+              padding: `${18 * (Math.min(width, height) / 1080)}px ${28 * (Math.min(width, height) / 1080)}px`,
               boxShadow: '0 10px 28px rgba(0, 0, 0, 0.4)',
             }}
           >

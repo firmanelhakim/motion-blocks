@@ -619,3 +619,245 @@ export const CrumpledLetter: React.FC<{
       ))}
   </group>
 );
+
+/** Sealed cream envelope with intact red wax seal. Origin centre, +Z front. */
+export const EnvelopeProp: React.FC<{ position?: V3; rotation?: V3; scale?: number; gripColor?: string }> = ({
+  position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, gripColor,
+}) => (
+  <group position={position} rotation={rotation} scale={scale}>
+    <mesh castShadow>
+      <boxGeometry args={[1.7, 1.12, 0.05]} />
+      <meshStandardMaterial color="#F3E8CC" roughness={0.9} emissive="#F3E8CC" emissiveIntensity={0.18} />
+    </mesh>
+    <mesh position={[0, 0.28, 0.035]} rotation={[0, 0, Math.PI / 4]}>
+      <boxGeometry args={[1.22, 1.22, 0.02]} />
+      <meshStandardMaterial color="#EAD9B8" roughness={0.9} emissive="#EAD9B8" emissiveIntensity={0.15} />
+    </mesh>
+    <mesh position={[0, 0, 0.07]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+      <cylinderGeometry args={[0.21, 0.23, 0.07, 20]} />
+      <meshStandardMaterial color="#D61E28" roughness={0.35} emissive="#8F1218" emissiveIntensity={0.3} />
+    </mesh>
+    {gripColor && [-1, 1].map((sd) => (
+      <group key={sd}>
+        <mesh position={[sd * 0.88, -0.25, -0.06]} castShadow>
+          <boxGeometry args={[0.24, 0.66, 0.18]} />
+          <meshStandardMaterial color={gripColor} roughness={0.5} emissive={gripColor} emissiveIntensity={0.14} />
+        </mesh>
+        {[-0.08, -0.26, -0.44].map((fy, fi) => (
+          <mesh key={fi} position={[sd * 0.8, fy, 0.04]} rotation={[0, 0, Math.PI / 2 + sd * 0.1]} castShadow>
+            <capsuleGeometry args={[0.06, 0.16, 4, 10]} />
+            <meshStandardMaterial color={gripColor} roughness={0.5} emissive={gripColor} emissiveIntensity={0.14} />
+          </mesh>
+        ))}
+      </group>
+    ))}
+  </group>
+);
+
+/** Small wrapped gift box with ribbon, held two-handed. */
+export const GiftBoxProp: React.FC<{ position?: V3; rotation?: V3; scale?: number; gripColor?: string }> = ({
+  position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, gripColor,
+}) => (
+  <group position={position} rotation={rotation} scale={scale}>
+    <mesh castShadow><boxGeometry args={[0.95, 0.7, 0.7]} />
+      <meshStandardMaterial color="#7C3AED" roughness={0.55} /></mesh>
+    <mesh position={[0, 0.38, 0]} castShadow><boxGeometry args={[1.02, 0.14, 0.77]} />
+      <meshStandardMaterial color="#5B21B6" roughness={0.55} /></mesh>
+    <mesh position={[0, 0, 0]}><boxGeometry args={[0.18, 0.86, 0.78]} />
+      <meshStandardMaterial color="#FACC15" roughness={0.4} emissive="#FACC15" emissiveIntensity={0.15} /></mesh>
+    <mesh position={[0, 0, 0]}><boxGeometry args={[1.03, 0.86, 0.18]} />
+      <meshStandardMaterial color="#FACC15" roughness={0.4} emissive="#FACC15" emissiveIntensity={0.15} /></mesh>
+    {gripColor && [-1, 1].map((sd) => (
+      <mesh key={sd} position={[sd * 0.42, -0.42, 0.08]} castShadow>
+        <boxGeometry args={[0.62, 0.2, 0.72]} />
+        <meshStandardMaterial color={gripColor} roughness={0.5} emissive={gripColor} emissiveIntensity={0.14} />
+      </mesh>
+    ))}
+  </group>
+);
+
+/** Silver fountain pen held diagonally. */
+export const PenProp: React.FC<{ position?: V3; rotation?: V3; scale?: number; gripColor?: string }> = ({
+  position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, gripColor,
+}) => (
+  <group position={position} rotation={rotation} scale={scale}>
+    <group rotation={[0, 0, -0.7]}>
+      <mesh castShadow><cylinderGeometry args={[0.07, 0.08, 0.95, 12]} />
+        <meshStandardMaterial color="#C0C6CE" roughness={0.25} metalness={0.85} /></mesh>
+      <mesh position={[0, -0.58, 0]}><coneGeometry args={[0.07, 0.24, 12]} />
+        <meshStandardMaterial color="#E5E7EB" roughness={0.2} metalness={0.9} /></mesh>
+      <mesh position={[0, 0.3, 0]}><cylinderGeometry args={[0.085, 0.085, 0.1, 12]} />
+        <meshStandardMaterial color="#8A6D3B" roughness={0.3} metalness={0.7} /></mesh>
+    </group>
+    {gripColor && (
+      <mesh position={[0.05, -0.18, -0.1]} castShadow>
+        <boxGeometry args={[0.5, 0.62, 0.2]} />
+        <meshStandardMaterial color={gripColor} roughness={0.5} emissive={gripColor} emissiveIntensity={0.14} />
+      </mesh>
+    )}
+  </group>
+);
+
+/** Coffee mug held two-handed (Pops' shaking hands). */
+export const MugProp: React.FC<{ position?: V3; rotation?: V3; scale?: number; gripColor?: string }> = ({
+  position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, gripColor,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const shake = Math.sin((frame / fps) * 31) * 0.02;
+  return (
+    <group position={[position[0] + shake, position[1], position[2]]} rotation={rotation} scale={scale}>
+      <mesh castShadow><cylinderGeometry args={[0.34, 0.3, 0.62, 18]} />
+        <meshStandardMaterial color="#B91C1C" roughness={0.4} /></mesh>
+      <mesh position={[0, 0.3, 0]}><cylinderGeometry args={[0.3, 0.3, 0.04, 18]} />
+        <meshStandardMaterial color="#3B2314" roughness={0.25} /></mesh>
+      <mesh position={[0.42, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <torusGeometry args={[0.2, 0.05, 10, 20]} />
+        <meshStandardMaterial color="#B91C1C" roughness={0.4} /></mesh>
+      {gripColor && [-1, 1].map((sd) => (
+        <mesh key={sd} position={[sd * 0.38, -0.08, 0.02]} castShadow>
+          <boxGeometry args={[0.2, 0.55, 0.5]} />
+          <meshStandardMaterial color={gripColor} roughness={0.5} emissive={gripColor} emissiveIntensity={0.14} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+/** Rainbow skateboard. Origin at deck centre; wheels below. */
+export const SkateboardProp: React.FC<{ position?: V3; rotation?: V3; scale?: number }> = ({
+  position = [0, 0, 0], rotation = [0, 0, 0], scale = 1,
+}) => {
+  const cols = ['#EF4444', '#F97316', '#FACC15', '#22C55E', '#38BDF8', '#A78BFA'];
+  return (
+    <group position={position} rotation={rotation} scale={scale}>
+      {cols.map((c, i) => (
+        <mesh key={i} position={[-0.75 + i * 0.3, 0, 0]} castShadow>
+          <boxGeometry args={[0.3, 0.09, 0.72]} />
+          <meshStandardMaterial color={c} roughness={0.5} />
+        </mesh>
+      ))}
+      {[-0.62, 0.62].map((x) => [-0.26, 0.26].map((z) => (
+        <mesh key={`${x}${z}`} position={[x, -0.16, z]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+          <cylinderGeometry args={[0.13, 0.13, 0.1, 14]} />
+          <meshStandardMaterial color="#F8FAFC" roughness={0.4} />
+        </mesh>
+      )))}
+    </group>
+  );
+};
+
+/** Basketball with seams, held or spinning. */
+export const BasketballProp: React.FC<{ position?: V3; rotation?: V3; scale?: number; gripColor?: string; spin?: boolean }> = ({
+  position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, gripColor, spin = false,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const a = spin ? (frame / fps) * 5 : 0;
+  return (
+    <group position={position} rotation={rotation} scale={scale}>
+      <group rotation={[0, a, 0.4]}>
+        <mesh castShadow><sphereGeometry args={[0.52, 24, 18]} />
+          <meshStandardMaterial color="#EA580C" roughness={0.65} /></mesh>
+        {[0, Math.PI / 2].map((r, i) => (
+          <mesh key={i} rotation={[r, 0, 0]}>
+            <torusGeometry args={[0.525, 0.018, 8, 36]} />
+            <meshStandardMaterial color="#431407" roughness={0.7} /></mesh>
+        ))}
+        <mesh rotation={[0, Math.PI / 2, 0]}>
+          <torusGeometry args={[0.525, 0.018, 8, 36]} />
+          <meshStandardMaterial color="#431407" roughness={0.7} /></mesh>
+      </group>
+      {gripColor && [-1, 1].map((sd) => (
+        <mesh key={sd} position={[sd * 0.5, -0.18, 0.05]} castShadow>
+          <boxGeometry args={[0.2, 0.6, 0.55]} />
+          <meshStandardMaterial color={gripColor} roughness={0.5} emissive={gripColor} emissiveIntensity={0.14} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+/** Old typewriter with a typed page. Origin at base centre. */
+export const TypewriterProp: React.FC<{ position?: V3; rotation?: V3; scale?: number; text?: LetterText }> = ({
+  position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, text,
+}) => {
+  const tex = useMemo(() => letterTexture(text), [text?.lines?.join('|'), text?.name?.join('|')]);
+  return (
+    <group position={position} rotation={rotation} scale={scale}>
+      <mesh position={[0, 0.28, 0]} castShadow><boxGeometry args={[2.2, 0.55, 1.7]} />
+        <meshStandardMaterial color="#1F2430" roughness={0.45} metalness={0.4} /></mesh>
+      <mesh position={[0, 0.62, -0.35]} rotation={[-0.35, 0, 0]} castShadow>
+        <boxGeometry args={[2.0, 0.5, 0.9]} />
+        <meshStandardMaterial color="#2A2F3D" roughness={0.45} metalness={0.4} /></mesh>
+      {Array.from({ length: 4 }).map((_, r) => Array.from({ length: 9 }).map((_, c) => (
+        <mesh key={`${r}-${c}`} position={[-0.8 + c * 0.2, 0.58 + r * 0.02, 0.55 - r * 0.22]}>
+          <cylinderGeometry args={[0.07, 0.07, 0.05, 10]} />
+          <meshStandardMaterial color="#E5E7EB" roughness={0.4} /></mesh>
+      )))}
+      <mesh position={[0, 1.05, -0.72]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.16, 0.16, 2.3, 14]} />
+        <meshStandardMaterial color="#111827" roughness={0.6} /></mesh>
+      <mesh position={[0, 1.75, -0.85]} rotation={[-0.12, 0, 0]} castShadow>
+        <planeGeometry args={[1.5, 1.9]} />
+        <meshStandardMaterial map={tex} emissive="#FFFFFF" emissiveMap={tex} emissiveIntensity={0.35} roughness={0.9} side={2} /></mesh>
+    </group>
+  );
+};
+
+/** Canvas-text screen / document insert (phone chat, form, ledger, sign).
+ * text.lines = body lines, text.name = big lines, header = title bar. */
+export const ScreenProp: React.FC<{
+  position?: V3; rotation?: V3; scale?: number; text?: LetterText;
+  dark?: boolean; aspect?: number;
+}> = ({ position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, text, dark = true, aspect = 0.55 }) => {
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas');
+    c.width = 720; c.height = Math.round(720 / aspect);
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = dark ? '#0F172A' : '#FDF6E3';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.textAlign = 'left';
+    let y = 90;
+    if (text?.header) {
+      ctx.fillStyle = dark ? '#1E293B' : '#EAD9B8';
+      ctx.fillRect(0, 0, c.width, 110);
+      ctx.fillStyle = dark ? '#F8FAFC' : '#26221C';
+      ctx.font = '700 52px Inter, Arial, sans-serif';
+      ctx.fillText(text.header, 44, 74);
+      y = 200;
+    }
+    ctx.font = '500 46px Inter, Arial, sans-serif';
+    for (const ln of text?.lines ?? []) {
+      ctx.fillStyle = dark ? '#E2E8F0' : '#26221C';
+      // simple word wrap at ~26 chars
+      const words = ln.split(' ');
+      let cur = '';
+      for (const w of words) {
+        if ((cur + ' ' + w).trim().length > 26 && cur) {
+          ctx.fillText(cur, 44, y); y += 62; cur = w;
+        } else cur = (cur + ' ' + w).trim();
+      }
+      if (cur) { ctx.fillText(cur, 44, y); y += 78; }
+    }
+    ctx.font = '900 84px Inter, Arial, sans-serif';
+    for (const ln of text?.name ?? []) {
+      ctx.fillStyle = dark ? '#FACC15' : '#171410';
+      ctx.fillText(ln, 44, y + 30); y += 110;
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+  }, [text?.header, text?.lines?.join('|'), text?.name?.join('|'), dark, aspect]);
+  const h = 2.6;
+  return (
+    <group position={position} rotation={rotation} scale={scale}>
+      <mesh castShadow><boxGeometry args={[h * aspect + 0.16, h + 0.16, 0.1]} />
+        <meshStandardMaterial color="#0A0A0F" roughness={0.35} metalness={0.3} /></mesh>
+      <mesh position={[0, 0, 0.06]}>
+        <planeGeometry args={[h * aspect, h]} />
+        <meshStandardMaterial map={tex} emissive="#FFFFFF" emissiveMap={tex} emissiveIntensity={0.55} roughness={0.5} /></mesh>
+    </group>
+  );
+};

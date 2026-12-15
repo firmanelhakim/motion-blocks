@@ -15,7 +15,7 @@ import {
 } from '../characters/look';
 import { createJeansTexture, createSleeveTexture, createTopTexture, shade, sleeveColorFor } from '../characters/clothing';
 import { FacialHairMesh, HeadAccessory } from '../characters/Accessories';
-import { CakeProp, CrumpledLetter, LetterProp, LetterText, PhoneProp } from './StoryProps';
+import { BasketballProp, CakeProp, CrumpledLetter, EnvelopeProp, GiftBoxProp, LetterProp, LetterText, MugProp, PenProp, PhoneProp, SkateboardProp } from './StoryProps';
 
 interface R6CharacterProps {
   /** Full look from the character constructor (see src/characters/look.ts). */
@@ -830,6 +830,22 @@ export const R6Character: React.FC<R6CharacterProps> = ({
     rShoulderZ = 0.34;
     lShoulderZ = -0.34;
     neckRotX = 0.14;
+  } else if (anim === 'skate') {
+    torsoOffsetY = 3.12 + Math.sin(t * 3.0) * 0.04;
+    torsoRotY = 0.35;
+    rShoulderZ = -0.85;
+    lShoulderZ = 0.85;
+    rShoulderX = -0.25;
+    lShoulderX = -0.25;
+    rHipX = -0.18; lHipX = 0.18;
+    rHipZ = 0.12; lHipZ = 0.12;
+    neckRotY = -0.3;
+  } else if (anim === 'hug') {
+    torsoOffsetY = 3.0;
+    torsoRotX = 0.1;
+    rShoulderX = -1.05; lShoulderX = -1.05;
+    rShoulderZ = 0.55; lShoulderZ = -0.55;
+    neckRotX = 0.08;
   } else if (anim === 'celebrate' || anim === 'dance') {
     const beat = t * 8.0;
     const sway = Math.sin(beat);
@@ -917,10 +933,43 @@ export const R6Character: React.FC<R6CharacterProps> = ({
           />
         )}
         {prop === 'cake' && <CakeProp position={[0, -0.82, 1.42]} scale={0.74} gripColor={skin} sleeveColor={sleeveColor} />}
+        {prop === 'envelope' && (
+          <EnvelopeProp position={[propOffset[0], -0.35 + propOffset[1], 1.3 + propOffset[2]]}
+            rotation={[0.14, 0, -0.02]} scale={propScale} gripColor={skin} />
+        )}
+        {prop === 'giftBox' && (
+          <GiftBoxProp position={[0, -0.55, 1.3]} rotation={[0.1, 0.15, 0]} scale={propScale} gripColor={skin} />
+        )}
+        {prop === 'pen' && (
+          <PenProp position={[-0.7, -0.25, 1.35]} rotation={[-0.15, 0.1, 0]} scale={0.95 * propScale} gripColor={skin} />
+        )}
+        {prop === 'mug' && (
+          <MugProp position={[0, -0.5, 1.3]} scale={1.15 * propScale} gripColor={skin} />
+        )}
+        {prop === 'basketball' && (
+          <BasketballProp position={[0, -0.45, 1.35]} scale={1.1 * propScale} gripColor={skin} spin />
+        )}
+        {prop === 'skateboardHeld' && (
+          <SkateboardProp position={[0.95, -0.75, 0.75]} rotation={[0.2, 0.3, 1.25]} scale={1.15} />
+        )}
+        {prop === 'snack' && (
+          <group position={[-0.85, -0.3, 1.3]} rotation={[-0.1, 0.15, 0.1]}>
+            <mesh castShadow><boxGeometry args={[0.55, 0.8, 0.16]} />
+              <meshStandardMaterial color="#22C55E" roughness={0.5} emissive="#22C55E" emissiveIntensity={0.12} /></mesh>
+            <mesh position={[0, 0.12, 0.09]}><boxGeometry args={[0.4, 0.3, 0.02]} />
+              <meshStandardMaterial color="#FACC15" roughness={0.5} /></mesh>
+            <mesh position={[0.02, -0.42, -0.1]} castShadow>
+              <boxGeometry args={[0.5, 0.4, 0.18]} />
+              <meshStandardMaterial color={skin} roughness={0.5} emissive={skin} emissiveIntensity={0.14} /></mesh>
+          </group>
+        )}
         {prop === 'cakeReveal' && (
           <CakeProp position={[0, -0.95, 1.35]} scale={0.9} gripColor={skin} sleeveColor={sleeveColor} offer candleBoost />
         )}
 
+        {prop === 'skateboard' && (
+          <SkateboardProp position={[0, -2.8, 0.1]} rotation={[0, 0.35, 0]} scale={1.25} />
+        )}
         {/* Backpack prop on back of torso */}
         {prop === 'backpack' && (
           <group position={[0, 0.1, -0.72]}>

@@ -4,7 +4,7 @@ import { ScienceFx } from '../types/schema';
 import { LOCATION_INFO } from './locations';
 import { TreehouseEnvironment } from './treehouse';
 import { TreehouseInteriorEnvironment } from './treehouse-interior';
-import { ArchiveEnvironment, StageEnvironment, PartyEnvironment } from './flashcuts';
+import { AlleyEnvironment, ArchiveEnvironment, CafeteriaEnvironment, CourtEnvironment, SquareEnvironment, StageEnvironment, PartyEnvironment } from './flashcuts';
 import { TownExterior } from './town/TownMap';
 import { BeachEnvironment } from './beach';
 import { SpaceEnvironment } from './space';
@@ -77,6 +77,14 @@ export const EnvironmentSwitch: React.FC<{
       return <StageEnvironment fx={fx} />;
     case 'party':
       return <PartyEnvironment fx={fx} />;
+    case 'cafeteria':
+      return <CafeteriaEnvironment fx={fx} />;
+    case 'alley':
+      return <AlleyEnvironment fx={fx} />;
+    case 'square':
+      return <SquareEnvironment fx={fx} />;
+    case 'court':
+      return <CourtEnvironment fx={fx} />;
     case 'studio':
       return <StudioEnvironment variant={variant} fx={fx} />;
     default:

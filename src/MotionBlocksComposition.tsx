@@ -53,6 +53,8 @@ const STORY_ANIM_TO_CLIP: Record<AnimationMode, ClipName> = {
   holdCake: 'idle',
   holdPhone: 'idle',
   crumple: 'idle',
+  skate: 'idle',
+  hug: 'idle',
 };
 
 /** Clips that play once from their beginning instead of looping on global time. */

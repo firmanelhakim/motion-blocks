@@ -127,3 +127,121 @@ export const PartyEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => {
     </group>
   );
 };
+
+/** Cafeteria: long tables, benches, serving counter, banner wall. */
+export const CafeteriaEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => (
+  <group>
+    <Box p={[0, -0.3, 0]} s={[48, 0.6, 34]} c="#CBD5E1" rough={0.9} />
+    <Box p={[0, 7, -13]} s={[48, 15, 0.6]} c="#E2E8F0" rough={0.95} />
+    <Box p={[0, 10.6, -12.6]} s={[20, 2.2, 0.2]} c="#F59E0B" e="#F59E0B" ei={0.25} />
+    {[-9, 0, 9].map((x) => (
+      <group key={x} position={[x, 0, -3]}>
+        <Box p={[0, 2.2, 0]} s={[7, 0.3, 2.6]} c="#F8FAFC" rough={0.5} shadow />
+        <Box p={[0, 1.0, 0]} s={[6.4, 2.0, 0.5]} c="#94A3B8" rough={0.6} />
+        <Box p={[0, 1.15, 2.1]} s={[7, 0.25, 1.0]} c="#64748B" rough={0.6} shadow />
+        <Box p={[0, 1.15, -2.1]} s={[7, 0.25, 1.0]} c="#64748B" rough={0.6} shadow />
+        {[-2.2, 0.4, 2.4].map((tx, i) => (
+          <Cyl key={i} p={[tx, 2.45, (i % 2 ? 0.6 : -0.6)]} rt={0.55} h={0.12} c="#F1F5F9" seg={18} />
+        ))}
+      </group>
+    ))}
+    <pointLight position={[0, 11, 6]} intensity={70} distance={44} decay={2} color="#FFF3D6" />
+    {fx?.map((f) => <ScienceFxMesh key={f.id} fx={f} />)}
+  </group>
+);
+
+/** Alley behind the old post office: brick walls, neon sign, bins, puddles. */
+export const AlleyEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const buzz = 0.75 + (Math.sin((frame / fps) * 47) > 0.72 ? -0.45 : 0.25);
+  return (
+    <group>
+      <Box p={[0, -0.3, 0]} s={[40, 0.6, 34]} c="#1C2129" rough={0.95} />
+      <Box p={[0, 8, -9]} s={[40, 17, 0.8]} c="#4A2E2A" rough={1} />
+      <Box p={[-13, 8, 0]} s={[0.8, 17, 26]} c="#3E2723" rough={1} />
+      <Box p={[13, 8, 0]} s={[0.8, 17, 26]} c="#3E2723" rough={1} />
+      {/* neon OPEN sign */}
+      <Box p={[7.5, 8.6, -8.4]} s={[5.4, 1.9, 0.25]} c="#111827" rough={0.6} />
+      <Box p={[7.5, 8.6, -8.22]} s={[4.8, 1.35, 0.1]} c="#F472B6" e="#EC4899" ei={2.4 * buzz} />
+      <pointLight position={[7.5, 8.6, -5]} intensity={26 * buzz} distance={24} decay={2} color="#F9A8D4" />
+      {[-8.5, -6.2].map((x, i) => (
+        <group key={i} position={[x, 0, -6.5]}>
+          <Cyl p={[0, 1.5, 0]} rt={1.05} h={3.0} c="#2F3B2F" seg={16} metal={0.3} rough={0.6} />
+          <Cyl p={[0, 3.1, 0]} rt={1.15} h={0.22} c="#243024" seg={16} />
+        </group>
+      ))}
+      {[[-3, 3.5], [4.5, 5], [0.5, -2]].map(([x, z], i) => (
+        <mesh key={i} position={[x, 0.03, z]} rotation={[-Math.PI / 2, 0, 0]}>
+          <circleGeometry args={[1.7 - i * 0.3, 22]} />
+          <meshStandardMaterial color="#2B3A4A" roughness={0.12} metalness={0.55} />
+        </mesh>
+      ))}
+      <pointLight position={[-4, 9, 7]} intensity={34} distance={36} decay={2} color="#BFD4FF" />
+      {fx?.map((f) => <ScienceFxMesh key={f.id} fx={f} />)}
+    </group>
+  );
+};
+
+/** Town square stage for Founders' Day: platform, podium, projector screen,
+ * bunting, stalls. Actors stand on platform y=1.2 (keyframe y offset). */
+export const SquareEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => (
+  <group>
+    <Box p={[0, -0.3, 2]} s={[56, 0.6, 40]} c="#8A9A5B" rough={1} />
+    <Box p={[0, 0.6, -6]} s={[26, 1.2, 10]} c="#7C4A2D" rough={0.85} shadow />
+    <Box p={[0, 1.28, -6]} s={[26.4, 0.18, 10.4]} c="#96613C" rough={0.8} />
+    {/* projector screen */}
+    <Box p={[0, 7.6, -10.6]} s={[13, 7.4, 0.35]} c="#111827" rough={0.6} />
+    <Box p={[0, 7.6, -10.38]} s={[12.2, 6.7, 0.1]} c="#F8FAFC" e="#E2E8F0" ei={0.5} />
+    {/* podium */}
+    <group position={[-4.5, 1.37, -4.5]}>
+      <Box p={[0, 1.5, 0]} s={[1.9, 3.0, 1.4]} c="#5B3A29" rough={0.7} shadow />
+      <Box p={[0, 3.1, 0]} s={[2.2, 0.22, 1.7]} c="#7C4A2D" rough={0.65} />
+      <Cyl p={[0.4, 3.75, 0]} rt={0.05} h={1.1} c="#1F2430" seg={8} />
+      <Ball p={[0.4, 4.35, 0]} rad={0.17} c="#2A2F3D" rough={0.5} />
+    </group>
+    {/* bunting */}
+    {Array.from({ length: 21 }).map((_, i) => {
+      const x = -20 + i * 2;
+      const y = 12.4 - Math.cos((i / 20) * Math.PI * 2) * 0.8;
+      const cols = ['#EF4444', '#F8FAFC', '#38BDF8', '#FACC15'];
+      return <Box key={i} p={[x, y, -2]} s={[0.9, 1.25, 0.08]} c={cols[i % 4]} rough={0.8} />;
+    })}
+    {/* stalls */}
+    {[-15, 15].map((x, i) => (
+      <group key={i} position={[x, 0, -4]}>
+        <Box p={[0, 1.6, 0]} s={[6, 3.2, 3.4]} c="#F5EFE0" rough={0.85} shadow />
+        <Box p={[0, 4.1, 0]} s={[6.8, 0.35, 4.2]} c={i ? '#0F766E' : '#B91C1C'} rough={0.8} />
+        {[-2.6, 2.6].map((px) => (
+          <Cyl key={px} p={[px, 2.0, 1.7]} rt={0.14} h={4.0} c="#7C4A2D" seg={8} />
+        ))}
+      </group>
+    ))}
+    <pointLight position={[0, 14, 10]} intensity={90} distance={60} decay={2} color="#FFE9BC" />
+    {fx?.map((f) => <ScienceFxMesh key={f.id} fx={f} />)}
+  </group>
+);
+
+/** Basketball court: asphalt, hoop, painted lines. */
+export const CourtEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => (
+  <group>
+    <Box p={[0, -0.3, 0]} s={[48, 0.6, 36]} c="#3F4756" rough={0.95} />
+    <mesh position={[0, 0.03, -2]} rotation={[-Math.PI / 2, 0, 0]}>
+      <ringGeometry args={[3.4, 3.75, 36]} />
+      <meshStandardMaterial color="#F8FAFC" roughness={0.8} />
+    </mesh>
+    <Box p={[0, 0.03, -2]} s={[30, 0.04, 0.35]} c="#F8FAFC" rough={0.8} />
+    <group position={[7.5, 0, -7]}>
+      <Cyl p={[0, 5.5, 0]} rt={0.22} h={11} c="#64748B" seg={12} metal={0.5} rough={0.4} />
+      <Box p={[0, 10.6, 0.9]} s={[3.4, 2.3, 0.18]} c="#F8FAFC" rough={0.5} shadow />
+      <Box p={[0, 10.4, 1.02]} s={[1.5, 1.1, 0.06]} c="#F97316" rough={0.5} />
+      <mesh position={[0, 9.35, 1.75]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.62, 0.06, 10, 24]} />
+        <meshStandardMaterial color="#DC2626" roughness={0.4} metalness={0.5} />
+      </mesh>
+    </group>
+    <Box p={[0, 7, -15]} s={[56, 15, 0.6]} c="#274156" rough={1} />
+    <pointLight position={[0, 13, 9]} intensity={80} distance={55} decay={2} color="#FFE9BC" />
+    {fx?.map((f) => <ScienceFxMesh key={f.id} fx={f} />)}
+  </group>
+);

@@ -28,6 +28,10 @@ export type LocationId =
   | 'archive' // filing-cabinet room, flash-cut
   | 'stage' // mic on stage, flash-cut
   | 'party' // LED string + filming phones, flash-cut
+  | 'cafeteria'
+  | 'alley'
+  | 'square' // town square stage (Founders' Day)
+  | 'court' // basketball court
   // interiors
   | 'classroom'
   | 'hallway'
@@ -177,6 +181,10 @@ export const LOCATION_INFO: Record<LocationId, LocationInfo> = {
     camera: { pos: [-0.4, 4.15, 9.2], target: [0.2, 2.7, -1], fov: 44 },
     notes: 'Closed room: floor y=0, back wall z=-5.5 with mullioned window hole x[0.4,4] y[2.2,6], side walls x=±7.5, beamed ceiling y=7.4. Flash directional outside window casts window-shaped pool. Reveal still only.',
   },
+  cafeteria: { exterior: false, label: 'Cafeteria', camera: { pos: [0, 5, 17], target: [0, 3.2, -2], fov: 44 }, notes: 'Long tables + benches.' },
+  alley: { exterior: true, label: 'Alley (night)', camera: { pos: [0, 4.5, 15], target: [0, 3.4, -2], fov: 44 }, notes: 'Brick walls, neon sign, bins, puddles.' },
+  square: { exterior: true, label: 'Town square stage', camera: { pos: [0, 5.5, 19], target: [0, 4, -5], fov: 46 }, notes: 'Platform top y=1.37, podium left, projector screen back.' },
+  court: { exterior: true, label: 'Basketball court', camera: { pos: [0, 5, 17], target: [0, 3.4, -2], fov: 44 }, notes: 'Hoop back-right.' },
   bedroom: {
     exterior: false,
     label: 'Kid bedroom',
