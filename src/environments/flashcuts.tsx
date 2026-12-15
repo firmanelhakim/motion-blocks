@@ -29,14 +29,14 @@ export const ArchiveEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => {
         </group>
       ))}
       {/* flashlight beam sweeping from lower-left */}
-      <group position={[-7.5, 1.2, 6]} rotation={[0.12, sweep, 0]}>
+      <group position={[-6.1, 1.6, 6]} rotation={[0.12, sweep, 0]}>
         <mesh position={[0, 0.9, -7]} rotation={[Math.PI / 2 + 0.1, 0, 0]}>
           <coneGeometry args={[3.1, 15, 24, 1, true]} />
           <meshBasicMaterial color="#DCE9F5" transparent opacity={0.035} depthWrite={false} side={2} />
         </mesh>
         <Ball p={[0, 0, 0]} rad={0.32} c="#FFF3C4" e="#FDE68A" ei={3} />
       </group>
-      <pointLight position={[-7.5, 1.4, 6]} intensity={60} distance={34} decay={2} color="#FFE9B8" />
+      <pointLight position={[-6.1, 1.8, 6]} intensity={60} distance={34} decay={2} color="#FFE9B8" />
       {fx?.map((f) => <ScienceFxMesh key={f.id} fx={f} />)}
     </group>
   );
@@ -85,11 +85,11 @@ export const PartyEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => {
         return <Ball key={i} p={[x, y, -9]} rad={0.24} c={col} e={col} ei={2.2 * on} />;
       })}
       {/* phones filming: three glowing screens at the edges, hands implied off-frame */}
-      {[[-6.4, 3.3, 1.2, 0.35], [6.6, 3.6, 1.0, -0.35], [-7.8, 2.5, -0.5, 0.5]].map(([x, y, z, ry], i) => (
+      {[[-6.6, 2.9, 1.2, 0.35], [6.8, 3.2, 1.0, -0.35]].map(([x, y, z, ry], i) => (
         <group key={i} position={[x, y, z]} rotation={[0, ry, 0]}>
-          <Box p={[0, 0, 0]} s={[1.15, 2.2, 0.14]} c="#0A0A0F" rough={0.4} />
-          <Box p={[0, 0, 0.09]} s={[0.98, 2.0, 0.04]} c="#E8F2FF" e="#CFE4FF" ei={1.5} />
-          <Ball p={[0.32, 0.82, 0.13]} rad={0.09} c="#EF4444" e="#EF4444" ei={2.5} />
+          <Box p={[0, 0, 0]} s={[0.85, 1.65, 0.14]} c="#0A0A0F" rough={0.4} />
+          <Box p={[0, 0, 0.09]} s={[0.7, 1.45, 0.04]} c="#AFC9E4" e="#8FB4D9" ei={0.65} />
+          <Ball p={[0.24, 0.6, 0.13]} rad={0.07} c="#EF4444" e="#EF4444" ei={2.5} />
         </group>
       ))}
       <pointLight position={[0, 7, 7]} intensity={30} distance={36} decay={2} color="#BFD4FF" />

@@ -130,21 +130,21 @@ export const CURRENT_STORY: MotionBlocksStory = {
   },
   scenes: [{
     id: 's1-0',
-    location: 'space',
+    location: 'treehouse',
     isNight: true,
-    skyColor: '#000000',
-    storm: false,
+    skyColor: '#04070F',
+    storm: true,
     minimal: true,
     startFrame: 0,
     endFrame: 36,
     cameraShots: [{
       startFrame: 0,
       endFrame: 36,
-      fromPos: [0, 3.5, 14],
-      toPos: [0, 3.5, 13.8],
-      fromTarget: [0, 3.2, -4],
-      toTarget: [0, 3.2, -4],
-      fov: 46,
+      fromPos: [-10, 2.4, 25],
+      toPos: [-9.8, 2.35, 24.6],
+      fromTarget: [0, 2.0, -2],
+      toTarget: [0, 2.0, -2],
+      fov: 48,
     }],
     characters: {
       lily: [{
@@ -200,19 +200,6 @@ export const CURRENT_STORY: MotionBlocksStory = {
         expression: 'deadpan',
       }],
     },
-    fx: [{
-      id: 'rain',
-      shape: 'rain',
-      scale: 2.2,
-      color: '#9FC2E8',
-      keyframes: [{
-        frame: 0,
-        position: [0, 2, -4],
-      }, {
-        frame: 36,
-        position: [0, 2, -4],
-      }],
-    }],
   }, {
     id: 's1-1',
     location: 'treehouse',
@@ -420,14 +407,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
         expression: 'shocked',
         prop: 'letter',
       }, {
-        frame: 326,
+        frame: 316,
         position: [-1.8, 0.0, 0.7],
         rotationY: 0.12,
         anim: 'hold',
         expression: 'shocked',
         prop: 'letter',
       }, {
-        frame: 342,
+        frame: 330,
         position: [-1.8, 0.0, 0.7],
         rotationY: 0.12,
         anim: 'idle',
@@ -705,14 +692,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
     fx: [{
       id: 'phone',
       shape: 'blank-phone',
-      scale: 0.22,
+      scale: 0.18,
       color: '#111827',
       keyframes: [{
         frame: 396,
-        position: [2.25, 2.45, 1.8],
+        position: [2.05, 2.3, 1.9],
       }, {
         frame: 414,
-        position: [2.25, 2.45, 1.8],
+        position: [2.05, 2.3, 1.9],
       }],
     }],
   }, {
