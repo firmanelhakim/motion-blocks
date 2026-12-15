@@ -76,6 +76,13 @@ export function evaluateCharacterKeyframes(keyframes: CharacterKeyframe[], frame
         prop: k0.prop,
         chatBubble: k0.chatBubble,
         bubbleAnchor: k0.bubbleAnchor,
+        propText: k0.propText,
+        propScale: THREE.MathUtils.lerp(k0.propScale ?? 1, k1.propScale ?? 1, t),
+        propOffset: [
+          THREE.MathUtils.lerp(k0.propOffset?.[0] ?? 0, k1.propOffset?.[0] ?? 0, t),
+          THREE.MathUtils.lerp(k0.propOffset?.[1] ?? 0, k1.propOffset?.[1] ?? 0, t),
+          THREE.MathUtils.lerp(k0.propOffset?.[2] ?? 0, k1.propOffset?.[2] ?? 0, t),
+        ],
       };
     }
   }

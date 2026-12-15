@@ -284,11 +284,12 @@ export const ShortsHUD: React.FC<{
 
   // Clamp the caption font so over-wide chunks fit the band (see above).
   const captionMaxWidth = width - CAPTION_SIDE_MARGIN * 2;
+  const widthScale = width / 1080;
   const captionFontSizePx = React.useMemo(
     () =>
       currentCaption
-        ? captionFontSize(currentCaption.text, captionMaxWidth)
-        : CAPTION_BASE_FONT_SIZE,
+        ? captionFontSize(currentCaption.text, captionMaxWidth / widthScale) * widthScale
+        : CAPTION_BASE_FONT_SIZE * widthScale,
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [currentCaption ? currentCaption.text : '', captionMaxWidth]
   );
@@ -441,7 +442,42 @@ export const ShortsHUD: React.FC<{
           </div>
         </div>
       ))}
-      {currentCaption && (
+      {currentCaption && (currentCaption.kind === 'title' || currentCaption.kind === 'slam') && (
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: currentCaption.kind === 'title' ? height * 0.42 : height * 0.78,
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            transform:
+              currentCaption.kind === 'slam'
+                ? `scale(${scale}) translate(${Math.sin(frame * 2.1) * widthScale * 3}px, ${Math.cos(frame * 1.7) * widthScale * 2}px)`
+                : `scale(${scale})`,
+          }}
+        >
+          <div
+            style={{
+              color: '#FFFFFF',
+              fontSize: (currentCaption.kind === 'title' ? 84 : 52) * widthScale,
+              whiteSpace: 'nowrap',
+              fontWeight: 900,
+              textAlign: 'center',
+              lineHeight: 1.1,
+              letterSpacing: currentCaption.kind === 'title' ? `${10 * widthScale}px` : `${2 * widthScale}px`,
+              WebkitTextStroke: `${Math.round(6 * widthScale)}px #000000`,
+              paintOrder: 'stroke fill',
+              textShadow: `0 ${10 * widthScale}px ${34 * widthScale}px rgba(0, 0, 0, 0.9)`,
+              padding: '8px 16px',
+            }}
+          >
+            {currentCaption.text}
+          </div>
+        </div>
+      )}
+      {currentCaption && !currentCaption.kind && (
         <div
           style={{
             position: 'absolute',
@@ -462,7 +498,7 @@ export const ShortsHUD: React.FC<{
               textAlign: 'center',
               lineHeight: 1.15,
               letterSpacing: '-1.5px',
-              WebkitTextStroke: '15px #000000',
+              WebkitTextStroke: `${Math.round(15 * widthScale)}px #000000`,
               paintOrder: 'stroke fill',
               textShadow: '0 8px 24px rgba(0, 0, 0, 0.85)',
               padding: '8px 16px',

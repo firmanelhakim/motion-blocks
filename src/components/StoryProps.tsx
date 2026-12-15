@@ -35,7 +35,14 @@ const Limb: React.FC<{ from: V3; to: V3; r1: number; r2: number; color: string; 
   );
 };
 
-function letterTexture(): THREE.CanvasTexture {
+export interface LetterText {
+  header?: string;
+  lines?: string[];
+  name?: string[];
+  handwritten?: boolean;
+}
+
+function letterTexture(text: LetterText = {}): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = 1024;
   c.height = 1420;
@@ -59,7 +66,7 @@ function letterTexture(): THREE.CanvasTexture {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#8A6D3B';
   ctx.font = '600 44px "Courier New", "Liberation Mono", monospace';
-  ctx.fillText('W I L L O W   C R E E K', 512, 150);
+  if (text.header) ctx.fillText(text.header.split('').join(' '), 512, 150);
   ctx.strokeStyle = 'rgba(138,109,59,0.55)';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -68,13 +75,16 @@ function letterTexture(): THREE.CanvasTexture {
   ctx.stroke();
   // The typed message — typewriter font, as scripted.
   ctx.fillStyle = '#26221C';
-  ctx.font = '700 74px "Courier New", "Liberation Mono", monospace';
-  ctx.fillText('The one who will', 512, 520);
-  ctx.fillText('betray you:', 512, 625);
-  ctx.font = '900 138px "Courier New", "Liberation Mono", monospace';
+  const bodyFont = text.handwritten
+    ? 'italic 700 78px "Comic Sans MS", "Segoe Print", cursive'
+    : '700 74px "Courier New", "Liberation Mono", monospace';
+  ctx.font = bodyFont;
+  (text.lines ?? []).forEach((ln, i) => ctx.fillText(ln, 512, 520 + i * 105));
+  ctx.font = text.handwritten
+    ? 'italic 900 128px "Comic Sans MS", "Segoe Print", cursive'
+    : '900 138px "Courier New", "Liberation Mono", monospace';
   ctx.fillStyle = '#171410';
-  ctx.fillText('MAYA', 512, 830);
-  ctx.fillText('REYES', 512, 985);
+  (text.name ?? []).forEach((ln, i) => ctx.fillText(ln, 512, 830 + i * 155));
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
@@ -112,8 +122,9 @@ export const LetterProp: React.FC<{
   scale?: number;
   /** When set, skin-tone fingers wrap the paper edges (held letter). */
   gripColor?: string;
-}> = ({ position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, gripColor }) => {
-  const tex = useMemo(letterTexture, []);
+  text?: LetterText;
+}> = ({ position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, gripColor, text }) => {
+  const tex = useMemo(() => letterTexture(text), [text?.header, text?.lines?.join('|'), text?.name?.join('|'), text?.handwritten]);
   const sealHalfGeo = useMemo(sealHalfGeometry, []);
   return (
     <group position={position} rotation={rotation} scale={scale}>
@@ -142,6 +153,12 @@ export const LetterProp: React.FC<{
       {gripColor &&
         [-1, 1].map((sd) => (
           <group key={sd}>
+            {/* wrist bridge: palm up-back to the real sleeve end, so
+                sleeve -> wrist -> palm -> fingers is continuous */}
+            <mesh position={[sd * 0.9, -0.1, -0.12]} rotation={[0.35, 0, sd * -0.15]} castShadow>
+              <boxGeometry args={[0.34, 0.62, 0.36]} />
+              <meshStandardMaterial color={gripColor} roughness={0.5} emissive={gripColor} emissiveIntensity={0.16} />
+            </mesh>
             {/* palm block behind the edge, mostly hidden by the paper */}
             <mesh position={[sd * 0.86, -0.32, -0.05]} castShadow>
               <boxGeometry args={[0.24, 0.72, 0.16]} />
@@ -167,7 +184,7 @@ export const LetterProp: React.FC<{
       {/* Cracked red wax seal: two extruded half-discs with a jagged crack
           edge, split apart with a visible gap — reads as cracked wax, not
           a blob, at phone size. */}
-      <group position={[0, -0.78, 0.045]} scale={1.38}>
+      <group position={[0, -0.66, 0.045]} scale={1.02}>
         <mesh geometry={sealHalfGeo} position={[-0.075, 0.035, 0]} rotation={[0, 0, 0.16]} castShadow>
           <meshStandardMaterial color="#E8262F" roughness={0.32} emissive="#8F1218" emissiveIntensity={0.35} />
         </mesh>
@@ -525,3 +542,80 @@ export const CakeProp: React.FC<{
     </group>
   );
 };
+
+/** Phone held in one hand: body, lit screen, palm behind, fingers wrapping
+ * both edges, thumb on the front. Origin at phone centre, screen facing +Z.
+ * The wrist/forearm is the character's real arm (anim 'holdPhone'). */
+export const PhoneProp: React.FC<{
+  position?: V3;
+  rotation?: V3;
+  scale?: number;
+  gripColor?: string;
+  screenColor?: string;
+  recording?: boolean;
+}> = ({ position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, gripColor, screenColor = '#B9D2EC', recording = false }) => (
+  <group position={position} rotation={rotation} scale={scale}>
+    <mesh castShadow>
+      <boxGeometry args={[0.62, 1.18, 0.09]} />
+      <meshStandardMaterial color="#0A0A0F" roughness={0.35} metalness={0.3} />
+    </mesh>
+    <mesh position={[0, 0, 0.055]}>
+      <boxGeometry args={[0.52, 1.04, 0.02]} />
+      <meshStandardMaterial color={screenColor} emissive={screenColor} emissiveIntensity={0.75} roughness={0.4} />
+    </mesh>
+    {recording && (
+      <mesh position={[0.17, 0.42, 0.075]}>
+        <sphereGeometry args={[0.055, 10, 8]} />
+        <meshStandardMaterial color="#EF4444" emissive="#EF4444" emissiveIntensity={2.5} />
+      </mesh>
+    )}
+    {gripColor && (
+      <group>
+        {/* palm flat behind the phone, in contact with its back */}
+        <mesh position={[0.02, -0.18, -0.13]} castShadow>
+          <boxGeometry args={[0.58, 0.78, 0.16]} />
+          <meshStandardMaterial color={gripColor} roughness={0.5} emissive={gripColor} emissiveIntensity={0.14} />
+        </mesh>
+        {/* fingers wrapping the left edge onto the front */}
+        {[-0.02, -0.22, -0.42].map((fy, fi) => (
+          <mesh key={fi} position={[-0.3, fy, 0.02]} rotation={[0, 0, Math.PI / 2 - 0.15]} castShadow>
+            <capsuleGeometry args={[0.065, 0.16, 4, 10]} />
+            <meshStandardMaterial color={gripColor} roughness={0.5} emissive={gripColor} emissiveIntensity={0.14} />
+          </mesh>
+        ))}
+        {/* thumb up the right front edge */}
+        <mesh position={[0.3, -0.12, 0.05]} rotation={[0, 0, 0.25]} castShadow>
+          <capsuleGeometry args={[0.065, 0.3, 4, 10]} />
+          <meshStandardMaterial color={gripColor} roughness={0.5} emissive={gripColor} emissiveIntensity={0.14} />
+        </mesh>
+      </group>
+    )}
+  </group>
+);
+
+/** Crumpled letter: faceted paper ball with a red seal fragment, gripped
+ * between two palms. Origin at ball centre. */
+export const CrumpledLetter: React.FC<{
+  position?: V3;
+  rotation?: V3;
+  scale?: number;
+  gripColor?: string;
+}> = ({ position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, gripColor }) => (
+  <group position={position} rotation={rotation} scale={scale}>
+    <mesh castShadow>
+      <icosahedronGeometry args={[0.34, 1]} />
+      <meshStandardMaterial color="#F3E8CC" roughness={0.95} flatShading emissive="#F3E8CC" emissiveIntensity={0.12} />
+    </mesh>
+    <mesh position={[0.14, 0.16, 0.24]} rotation={[0.6, 0.4, 0.3]} castShadow>
+      <icosahedronGeometry args={[0.15, 0]} />
+      <meshStandardMaterial color="#E8262F" roughness={0.4} flatShading emissive="#8F1218" emissiveIntensity={0.3} />
+    </mesh>
+    {gripColor &&
+      [-1, 1].map((sd) => (
+        <mesh key={sd} position={[sd * 0.36, -0.05, -0.02]} rotation={[0, 0, sd * 0.3]} castShadow>
+          <boxGeometry args={[0.22, 0.62, 0.5]} />
+          <meshStandardMaterial color={gripColor} roughness={0.5} emissive={gripColor} emissiveIntensity={0.14} />
+        </mesh>
+      ))}
+  </group>
+);

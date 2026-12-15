@@ -33,7 +33,9 @@ export type AnimationMode =
   | 'celebrate'
   | 'fly'
   | 'hold' // both arms forward, holding a letter/cake
-  | 'holdCake'; // arms forward/down/in, hands under a cake plate
+  | 'holdCake' // arms forward/down/in, hands under a cake plate
+  | 'holdPhone' // right arm forward, phone in hand
+  | 'crumple'; // both arms pull in/down, crushing a letter to the pocket
 
 import type { HouseVariantId, LocationId } from '../environments/locations';
 export type { HouseVariantId, LocationId };
@@ -68,7 +70,9 @@ export type PropId =
   | 'mouth_tape'
   | 'letter' // opened letter, held two-handed
   | 'cake' // lit birthday cake, held two-handed
-  | 'cakeReveal'; // cake with oversized grip
+  | 'cakeReveal' // cake with oversized grip
+  | 'phone' // phone held in right hand (fingers wrap it)
+  | 'letterBall'; // crumpled letter ball
 
 export interface CharacterKeyframe {
   frame: number;
@@ -86,6 +90,12 @@ export interface CharacterKeyframe {
    *  whenever the spot itself is on screen, even though the speaker is not
    *  rendered. The tail points down at the anchor. */
   bubbleAnchor?: [number, number, number];
+  /** Letter prop text (prop 'letter'): header / typed lines / big name lines. */
+  propText?: { header?: string; lines?: string[]; name?: string[]; handwritten?: boolean };
+  /** Held-prop scale, interpolated between keyframes (crumple shrink). */
+  propScale?: number;
+  /** Held-prop offset from its mount, interpolated (crumple to pocket). */
+  propOffset?: [number, number, number];
 }
 
 export interface CameraShot {
@@ -116,6 +126,9 @@ export interface CaptionCue {
   speakerColor?: string;
   text: string;
   sfxBadge?: string;
+  /** 'caption' (default subtitle) | 'title' (large centred title card) |
+   * 'slam' (large shaking on-screen text, script hook). */
+  kind?: 'caption' | 'title' | 'slam';
 }
 
 export interface FxKeyframe {
@@ -156,6 +169,8 @@ export interface ScienceFx {
   opacity?: number;
   /** Fixed rotation [rx, ry, rz] in radians (box and ring; e.g. radial star streaks, rainbow arch upright). */
   rotation?: [number, number, number];
+  /** Letter fx text (shape 'letter'). */
+  text?: { header?: string; lines?: string[]; name?: string[]; handwritten?: boolean };
   keyframes: FxKeyframe[];
 }
 

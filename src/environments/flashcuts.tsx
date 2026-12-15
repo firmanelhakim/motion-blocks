@@ -84,14 +84,44 @@ export const PartyEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => {
         const on = 0.75 + Math.sin(t * 6 + i * 1.3) * 0.25;
         return <Ball key={i} p={[x, y, -9]} rad={0.24} c={col} e={col} ei={2.2 * on} />;
       })}
-      {/* phones filming: three glowing screens at the edges, hands implied off-frame */}
-      {[[-6.6, 2.9, 1.2, 0.35], [6.8, 3.2, 1.0, -0.35]].map(([x, y, z, ry], i) => (
-        <group key={i} position={[x, y, z]} rotation={[0, ry, 0]}>
-          <Box p={[0, 0, 0]} s={[0.85, 1.65, 0.14]} c="#0A0A0F" rough={0.4} />
-          <Box p={[0, 0, 0.09]} s={[0.7, 1.45, 0.04]} c="#AFC9E4" e="#8FB4D9" ei={0.65} />
-          <Ball p={[0.24, 0.6, 0.13]} rad={0.07} c="#EF4444" e="#EF4444" ei={2.5} />
-        </group>
-      ))}
+      {/* phones filming at the edges, each HELD: palm behind the phone,
+          fingers wrapping the inner edge, forearm running down-out of
+          frame toward the unseen holder. Nothing floats. */}
+      {[[-6.6, 2.9, 1.2, 0.35], [6.8, 3.2, 1.0, -0.35]].map(([x, y, z, ry], i) => {
+        const sd = x < 0 ? -1 : 1;
+        const skin = i === 0 ? '#E8B48C' : '#C68863';
+        const sleeve = i === 0 ? '#334155' : '#7C2D12';
+        return (
+          <group key={i} position={[x, y, z]} rotation={[0, ry, 0]}>
+            <Box p={[0, 0, 0]} s={[0.85, 1.65, 0.14]} c="#0A0A0F" rough={0.4} />
+            <Box p={[0, 0, 0.09]} s={[0.7, 1.45, 0.04]} c="#AFC9E4" e="#8FB4D9" ei={0.65} />
+            <Ball p={[0.24, 0.6, 0.13]} rad={0.07} c="#EF4444" e="#EF4444" ei={2.5} />
+            {/* palm flat against the phone back */}
+            <Box p={[sd * 0.08, -0.35, -0.16]} s={[0.72, 1.0, 0.2]} c={skin} rough={0.55} />
+            {/* fingers wrapping the inner edge onto the front */}
+            {[-0.05, -0.35, -0.65].map((fy, fi) => (
+              <mesh key={fi} position={[-sd * 0.42, fy, 0.03]} rotation={[0, 0, Math.PI / 2 - sd * 0.15]} castShadow>
+                <capsuleGeometry args={[0.085, 0.22, 4, 10]} />
+                <meshStandardMaterial color={skin} roughness={0.55} />
+              </mesh>
+            ))}
+            {/* thumb up the outer front edge */}
+            <mesh position={[sd * 0.42, -0.25, 0.05]} rotation={[0, 0, sd * 0.2]} castShadow>
+              <capsuleGeometry args={[0.085, 0.4, 4, 10]} />
+              <meshStandardMaterial color={skin} roughness={0.55} />
+            </mesh>
+            {/* wrist + forearm sleeve down and out of frame */}
+            <mesh position={[sd * 0.55, -1.35, -0.3]} rotation={[0.15, 0, sd * 0.5]} castShadow>
+              <cylinderGeometry args={[0.34, 0.42, 2.6, 12]} />
+              <meshStandardMaterial color={sleeve} roughness={0.7} />
+            </mesh>
+            <mesh position={[sd * 0.18, -0.85, -0.2]} rotation={[0.1, 0, sd * 0.35]} castShadow>
+              <cylinderGeometry args={[0.26, 0.3, 0.7, 12]} />
+              <meshStandardMaterial color={skin} roughness={0.55} />
+            </mesh>
+          </group>
+        );
+      })}
       <pointLight position={[0, 7, 7]} intensity={30} distance={36} decay={2} color="#BFD4FF" />
       {fx?.map((f) => <ScienceFxMesh key={f.id} fx={f} />)}
     </group>

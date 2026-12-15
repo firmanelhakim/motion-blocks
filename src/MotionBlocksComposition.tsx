@@ -51,6 +51,8 @@ const STORY_ANIM_TO_CLIP: Record<AnimationMode, ClipName> = {
   fly: 'fly',
   hold: 'idle',
   holdCake: 'idle',
+  holdPhone: 'idle',
+  crumple: 'idle',
 };
 
 /** Clips that play once from their beginning instead of looping on global time. */
@@ -302,6 +304,9 @@ export const MotionBlocksComposition: React.FC<{
                 anim={state.anim}
                 expression={state.expression}
                 prop={state.prop}
+                propText={state.propText}
+                propScale={state.propScale}
+                propOffset={state.propOffset}
               />
             );
         })}

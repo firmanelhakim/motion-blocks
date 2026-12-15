@@ -15,7 +15,7 @@ import {
 } from '../characters/look';
 import { createJeansTexture, createSleeveTexture, createTopTexture, shade, sleeveColorFor } from '../characters/clothing';
 import { FacialHairMesh, HeadAccessory } from '../characters/Accessories';
-import { CakeProp, LetterProp } from './StoryProps';
+import { CakeProp, CrumpledLetter, LetterProp, LetterText, PhoneProp } from './StoryProps';
 
 interface R6CharacterProps {
   /** Full look from the character constructor (see src/characters/look.ts). */
@@ -28,6 +28,9 @@ interface R6CharacterProps {
   anim?: AnimationMode;
   expression: ExpressionId;
   prop?: PropId;
+  propText?: LetterText;
+  propScale?: number;
+  propOffset?: [number, number, number];
   /** A V3 Pose from the kit clip library (clipPose / timelinePose). When
    *  given, it drives every body joint and `anim` is ignored — this is how
    *  the R6 presets use the kit's 43 clips. Face stays on the R6
@@ -574,6 +577,9 @@ export const R6Character: React.FC<R6CharacterProps> = ({
   anim = 'idle',
   expression,
   prop = 'none',
+  propText,
+  propScale = 1,
+  propOffset = [0, 0, 0],
   pose,
 }) => {
   const frame = useCurrentFrame();
@@ -788,10 +794,10 @@ export const R6Character: React.FC<R6CharacterProps> = ({
     // (story pilot). Tiny tremble so a held letter reads alive.
     const tremble = Math.sin(t * 13.0) * 0.012;
     torsoOffsetY = 3.0 + Math.sin(t * 2.5) * 0.02;
-    rShoulderX = -1.08 + tremble;
-    lShoulderX = -1.08 - tremble;
-    rShoulderZ = 0.48;
-    lShoulderZ = -0.48;
+    rShoulderX = -0.98 + tremble;
+    lShoulderX = -0.98 - tremble;
+    rShoulderZ = 0.34;
+    lShoulderZ = -0.34;
     neckRotX = 0.06;
   } else if (anim === 'holdCake') {
     // Cake OFFERED toward camera (reveal iteration 9): both arms
@@ -806,6 +812,24 @@ export const R6Character: React.FC<R6CharacterProps> = ({
     lShoulderZ = -0.14;
     neckRotX = 0.03;
     neckRotY = -0.08;
+  } else if (anim === 'holdPhone') {
+    // Right arm forward/up holding a phone; left arm relaxed.
+    torsoOffsetY = 3.0 + Math.sin(t * 2.5) * 0.02;
+    rShoulderX = -1.15;
+    rShoulderZ = 0.18;
+    lShoulderX = Math.sin(t * 1.8) * 0.05;
+    lShoulderZ = 0.08;
+    neckRotX = 0.1;
+  } else if (anim === 'crumple') {
+    // Both arms pull in and down toward the hoodie pocket, squeezing.
+    const squeeze = Math.sin(Math.min(1, t) * Math.PI) * 0.06;
+    torsoOffsetY = 3.0;
+    torsoRotX = 0.08;
+    rShoulderX = -0.72 - squeeze;
+    lShoulderX = -0.72 - squeeze;
+    rShoulderZ = 0.34;
+    lShoulderZ = -0.34;
+    neckRotX = 0.14;
   } else if (anim === 'celebrate' || anim === 'dance') {
     const beat = t * 8.0;
     const sway = Math.sin(beat);
@@ -869,7 +893,28 @@ export const R6Character: React.FC<R6CharacterProps> = ({
             front where the 'hold' anim puts the hands (y~2.75, z~1.35 in
             actor space; torso group origin is y=3.0). */}
         {prop === 'letter' && (
-          <LetterProp position={[0, -0.18, 1.28]} rotation={[0.16, 0, -0.03]} gripColor={skin} />
+          <LetterProp
+            position={[propOffset[0], -0.18 + propOffset[1], 1.28 + propOffset[2]]}
+            rotation={[0.16, 0, -0.03]}
+            scale={propScale}
+            gripColor={skin}
+            text={propText}
+          />
+        )}
+        {prop === 'letterBall' && (
+          <CrumpledLetter
+            position={[propOffset[0], -0.55 + propOffset[1], 1.05 + propOffset[2]]}
+            scale={propScale}
+            gripColor={skin}
+          />
+        )}
+        {prop === 'phone' && (
+          <PhoneProp
+            position={[-0.85 + propOffset[0], -0.05 + propOffset[1], 1.35 + propOffset[2]]}
+            rotation={[-0.12, 0.15, 0.05]}
+            scale={propScale}
+            gripColor={skin}
+          />
         )}
         {prop === 'cake' && <CakeProp position={[0, -0.82, 1.42]} scale={0.74} gripColor={skin} sleeveColor={sleeveColor} />}
         {prop === 'cakeReveal' && (

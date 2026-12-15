@@ -91,7 +91,7 @@ export const ScienceFxMesh: React.FC<{ fx: ScienceFx }> = ({ fx }) => {
     return <Rainfall t={t} duration={3} position={p} rotation={rotation} scale={scale} />;
   }
   if (fx.shape === 'letter') {
-    return <LetterProp position={p} rotation={rotation} scale={scale} />;
+    return <LetterProp position={p} rotation={rotation} scale={scale} text={fx.text} />;
   }
   if (fx.shape === 'cake') {
     return <CakeProp position={p} rotation={rotation} scale={scale} />;
