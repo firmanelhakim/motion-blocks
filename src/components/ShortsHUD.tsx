@@ -356,7 +356,9 @@ export const ShortsHUD: React.FC<{
       // Clamp so the bubble stays on screen. The tail is offset to keep
       // pointing at the speaker's head even when the bubble is pulled inward.
       const x = Math.max(MAX_BUBBLE_WIDTH / 2 + 12, Math.min(width - MAX_BUBBLE_WIDTH / 2 - 12, pt.x));
-      const estLines = Math.max(1, Math.ceil(state.chatBubble.length / 26));
+      // ~15 chars/line at the rendered bubble width/font (26 underestimated
+      // and let tall bubbles clip off the top, e.g. a 68-char line = 5 lines).
+      const estLines = Math.max(1, Math.ceil(state.chatBubble.length / 15));
       const estH = (estLines * 56 + 44) * (Math.min(width, height) / 1080) * 1.15;
       const y = Math.max(estH + 28, MIN_BUBBLE_TOP * (Math.min(width, height) / 1080), pt.y);
       const tailOffsetX = Math.max(
