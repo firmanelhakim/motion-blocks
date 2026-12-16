@@ -109,9 +109,9 @@ export const CURRENT_STORY: MotionBlocksStory = {
     },
     {
       "id": "s7-1",
-      "location": "studio",
+      "location": "bedroom",
       "isNight": true,
-      "skyColor": "#05070C",
+      "skyColor": "#0B1120",
       "storm": false,
       "minimal": false,
       "startFrame": 240,
@@ -148,27 +148,30 @@ export const CURRENT_STORY: MotionBlocksStory = {
           {
             "frame": 240,
             "position": [
+              -2.6,
               0.0,
-              -80.0,
-              0.0
+              0.5
             ],
-            "rotationY": 0,
-            "anim": "idle",
-            "expression": "deadpan"
+            "rotationY": 0.35,
+            "anim": "holdPhone",
+            "expression": "sad",
+            "prop": "phone"
           },
           {
             "frame": 600,
             "position": [
+              -2.6,
               0.0,
-              -80.0,
-              0.0
+              0.5
             ],
-            "rotationY": 0,
-            "anim": "idle",
-            "expression": "deadpan"
+            "rotationY": 0.35,
+            "anim": "holdPhone",
+            "expression": "sad",
+            "prop": "phone"
           }
         ]
       },
+      "variant": "yellow",
       "fx": [
         {
           "id": "shot",
@@ -186,7 +189,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             {
               "frame": 240,
               "position": [
-                0,
+                1.6,
                 3.1,
                 0
               ]
@@ -194,7 +197,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             {
               "frame": 600,
               "position": [
-                0,
+                1.6,
                 3.1,
                 0
               ]

@@ -1086,16 +1086,27 @@ export const HairSystem: React.FC<{
     ]);
     return (
       <group>
-        <SculptedCrown material={hairMat} backLength={0.8} volume={1.04} />
+        <SculptedCrown material={hairMat} backLength={0.85} volume={1.1} />
         {fringe.map((pts, i) => (
-          <TaperedLock key={`f${i}`} pts={pts} width={0.2} depth={0.09} material={hairMat} />
+          <TaperedLock key={`f${i}`} pts={pts} width={0.26} depth={0.1} material={hairMat} />
         ))}
         {curtain.map((pts, i) => (
-          <TaperedLock key={`c${i}`} pts={pts} width={0.27} depth={0.13} material={hairMat} />
+          <TaperedLock key={`c${i}`} pts={pts} width={0.38} depth={0.16} material={hairMat} />
         ))}
         {back.map((pts, i) => (
           <TaperedLock key={`b${i}`} pts={pts} width={0.3} depth={0.14} material={hairMat} />
         ))}
+        {/* solid blunt side + back panels: one straight bob silhouette */}
+        {[-1, 1].map((sd) => (
+          <mesh key={`panel${sd}`} position={[sd * 0.64, -0.02, -0.08]} castShadow>
+            <boxGeometry args={[0.48, 1.18, 1.02]} />
+            <primitive object={hairMat} attach="material" />
+          </mesh>
+        ))}
+        <mesh position={[0, -0.02, -0.66]} castShadow>
+          <boxGeometry args={[1.5, 1.18, 0.34]} />
+          <primitive object={hairMat} attach="material" />
+        </mesh>
       </group>
     );
   }

@@ -89,3 +89,18 @@ export function evaluateCharacterKeyframes(keyframes: CharacterKeyframe[], frame
 
   return last;
 }
+
+/** Cumulative ground distance travelled up to `frame` (linear keyframes).
+ * Drives walk/sprint leg phase so feet match ground speed (no skating). */
+export function distanceTravelled(keyframes: CharacterKeyframe[], frame: number): number {
+  let d = 0;
+  for (let i = 0; i < keyframes.length - 1; i++) {
+    const k0 = keyframes[i]; const k1 = keyframes[i + 1];
+    if (k0.position[1] <= -50 || k1.position[1] <= -50) continue;
+    const seg = Math.hypot(k1.position[0] - k0.position[0], k1.position[2] - k0.position[2]);
+    if (frame >= k1.frame) { d += seg; continue; }
+    if (frame > k0.frame) d += seg * ((frame - k0.frame) / Math.max(1, k1.frame - k0.frame));
+    break;
+  }
+  return d;
+}

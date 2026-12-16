@@ -36,6 +36,10 @@ interface R6CharacterProps {
    *  the R6 presets use the kit's 43 clips. Face stays on the R6
    *  expression system (`expression` prop). (2026-11-21) */
   pose?: Pose;
+  /** Cumulative ground distance + current ground speed: walk/sprint/skate
+   * phase is driven by distance so feet never skate over the ground. */
+  locoDistance?: number;
+  locoSpeed?: number;
 }
 
 interface FaceExtras {
@@ -581,6 +585,8 @@ export const R6Character: React.FC<R6CharacterProps> = ({
   propScale = 1,
   propOffset = [0, 0, 0],
   pose,
+  locoDistance = 0,
+  locoSpeed = 0,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -725,27 +731,31 @@ export const R6Character: React.FC<R6CharacterProps> = ({
     lShoulderZ = 0.15;
     neckRotX = 0.1 + snore * 0.08;
   } else if (anim === 'walk') {
-    const speed = 7.5;
-    const swing = Math.sin(t * speed);
-    torsoOffsetY = 3.0 + Math.abs(Math.cos(t * speed)) * 0.09;
-    rShoulderX = swing * 0.8;
-    lShoulderX = -swing * 0.8;
-    rHipX = -swing * 0.8;
-    lHipX = swing * 0.8;
+    // Phase from ground distance: foot travel per half-cycle equals
+    // root travel, so stance feet stay planted (no skating).
+    const amp = Math.min(0.8, Math.max(0.18, locoSpeed * 0.32));
+    const phase = (Math.PI * locoDistance) / (3 * Math.sin(amp));
+    const swing = Math.sin(phase);
+    torsoOffsetY = 3.0 + Math.abs(Math.cos(phase)) * 0.07;
+    rShoulderX = swing * amp;
+    lShoulderX = -swing * amp;
+    rHipX = -swing * amp;
+    lHipX = swing * amp;
     torsoRotY = swing * 0.08;
   } else if (anim === 'sprint') {
-    const speed = 15.0;
-    const swing = Math.sin(t * speed);
-    torsoOffsetY = 3.0 + Math.abs(Math.cos(t * speed)) * 0.22;
+    const amp = Math.min(1.25, Math.max(0.45, locoSpeed * 0.34));
+    const phase = (Math.PI * locoDistance) / (3 * Math.sin(amp));
+    const swing = Math.sin(phase);
+    torsoOffsetY = 3.0 + Math.abs(Math.cos(phase)) * 0.16;
     torsoRotX = 0.28;
     rShoulderX = swing * 1.55;
     lShoulderX = -swing * 1.55;
     rShoulderZ = -0.15;
     lShoulderZ = 0.15;
-    rHipX = -swing * 1.4;
-    lHipX = swing * 1.4;
+    rHipX = -swing * amp;
+    lHipX = swing * amp;
     neckRotX = -0.2;
-    neckRotY = Math.sin(t * 10) * 0.15;
+    neckRotY = Math.sin(phase) * 0.1;
   } else if (anim === 'jump') {
     rShoulderX = -2.85;
     lShoulderX = -2.85;
@@ -760,11 +770,13 @@ export const R6Character: React.FC<R6CharacterProps> = ({
     // hip pivot at 0.5) and both hips swing forward -1.5 (legs horizontal,
     // forward = negative hip X, same sign as the walk swing). Arms rest
     // slightly forward toward the knees. Static pose (ignores t).
-    torsoOffsetY = 3.0 - 1.5;
-    rHipX = -1.5;
-    lHipX = -1.5;
-    rShoulderX = -0.45;
-    lShoulderX = -0.45;
+    torsoOffsetY = 1.85;
+    rHipX = -1.12;
+    lHipX = -1.12;
+    rHipZ = 0.3;
+    lHipZ = -0.3;
+    rShoulderX = -0.35;
+    lShoulderX = -0.35;
     neckRotX = -0.05;
   } else if (anim === 'wave') {
     rShoulderX = -2.75;
@@ -831,14 +843,18 @@ export const R6Character: React.FC<R6CharacterProps> = ({
     lShoulderZ = -0.34;
     neckRotX = 0.14;
   } else if (anim === 'skate') {
-    torsoOffsetY = 3.12 + Math.sin(t * 3.0) * 0.04;
-    torsoRotY = 0.35;
+    // Feet planted along the board; back foot pushes in a
+    // distance-driven cycle, then returns to the board.
+    const push = Math.max(0, Math.sin(locoDistance * 1.15));
+    torsoOffsetY = 3.02 + Math.sin(locoDistance * 2.3) * 0.03;
+    torsoRotY = 0.3;
+    torsoRotX = 0.12;
     rShoulderZ = -0.85;
     lShoulderZ = 0.85;
     rShoulderX = -0.25;
     lShoulderX = -0.25;
-    rHipX = -0.18; lHipX = 0.18;
-    rHipZ = 0.12; lHipZ = 0.12;
+    rHipX = -0.42; lHipX = 0.42 + push * 0.55;
+    rHipZ = 0.05; lHipZ = -0.05 - push * 0.18;
     neckRotY = -0.3;
   } else if (anim === 'hug') {
     torsoOffsetY = 3.0;
@@ -888,6 +904,22 @@ export const R6Character: React.FC<R6CharacterProps> = ({
               </mesh>
             );
           })}
+        </group>
+      )}
+
+      {/* Seat bench for the sit pose: hips rest on it, legs hang. */}
+      {anim === 'sit' && (
+        <group>
+          <RoundedBox args={[2.4, 0.28, 1.5]} radius={0.06} smoothness={3}
+            position={[0, 0.72, -0.35]} castShadow receiveShadow>
+            <meshStandardMaterial color="#8A5A3B" roughness={0.8} />
+          </RoundedBox>
+          {[-0.95, 0.95].map((lx) => (
+            <mesh key={lx} position={[lx, 0.3, -0.35]} castShadow receiveShadow>
+              <boxGeometry args={[0.28, 0.6, 1.3]} />
+              <meshStandardMaterial color="#6B4226" roughness={0.85} />
+            </mesh>
+          ))}
         </group>
       )}
 
@@ -968,7 +1000,7 @@ export const R6Character: React.FC<R6CharacterProps> = ({
         )}
 
         {prop === 'skateboard' && (
-          <SkateboardProp position={[0, -2.8, 0.1]} rotation={[0, 0.35, 0]} scale={1.25} />
+          <SkateboardProp position={[0, -2.82, 0.05]} rotation={[0, Math.PI / 2, 0]} scale={1.35} />
         )}
         {/* Backpack prop on back of torso */}
         {prop === 'backpack' && (

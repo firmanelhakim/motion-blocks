@@ -20,7 +20,7 @@ import { EeveeLook } from './components/EeveeLook';
 import { LOOK_EEVEE, EEVEE_LOOK, eeveeSkyColor } from './look';
 import { CURRENT_STORY } from './story/currentStory';
 import { CharacterLook, lookForActor, kitForActor, kitScaleForActor } from './characters/look';
-import { evaluateCharacterKeyframes, animStartFrame } from './story/keyframes';
+import { evaluateCharacterKeyframes, animStartFrame, distanceTravelled } from './story/keyframes';
 import { CameraState, cameraStateForFrame } from './story/camera';
 import { LOCATION_INFO } from './environments/locations';
 
@@ -309,6 +309,8 @@ export const MotionBlocksComposition: React.FC<{
                 propText={state.propText}
                 propScale={state.propScale}
                 propOffset={state.propOffset}
+                locoDistance={distanceTravelled(keyframes, frame)}
+                locoSpeed={(distanceTravelled(keyframes, frame) - distanceTravelled(keyframes, Math.max(0, frame - 1))) * story.fps}
               />
             );
         })}

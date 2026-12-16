@@ -29,14 +29,30 @@ export const ArchiveEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => {
         </group>
       ))}
       {/* flashlight beam sweeping from lower-left */}
-      <group position={[-6.1, 1.6, 6]} rotation={[0.12, sweep, 0]}>
+      <group position={[-6.1, 2.7, 6]} rotation={[0.12, sweep, 0]}>
         <mesh position={[0, 0.9, -7]} rotation={[Math.PI / 2 + 0.1, 0, 0]}>
           <coneGeometry args={[3.1, 15, 24, 1, true]} />
           <meshBasicMaterial color="#DCE9F5" transparent opacity={0.035} depthWrite={false} side={2} />
         </mesh>
-        <Ball p={[0, 0, 0]} rad={0.32} c="#FFF3C4" e="#FDE68A" ei={3} />
+        {/* torch body + lens + hand gripping it + forearm out of frame */}
+        <mesh position={[0, 0.05, 0.55]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+          <cylinderGeometry args={[0.2, 0.24, 1.15, 14]} />
+          <meshStandardMaterial color="#1F2430" roughness={0.4} metalness={0.5} />
+        </mesh>
+        <mesh position={[0, 0.05, -0.05]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.3, 0.24, 0.22, 14]} />
+          <meshStandardMaterial color="#FFF3C4" emissive="#FDE68A" emissiveIntensity={2.2} roughness={0.3} />
+        </mesh>
+        <mesh position={[0, -0.18, 0.62]} castShadow>
+          <boxGeometry args={[0.52, 0.42, 0.62]} />
+          <meshStandardMaterial color="#E8B48C" roughness={0.55} />
+        </mesh>
+        <mesh position={[-0.55, -1.15, 0.95]} rotation={[0.35, 0, 0.45]} castShadow>
+          <cylinderGeometry args={[0.34, 0.42, 2.6, 12]} />
+          <meshStandardMaterial color="#E8A812" roughness={0.7} />
+        </mesh>
       </group>
-      <pointLight position={[-6.1, 1.8, 6]} intensity={60} distance={34} decay={2} color="#FFE9B8" />
+      <pointLight position={[-6.1, 2.9, 6]} intensity={60} distance={34} decay={2} color="#FFE9B8" />
       {fx?.map((f) => <ScienceFxMesh key={f.id} fx={f} />)}
     </group>
   );
@@ -131,12 +147,12 @@ export const PartyEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => {
 /** Cafeteria: long tables, benches, serving counter, banner wall. */
 export const CafeteriaEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => (
   <group>
-    <Box p={[0, -0.3, 0]} s={[48, 0.6, 34]} c="#CBD5E1" rough={0.9} />
-    <Box p={[0, 7, -13]} s={[48, 15, 0.6]} c="#E2E8F0" rough={0.95} />
+    <Box p={[0, -0.3, 0]} s={[48, 0.6, 34]} c="#8FA3B8" rough={0.9} />
+    <Box p={[0, 7, -13]} s={[48, 15, 0.6]} c="#A9BFD4" rough={0.95} />
     <Box p={[0, 10.6, -12.6]} s={[20, 2.2, 0.2]} c="#F59E0B" e="#F59E0B" ei={0.25} />
     {[-9, 0, 9].map((x) => (
       <group key={x} position={[x, 0, -3]}>
-        <Box p={[0, 2.2, 0]} s={[7, 0.3, 2.6]} c="#F8FAFC" rough={0.5} shadow />
+        <Box p={[0, 2.2, 0]} s={[7, 0.3, 2.6]} c="#D7E3EE" rough={0.5} shadow />
         <Box p={[0, 1.0, 0]} s={[6.4, 2.0, 0.5]} c="#94A3B8" rough={0.6} />
         <Box p={[0, 1.15, 2.1]} s={[7, 0.25, 1.0]} c="#64748B" rough={0.6} shadow />
         <Box p={[0, 1.15, -2.1]} s={[7, 0.25, 1.0]} c="#64748B" rough={0.6} shadow />
@@ -145,7 +161,7 @@ export const CafeteriaEnvironment: React.FC<{ fx?: ScienceFx[] }> = ({ fx }) => 
         ))}
       </group>
     ))}
-    <pointLight position={[0, 11, 6]} intensity={70} distance={44} decay={2} color="#FFF3D6" />
+    <pointLight position={[0, 11, 6]} intensity={34} distance={44} decay={2} color="#FFF3D6" />
     {fx?.map((f) => <ScienceFxMesh key={f.id} fx={f} />)}
   </group>
 );

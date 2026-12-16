@@ -4,7 +4,7 @@ import { MotionBlocksStory } from '../types/schema';
 export const CURRENT_STORY: MotionBlocksStory = {
   "title": "IN THIS TOWN Scene 6",
   "fps": 60,
-  "durationInFrames": 1441,
+  "durationInFrames": 1443,
   "width": 3840,
   "height": 2160,
   "cast": {
@@ -115,11 +115,11 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "storm": false,
       "minimal": false,
       "startFrame": 270,
-      "endFrame": 596,
+      "endFrame": 597,
       "cameraShots": [
         {
           "startFrame": 270,
-          "endFrame": 596,
+          "endFrame": 597,
           "fromPos": [
             0,
             4.3,
@@ -158,7 +158,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "snack"
           },
           {
-            "frame": 596,
+            "frame": 597,
             "position": [
               -0.5,
               0.0,
@@ -180,12 +180,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#312E81",
       "storm": false,
       "minimal": false,
-      "startFrame": 596,
-      "endFrame": 961,
+      "startFrame": 597,
+      "endFrame": 963,
       "cameraShots": [
         {
-          "startFrame": 596,
-          "endFrame": 961,
+          "startFrame": 597,
+          "endFrame": 963,
           "fromPos": [
             0,
             3.9,
@@ -212,7 +212,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 596,
+            "frame": 597,
             "position": [
               -0.5,
               0.0,
@@ -224,7 +224,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "snack"
           },
           {
-            "frame": 961,
+            "frame": 963,
             "position": [
               -0.5,
               0.0,
@@ -246,12 +246,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#312E81",
       "storm": false,
       "minimal": false,
-      "startFrame": 961,
-      "endFrame": 1141,
+      "startFrame": 963,
+      "endFrame": 1143,
       "cameraShots": [
         {
-          "startFrame": 961,
-          "endFrame": 1141,
+          "startFrame": 963,
+          "endFrame": 1143,
           "fromPos": [
             0,
             3.9,
@@ -278,7 +278,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 961,
+            "frame": 963,
             "position": [
               -0.5,
               0.0,
@@ -290,7 +290,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "snack"
           },
           {
-            "frame": 1141,
+            "frame": 1143,
             "position": [
               -0.5,
               0.0,
@@ -312,12 +312,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#312E81",
       "storm": false,
       "minimal": false,
-      "startFrame": 1141,
-      "endFrame": 1441,
+      "startFrame": 1143,
+      "endFrame": 1443,
       "cameraShots": [
         {
-          "startFrame": 1141,
-          "endFrame": 1441,
+          "startFrame": 1143,
+          "endFrame": 1443,
           "fromPos": [
             0,
             4.3,
@@ -344,7 +344,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 1141,
+            "frame": 1143,
             "position": [
               -0.5,
               0.0,
@@ -355,7 +355,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 1441,
+            "frame": 1443,
             "position": [
               -6.5,
               0.0,
@@ -385,7 +385,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
           ],
           "keyframes": [
             {
-              "frame": 1141,
+              "frame": 1143,
               "position": [
                 -0.2,
                 0.12,
@@ -393,7 +393,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
               ]
             },
             {
-              "frame": 1441,
+              "frame": 1443,
               "position": [
                 -0.2,
                 0.12,
@@ -408,12 +408,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
   "captions": [
     {
       "startFrame": 288,
-      "endFrame": 577,
+      "endFrame": 579,
       "text": "Maybe I was wrong. Maybe this one time..."
     },
     {
-      "startFrame": 616,
-      "endFrame": 952,
+      "startFrame": 618,
+      "endFrame": 954,
       "text": "I can't tell Lily. If she finds out what I did, she'll never forgive me. Ever."
     }
   ]

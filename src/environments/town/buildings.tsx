@@ -102,7 +102,7 @@ export const House: React.FC<{ variant: HouseVariant; night?: boolean; yard?: nu
         <>
           <Prism p={[0, H + 0.3, 0]} width={HOUSE_W} depth={HOUSE_D} height={3.6} c={st.wall} map={wallMap} />
           <GableRoof p={[0, H + 0.3, 0]} width={HOUSE_W} depth={HOUSE_D} height={3.6} color={st.roof} />
-          <Box p={[3.2, H + 3.6, -1.2]} s={[1.3, 3.2, 1.3]} map={brickTex('#9A3412', '#D6D3D1', 1, 2)} shadow />
+          <Box p={[3.2, H + 2.7, -1.2]} s={[1.3, 3.4, 1.3]} map={brickTex('#9A3412', '#D6D3D1', 1, 2)} shadow />
         </>
       ) : (
         <>

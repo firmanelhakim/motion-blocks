@@ -4,7 +4,7 @@ import { MotionBlocksStory } from '../types/schema';
 export const CURRENT_STORY: MotionBlocksStory = {
   "title": "IN THIS TOWN Scene 8",
   "fps": 60,
-  "durationInFrames": 3763,
+  "durationInFrames": 3573,
   "width": 3840,
   "height": 2160,
   "cast": {
@@ -13,7 +13,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skin": "porcelain",
       "hair": {
         "style": "bob",
-        "color": "#E8E4DA"
+        "color": "#F0D488"
       },
       "top": {
         "style": "sweater",
@@ -342,7 +342,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
               2.2
             ],
             "rotationY": -0.9,
-            "anim": "sprint",
+            "anim": "walk",
             "expression": "panic",
             "prop": "skateboardHeld"
           },
@@ -369,11 +369,11 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "storm": false,
       "minimal": false,
       "startFrame": 270,
-      "endFrame": 652,
+      "endFrame": 600,
       "cameraShots": [
         {
           "startFrame": 270,
-          "endFrame": 652,
+          "endFrame": 600,
           "fromPos": [
             3.4,
             4.2,
@@ -411,7 +411,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "smile"
           },
           {
-            "frame": 652,
+            "frame": 600,
             "position": [
               -7.5,
               0.0,
@@ -436,7 +436,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "basketball"
           },
           {
-            "frame": 652,
+            "frame": 600,
             "position": [
               7.5,
               0.0,
@@ -461,7 +461,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 652,
+            "frame": 600,
             "position": [
               -5.5,
               0.0,
@@ -485,7 +485,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 652,
+            "frame": 600,
             "position": [
               5.5,
               0.0,
@@ -509,7 +509,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "angry"
           },
           {
-            "frame": 652,
+            "frame": 600,
             "position": [
               -1.8,
               0.0,
@@ -535,7 +535,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "Lily! I've been texting you all week, I need to tell you something, it's really important\u2014"
           },
           {
-            "frame": 652,
+            "frame": 600,
             "position": [
               1.8,
               0.0,
@@ -557,12 +557,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#0B1120",
       "storm": false,
       "minimal": false,
-      "startFrame": 652,
-      "endFrame": 884,
+      "startFrame": 600,
+      "endFrame": 744,
       "cameraShots": [
         {
-          "startFrame": 652,
-          "endFrame": 884,
+          "startFrame": 600,
+          "endFrame": 744,
           "fromPos": [
             -3.4,
             4.2,
@@ -589,7 +589,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "ellie": [
           {
-            "frame": 652,
+            "frame": 600,
             "position": [
               -7.5,
               0.0,
@@ -600,7 +600,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "smile"
           },
           {
-            "frame": 884,
+            "frame": 744,
             "position": [
               -7.5,
               0.0,
@@ -613,7 +613,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "jaxon": [
           {
-            "frame": 652,
+            "frame": 600,
             "position": [
               7.5,
               0.0,
@@ -625,7 +625,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "basketball"
           },
           {
-            "frame": 884,
+            "frame": 744,
             "position": [
               7.5,
               0.0,
@@ -639,7 +639,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid1": [
           {
-            "frame": 652,
+            "frame": 600,
             "position": [
               -5.5,
               0.0,
@@ -650,7 +650,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 884,
+            "frame": 744,
             "position": [
               -5.5,
               0.0,
@@ -663,7 +663,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid2": [
           {
-            "frame": 652,
+            "frame": 600,
             "position": [
               5.5,
               0.0,
@@ -674,7 +674,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 884,
+            "frame": 744,
             "position": [
               5.5,
               0.0,
@@ -687,7 +687,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "lily": [
           {
-            "frame": 652,
+            "frame": 600,
             "position": [
               -1.8,
               0.0,
@@ -699,7 +699,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "Oh, now you want to talk?"
           },
           {
-            "frame": 884,
+            "frame": 744,
             "position": [
               -1.8,
               0.0,
@@ -713,7 +713,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "maya": [
           {
-            "frame": 652,
+            "frame": 600,
             "position": [
               1.8,
               0.0,
@@ -725,7 +725,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "skateboardHeld"
           },
           {
-            "frame": 884,
+            "frame": 744,
             "position": [
               1.8,
               0.0,
@@ -746,12 +746,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#0B1120",
       "storm": false,
       "minimal": false,
-      "startFrame": 884,
-      "endFrame": 1171,
+      "startFrame": 744,
+      "endFrame": 1031,
       "cameraShots": [
         {
-          "startFrame": 884,
-          "endFrame": 1171,
+          "startFrame": 744,
+          "endFrame": 1031,
           "fromPos": [
             0,
             4.3,
@@ -778,7 +778,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "ellie": [
           {
-            "frame": 884,
+            "frame": 744,
             "position": [
               -7.5,
               0.0,
@@ -789,7 +789,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "smile"
           },
           {
-            "frame": 1171,
+            "frame": 1031,
             "position": [
               -7.5,
               0.0,
@@ -802,7 +802,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "jaxon": [
           {
-            "frame": 884,
+            "frame": 744,
             "position": [
               7.5,
               0.0,
@@ -814,7 +814,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "basketball"
           },
           {
-            "frame": 1171,
+            "frame": 1031,
             "position": [
               7.5,
               0.0,
@@ -828,7 +828,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid1": [
           {
-            "frame": 884,
+            "frame": 744,
             "position": [
               -5.5,
               0.0,
@@ -839,7 +839,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 1171,
+            "frame": 1031,
             "position": [
               -5.5,
               0.0,
@@ -852,7 +852,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid2": [
           {
-            "frame": 884,
+            "frame": 744,
             "position": [
               5.5,
               0.0,
@@ -863,7 +863,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 1171,
+            "frame": 1031,
             "position": [
               5.5,
               0.0,
@@ -876,7 +876,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "lily": [
           {
-            "frame": 884,
+            "frame": 744,
             "position": [
               -1.8,
               0.0,
@@ -889,7 +889,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "'I only hang with her because I feel bad for her.' That's you, right?"
           },
           {
-            "frame": 1171,
+            "frame": 1031,
             "position": [
               -1.8,
               0.0,
@@ -904,7 +904,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "maya": [
           {
-            "frame": 884,
+            "frame": 744,
             "position": [
               1.8,
               0.0,
@@ -916,7 +916,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "skateboardHeld"
           },
           {
-            "frame": 1171,
+            "frame": 1031,
             "position": [
               1.8,
               0.0,
@@ -937,12 +937,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#0B1120",
       "storm": false,
       "minimal": false,
-      "startFrame": 1171,
-      "endFrame": 1420,
+      "startFrame": 1031,
+      "endFrame": 1243,
       "cameraShots": [
         {
-          "startFrame": 1171,
-          "endFrame": 1420,
+          "startFrame": 1031,
+          "endFrame": 1243,
           "fromPos": [
             3.4,
             4.2,
@@ -969,7 +969,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "ellie": [
           {
-            "frame": 1171,
+            "frame": 1031,
             "position": [
               -7.5,
               0.0,
@@ -980,7 +980,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "smile"
           },
           {
-            "frame": 1420,
+            "frame": 1243,
             "position": [
               -7.5,
               0.0,
@@ -993,7 +993,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "jaxon": [
           {
-            "frame": 1171,
+            "frame": 1031,
             "position": [
               7.5,
               0.0,
@@ -1005,7 +1005,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "basketball"
           },
           {
-            "frame": 1420,
+            "frame": 1243,
             "position": [
               7.5,
               0.0,
@@ -1019,7 +1019,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid1": [
           {
-            "frame": 1171,
+            "frame": 1031,
             "position": [
               -5.5,
               0.0,
@@ -1030,7 +1030,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 1420,
+            "frame": 1243,
             "position": [
               -5.5,
               0.0,
@@ -1043,7 +1043,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid2": [
           {
-            "frame": 1171,
+            "frame": 1031,
             "position": [
               5.5,
               0.0,
@@ -1054,7 +1054,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 1420,
+            "frame": 1243,
             "position": [
               5.5,
               0.0,
@@ -1067,7 +1067,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "lily": [
           {
-            "frame": 1171,
+            "frame": 1031,
             "position": [
               -1.8,
               0.0,
@@ -1078,7 +1078,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "angry"
           },
           {
-            "frame": 1420,
+            "frame": 1243,
             "position": [
               -1.8,
               0.0,
@@ -1091,7 +1091,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "maya": [
           {
-            "frame": 1171,
+            "frame": 1031,
             "position": [
               1.8,
               0.0,
@@ -1104,7 +1104,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "What? I never said that. Lily, I swear\u2014"
           },
           {
-            "frame": 1420,
+            "frame": 1243,
             "position": [
               1.8,
               0.0,
@@ -1126,12 +1126,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#0B1120",
       "storm": false,
       "minimal": false,
-      "startFrame": 1420,
-      "endFrame": 1700,
+      "startFrame": 1243,
+      "endFrame": 1524,
       "cameraShots": [
         {
-          "startFrame": 1420,
-          "endFrame": 1700,
+          "startFrame": 1243,
+          "endFrame": 1524,
           "fromPos": [
             -3.4,
             4.2,
@@ -1158,7 +1158,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "ellie": [
           {
-            "frame": 1420,
+            "frame": 1243,
             "position": [
               -7.5,
               0.0,
@@ -1169,7 +1169,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "smile"
           },
           {
-            "frame": 1700,
+            "frame": 1524,
             "position": [
               -7.5,
               0.0,
@@ -1182,7 +1182,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "jaxon": [
           {
-            "frame": 1420,
+            "frame": 1243,
             "position": [
               7.5,
               0.0,
@@ -1194,7 +1194,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "basketball"
           },
           {
-            "frame": 1700,
+            "frame": 1524,
             "position": [
               7.5,
               0.0,
@@ -1208,7 +1208,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid1": [
           {
-            "frame": 1420,
+            "frame": 1243,
             "position": [
               -5.5,
               0.0,
@@ -1219,7 +1219,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 1700,
+            "frame": 1524,
             "position": [
               -5.5,
               0.0,
@@ -1232,7 +1232,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid2": [
           {
-            "frame": 1420,
+            "frame": 1243,
             "position": [
               5.5,
               0.0,
@@ -1243,7 +1243,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 1700,
+            "frame": 1524,
             "position": [
               5.5,
               0.0,
@@ -1256,7 +1256,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "lily": [
           {
-            "frame": 1420,
+            "frame": 1243,
             "position": [
               -1.8,
               0.0,
@@ -1268,7 +1268,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "You know what? Everyone here should know who you really are."
           },
           {
-            "frame": 1700,
+            "frame": 1524,
             "position": [
               -1.8,
               0.0,
@@ -1282,7 +1282,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "maya": [
           {
-            "frame": 1420,
+            "frame": 1243,
             "position": [
               1.8,
               0.0,
@@ -1294,7 +1294,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "skateboardHeld"
           },
           {
-            "frame": 1700,
+            "frame": 1524,
             "position": [
               1.8,
               0.0,
@@ -1315,12 +1315,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#0B1120",
       "storm": false,
       "minimal": false,
-      "startFrame": 1700,
-      "endFrame": 2257,
+      "startFrame": 1524,
+      "endFrame": 2081,
       "cameraShots": [
         {
-          "startFrame": 1700,
-          "endFrame": 2257,
+          "startFrame": 1524,
+          "endFrame": 2081,
           "fromPos": [
             0,
             3.9,
@@ -1347,7 +1347,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "ellie": [
           {
-            "frame": 1700,
+            "frame": 1524,
             "position": [
               0.0,
               -80.0,
@@ -1358,7 +1358,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 2257,
+            "frame": 2081,
             "position": [
               0.0,
               -80.0,
@@ -1371,7 +1371,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "jaxon": [
           {
-            "frame": 1700,
+            "frame": 1524,
             "position": [
               0.0,
               -80.0,
@@ -1382,7 +1382,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 2257,
+            "frame": 2081,
             "position": [
               0.0,
               -80.0,
@@ -1395,7 +1395,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid1": [
           {
-            "frame": 1700,
+            "frame": 1524,
             "position": [
               0.0,
               -80.0,
@@ -1406,7 +1406,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 2257,
+            "frame": 2081,
             "position": [
               0.0,
               -80.0,
@@ -1419,7 +1419,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid2": [
           {
-            "frame": 1700,
+            "frame": 1524,
             "position": [
               0.0,
               -80.0,
@@ -1430,7 +1430,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 2257,
+            "frame": 2081,
             "position": [
               0.0,
               -80.0,
@@ -1443,7 +1443,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "lily": [
           {
-            "frame": 1700,
+            "frame": 1524,
             "position": [
               -1.8,
               0.0,
@@ -1455,7 +1455,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "Maya still cries every year on her dad's birthday because he forgot hers. Five years in a row. She told me that. Only me."
           },
           {
-            "frame": 2257,
+            "frame": 2081,
             "position": [
               -1.8,
               0.0,
@@ -1469,7 +1469,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "maya": [
           {
-            "frame": 1700,
+            "frame": 1524,
             "position": [
               1.8,
               0.0,
@@ -1481,7 +1481,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "skateboardHeld"
           },
           {
-            "frame": 2257,
+            "frame": 2081,
             "position": [
               1.8,
               0.0,
@@ -1502,12 +1502,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#0B1120",
       "storm": false,
       "minimal": false,
-      "startFrame": 2257,
-      "endFrame": 2497,
+      "startFrame": 2081,
+      "endFrame": 2321,
       "cameraShots": [
         {
-          "startFrame": 2257,
-          "endFrame": 2497,
+          "startFrame": 2081,
+          "endFrame": 2321,
           "fromPos": [
             0,
             4.3,
@@ -1534,7 +1534,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "ellie": [
           {
-            "frame": 2257,
+            "frame": 2081,
             "position": [
               -7.5,
               0.0,
@@ -1545,7 +1545,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "smile"
           },
           {
-            "frame": 2497,
+            "frame": 2321,
             "position": [
               -7.5,
               0.0,
@@ -1558,7 +1558,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "jaxon": [
           {
-            "frame": 2257,
+            "frame": 2081,
             "position": [
               7.5,
               0.0,
@@ -1570,7 +1570,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "basketball"
           },
           {
-            "frame": 2497,
+            "frame": 2321,
             "position": [
               7.5,
               0.0,
@@ -1584,7 +1584,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid1": [
           {
-            "frame": 2257,
+            "frame": 2081,
             "position": [
               -5.5,
               0.0,
@@ -1595,7 +1595,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 2497,
+            "frame": 2321,
             "position": [
               -5.5,
               0.0,
@@ -1608,7 +1608,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid2": [
           {
-            "frame": 2257,
+            "frame": 2081,
             "position": [
               5.5,
               0.0,
@@ -1619,7 +1619,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 2497,
+            "frame": 2321,
             "position": [
               5.5,
               0.0,
@@ -1632,7 +1632,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "lily": [
           {
-            "frame": 2257,
+            "frame": 2081,
             "position": [
               -1.8,
               0.0,
@@ -1643,7 +1643,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 2497,
+            "frame": 2321,
             "position": [
               -1.8,
               0.0,
@@ -1656,7 +1656,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "maya": [
           {
-            "frame": 2257,
+            "frame": 2081,
             "position": [
               1.8,
               0.0,
@@ -1667,7 +1667,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 2497,
+            "frame": 2321,
             "position": [
               1.8,
               0.0,
@@ -1692,7 +1692,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
           ],
           "keyframes": [
             {
-              "frame": 2257,
+              "frame": 2081,
               "position": [
                 2.6,
                 0.3,
@@ -1700,7 +1700,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
               ]
             },
             {
-              "frame": 2497,
+              "frame": 2321,
               "position": [
                 2.6,
                 0.3,
@@ -1718,12 +1718,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#0B1120",
       "storm": false,
       "minimal": false,
-      "startFrame": 2497,
-      "endFrame": 2788,
+      "startFrame": 2321,
+      "endFrame": 2597,
       "cameraShots": [
         {
-          "startFrame": 2497,
-          "endFrame": 2788,
+          "startFrame": 2321,
+          "endFrame": 2597,
           "fromPos": [
             3.4,
             4.2,
@@ -1750,7 +1750,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "ellie": [
           {
-            "frame": 2497,
+            "frame": 2321,
             "position": [
               0.0,
               -80.0,
@@ -1761,7 +1761,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 2788,
+            "frame": 2597,
             "position": [
               0.0,
               -80.0,
@@ -1774,7 +1774,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "jaxon": [
           {
-            "frame": 2497,
+            "frame": 2321,
             "position": [
               0.0,
               -80.0,
@@ -1785,7 +1785,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 2788,
+            "frame": 2597,
             "position": [
               0.0,
               -80.0,
@@ -1798,7 +1798,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid1": [
           {
-            "frame": 2497,
+            "frame": 2321,
             "position": [
               0.0,
               -80.0,
@@ -1809,7 +1809,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 2788,
+            "frame": 2597,
             "position": [
               0.0,
               -80.0,
@@ -1822,7 +1822,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid2": [
           {
-            "frame": 2497,
+            "frame": 2321,
             "position": [
               0.0,
               -80.0,
@@ -1833,7 +1833,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 2788,
+            "frame": 2597,
             "position": [
               0.0,
               -80.0,
@@ -1846,7 +1846,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "lily": [
           {
-            "frame": 2497,
+            "frame": 2321,
             "position": [
               -1.8,
               0.0,
@@ -1857,7 +1857,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 2788,
+            "frame": 2597,
             "position": [
               -1.8,
               0.0,
@@ -1870,7 +1870,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "maya": [
           {
-            "frame": 2497,
+            "frame": 2321,
             "position": [
               1.8,
               0.0,
@@ -1882,7 +1882,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "You read your letter. Didn't you. That's what this is."
           },
           {
-            "frame": 2788,
+            "frame": 2597,
             "position": [
               1.8,
               0.0,
@@ -1903,12 +1903,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#0B1120",
       "storm": false,
       "minimal": false,
-      "startFrame": 2788,
-      "endFrame": 3103,
+      "startFrame": 2597,
+      "endFrame": 2913,
       "cameraShots": [
         {
-          "startFrame": 2788,
-          "endFrame": 3103,
+          "startFrame": 2597,
+          "endFrame": 2913,
           "fromPos": [
             0,
             3.9,
@@ -1935,7 +1935,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "ellie": [
           {
-            "frame": 2788,
+            "frame": 2597,
             "position": [
               0.0,
               -80.0,
@@ -1946,7 +1946,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 3103,
+            "frame": 2913,
             "position": [
               0.0,
               -80.0,
@@ -1959,7 +1959,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "jaxon": [
           {
-            "frame": 2788,
+            "frame": 2597,
             "position": [
               0.0,
               -80.0,
@@ -1970,7 +1970,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 3103,
+            "frame": 2913,
             "position": [
               0.0,
               -80.0,
@@ -1983,7 +1983,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid1": [
           {
-            "frame": 2788,
+            "frame": 2597,
             "position": [
               0.0,
               -80.0,
@@ -1994,7 +1994,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 3103,
+            "frame": 2913,
             "position": [
               0.0,
               -80.0,
@@ -2007,7 +2007,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid2": [
           {
-            "frame": 2788,
+            "frame": 2597,
             "position": [
               0.0,
               -80.0,
@@ -2018,7 +2018,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 3103,
+            "frame": 2913,
             "position": [
               0.0,
               -80.0,
@@ -2031,7 +2031,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "lily": [
           {
-            "frame": 2788,
+            "frame": 2597,
             "position": [
               -1.8,
               0.0,
@@ -2042,7 +2042,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 3103,
+            "frame": 2913,
             "position": [
               -1.8,
               0.0,
@@ -2055,7 +2055,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "maya": [
           {
-            "frame": 2788,
+            "frame": 2597,
             "position": [
               1.8,
               0.0,
@@ -2067,7 +2067,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "You didn't even ask me. Twelve years, and you didn't even ask."
           },
           {
-            "frame": 3103,
+            "frame": 2913,
             "position": [
               1.8,
               0.0,
@@ -2088,12 +2088,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#0B1120",
       "storm": false,
       "minimal": false,
-      "startFrame": 3103,
-      "endFrame": 3463,
+      "startFrame": 2913,
+      "endFrame": 3273,
       "cameraShots": [
         {
-          "startFrame": 3103,
-          "endFrame": 3463,
+          "startFrame": 2913,
+          "endFrame": 3273,
           "fromPos": [
             0,
             5.2,
@@ -2120,7 +2120,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "ellie": [
           {
-            "frame": 3103,
+            "frame": 2913,
             "position": [
               -7.5,
               0.0,
@@ -2131,7 +2131,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "smile"
           },
           {
-            "frame": 3463,
+            "frame": 3273,
             "position": [
               -7.5,
               0.0,
@@ -2144,7 +2144,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "jaxon": [
           {
-            "frame": 3103,
+            "frame": 2913,
             "position": [
               7.5,
               0.0,
@@ -2156,7 +2156,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "basketball"
           },
           {
-            "frame": 3463,
+            "frame": 3273,
             "position": [
               7.5,
               0.0,
@@ -2170,7 +2170,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid1": [
           {
-            "frame": 3103,
+            "frame": 2913,
             "position": [
               -5.5,
               0.0,
@@ -2181,7 +2181,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 3463,
+            "frame": 3273,
             "position": [
               -5.5,
               0.0,
@@ -2194,7 +2194,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid2": [
           {
-            "frame": 3103,
+            "frame": 2913,
             "position": [
               5.5,
               0.0,
@@ -2205,7 +2205,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "grin"
           },
           {
-            "frame": 3463,
+            "frame": 3273,
             "position": [
               5.5,
               0.0,
@@ -2218,7 +2218,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "lily": [
           {
-            "frame": 3103,
+            "frame": 2913,
             "position": [
               -1.8,
               0.0,
@@ -2229,7 +2229,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 3463,
+            "frame": 3273,
             "position": [
               -1.8,
               0.0,
@@ -2242,7 +2242,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "maya": [
           {
-            "frame": 3103,
+            "frame": 2913,
             "position": [
               1.8,
               0.0,
@@ -2253,7 +2253,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 3463,
+            "frame": 3273,
             "position": [
               9.5,
               0.0,
@@ -2273,12 +2273,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#0B1120",
       "storm": false,
       "minimal": false,
-      "startFrame": 3463,
-      "endFrame": 3763,
+      "startFrame": 3273,
+      "endFrame": 3573,
       "cameraShots": [
         {
-          "startFrame": 3463,
-          "endFrame": 3763,
+          "startFrame": 3273,
+          "endFrame": 3573,
           "fromPos": [
             0,
             3.9,
@@ -2305,7 +2305,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "ellie": [
           {
-            "frame": 3463,
+            "frame": 3273,
             "position": [
               2.5,
               0.0,
@@ -2317,7 +2317,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "phone"
           },
           {
-            "frame": 3763,
+            "frame": 3573,
             "position": [
               2.5,
               0.0,
@@ -2331,7 +2331,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "jaxon": [
           {
-            "frame": 3463,
+            "frame": 3273,
             "position": [
               0.0,
               -80.0,
@@ -2342,7 +2342,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 3763,
+            "frame": 3573,
             "position": [
               0.0,
               -80.0,
@@ -2355,7 +2355,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid1": [
           {
-            "frame": 3463,
+            "frame": 3273,
             "position": [
               0.0,
               -80.0,
@@ -2366,7 +2366,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 3763,
+            "frame": 3573,
             "position": [
               0.0,
               -80.0,
@@ -2379,7 +2379,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "kid2": [
           {
-            "frame": 3463,
+            "frame": 3273,
             "position": [
               0.0,
               -80.0,
@@ -2390,7 +2390,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 3763,
+            "frame": 3573,
             "position": [
               0.0,
               -80.0,
@@ -2403,7 +2403,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "lily": [
           {
-            "frame": 3463,
+            "frame": 3273,
             "position": [
               -2.5,
               0.0,
@@ -2414,7 +2414,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 3763,
+            "frame": 3573,
             "position": [
               -2.5,
               0.0,
@@ -2427,7 +2427,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "maya": [
           {
-            "frame": 3463,
+            "frame": 3273,
             "position": [
               0.0,
               -80.0,
@@ -2438,7 +2438,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "deadpan"
           },
           {
-            "frame": 3763,
+            "frame": 3573,
             "position": [
               0.0,
               -80.0,
@@ -2454,8 +2454,8 @@ export const CURRENT_STORY: MotionBlocksStory = {
   ],
   "captions": [
     {
-      "startFrame": 3469,
-      "endFrame": 3757,
+      "startFrame": 3279,
+      "endFrame": 3567,
       "text": "Phase 2 complete.",
       "kind": "caption"
     }

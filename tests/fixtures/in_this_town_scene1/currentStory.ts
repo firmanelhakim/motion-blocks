@@ -70,7 +70,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       skin: 'porcelain',
       hair: {
         style: 'bob',
-        color: '#E8E4DA',
+        color: '#F0D488',
       },
       top: {
         style: 'sweater',

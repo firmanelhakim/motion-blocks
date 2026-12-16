@@ -4,7 +4,7 @@ import { MotionBlocksStory } from '../types/schema';
 export const CURRENT_STORY: MotionBlocksStory = {
   "title": "IN THIS TOWN Scene 12",
   "fps": 60,
-  "durationInFrames": 6107,
+  "durationInFrames": 5994,
   "width": 3840,
   "height": 2160,
   "cast": {
@@ -374,11 +374,11 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "storm": true,
       "minimal": false,
       "startFrame": 824,
-      "endFrame": 1297,
+      "endFrame": 1279,
       "cameraShots": [
         {
           "startFrame": 824,
-          "endFrame": 1297,
+          "endFrame": 1279,
           "fromPos": [
             3.4,
             4.2,
@@ -416,7 +416,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 1297,
+            "frame": 1279,
             "position": [
               -1.8,
               0.0,
@@ -441,7 +441,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "When I was thirteen, my letter said 'Danny.' My little brother. I believed it. I stopped talking to him."
           },
           {
-            "frame": 1297,
+            "frame": 1279,
             "position": [
               2.2,
               0.0,
@@ -463,12 +463,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#14100C",
       "storm": true,
       "minimal": false,
-      "startFrame": 1297,
-      "endFrame": 2085,
+      "startFrame": 1279,
+      "endFrame": 2068,
       "cameraShots": [
         {
-          "startFrame": 1297,
-          "endFrame": 2085,
+          "startFrame": 1279,
+          "endFrame": 2068,
           "fromPos": [
             0,
             4.3,
@@ -495,7 +495,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 1297,
+            "frame": 1279,
             "position": [
               -1.8,
               0.0,
@@ -506,7 +506,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 2085,
+            "frame": 2068,
             "position": [
               -1.8,
               0.0,
@@ -519,7 +519,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "pops": [
           {
-            "frame": 1297,
+            "frame": 1279,
             "position": [
               2.2,
               0.0,
@@ -531,7 +531,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "Rumors started. Things went missing and got blamed on him. By the time he was seventeen, the whole town believed it. He packed one bag and left. I never saw him again."
           },
           {
-            "frame": 2085,
+            "frame": 2068,
             "position": [
               2.2,
               0.0,
@@ -553,12 +553,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#14100C",
       "storm": true,
       "minimal": false,
-      "startFrame": 2085,
-      "endFrame": 3362,
+      "startFrame": 2068,
+      "endFrame": 3331,
       "cameraShots": [
         {
-          "startFrame": 2085,
-          "endFrame": 3362,
+          "startFrame": 2068,
+          "endFrame": 3331,
           "fromPos": [
             3.4,
             4.2,
@@ -585,7 +585,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 2085,
+            "frame": 2068,
             "position": [
               -1.8,
               0.0,
@@ -596,7 +596,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "shocked"
           },
           {
-            "frame": 3362,
+            "frame": 3331,
             "position": [
               -1.8,
               0.0,
@@ -609,7 +609,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "pops": [
           {
-            "frame": 2085,
+            "frame": 2068,
             "position": [
               2.2,
               0.0,
@@ -621,7 +621,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "Ten years later, Vivian's father offered me this job. And he showed me the archive. It was all fake, Lily. Every letter. I lost my brother... for a piece of paper."
           },
           {
-            "frame": 3362,
+            "frame": 3331,
             "position": [
               2.2,
               0.0,
@@ -643,12 +643,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#14100C",
       "storm": true,
       "minimal": false,
-      "startFrame": 3362,
-      "endFrame": 3509,
+      "startFrame": 3331,
+      "endFrame": 3479,
       "cameraShots": [
         {
-          "startFrame": 3362,
-          "endFrame": 3509,
+          "startFrame": 3331,
+          "endFrame": 3479,
           "fromPos": [
             -3.4,
             4.2,
@@ -675,7 +675,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 3362,
+            "frame": 3331,
             "position": [
               -1.8,
               0.0,
@@ -687,7 +687,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "Then why would you keep doing it?"
           },
           {
-            "frame": 3509,
+            "frame": 3479,
             "position": [
               -1.8,
               0.0,
@@ -701,7 +701,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "pops": [
           {
-            "frame": 3362,
+            "frame": 3331,
             "position": [
               2.2,
               0.0,
@@ -712,7 +712,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 3509,
+            "frame": 3479,
             "position": [
               2.2,
               0.0,
@@ -733,12 +733,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#14100C",
       "storm": true,
       "minimal": false,
-      "startFrame": 3509,
-      "endFrame": 4128,
+      "startFrame": 3479,
+      "endFrame": 4054,
       "cameraShots": [
         {
-          "startFrame": 3509,
-          "endFrame": 4128,
+          "startFrame": 3479,
+          "endFrame": 4054,
           "fromPos": [
             0,
             3.9,
@@ -765,7 +765,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 3509,
+            "frame": 3479,
             "position": [
               -1.8,
               0.0,
@@ -776,7 +776,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 4128,
+            "frame": 4054,
             "position": [
               -1.8,
               0.0,
@@ -789,7 +789,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "pops": [
           {
-            "frame": 3509,
+            "frame": 3479,
             "position": [
               2.2,
               0.0,
@@ -801,7 +801,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "Because if people found out, they'd know I threw Danny away for nothing. And I couldn't... I was a coward for forty-one years."
           },
           {
-            "frame": 4128,
+            "frame": 4054,
             "position": [
               2.2,
               0.0,
@@ -823,12 +823,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#14100C",
       "storm": true,
       "minimal": false,
-      "startFrame": 4128,
-      "endFrame": 4463,
+      "startFrame": 4054,
+      "endFrame": 4372,
       "cameraShots": [
         {
-          "startFrame": 4128,
-          "endFrame": 4463,
+          "startFrame": 4054,
+          "endFrame": 4372,
           "fromPos": [
             0,
             4.3,
@@ -855,7 +855,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 4128,
+            "frame": 4054,
             "position": [
               -1.8,
               0.0,
@@ -866,7 +866,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 4463,
+            "frame": 4372,
             "position": [
               -1.8,
               0.0,
@@ -879,7 +879,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "pops": [
           {
-            "frame": 4128,
+            "frame": 4054,
             "position": [
               2.2,
               0.0,
@@ -891,7 +891,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "And then they gave me your name. And I told myself you were strong enough."
           },
           {
-            "frame": 4463,
+            "frame": 4372,
             "position": [
               2.2,
               0.0,
@@ -913,12 +913,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#14100C",
       "storm": true,
       "minimal": false,
-      "startFrame": 4463,
-      "endFrame": 4651,
+      "startFrame": 4372,
+      "endFrame": 4561,
       "cameraShots": [
         {
-          "startFrame": 4463,
-          "endFrame": 4651,
+          "startFrame": 4372,
+          "endFrame": 4561,
           "fromPos": [
             -3.4,
             4.2,
@@ -945,7 +945,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 4463,
+            "frame": 4372,
             "position": [
               -1.8,
               0.0,
@@ -957,7 +957,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "I wasn't, Pops. I wasn't."
           },
           {
-            "frame": 4651,
+            "frame": 4561,
             "position": [
               -1.8,
               0.0,
@@ -971,7 +971,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "pops": [
           {
-            "frame": 4463,
+            "frame": 4372,
             "position": [
               2.2,
               0.0,
@@ -982,7 +982,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 4651,
+            "frame": 4561,
             "position": [
               2.2,
               0.0,
@@ -1003,12 +1003,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#14100C",
       "storm": true,
       "minimal": false,
-      "startFrame": 4651,
-      "endFrame": 4921,
+      "startFrame": 4561,
+      "endFrame": 4831,
       "cameraShots": [
         {
-          "startFrame": 4651,
-          "endFrame": 4921,
+          "startFrame": 4561,
+          "endFrame": 4831,
           "fromPos": [
             0,
             4.3,
@@ -1035,7 +1035,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 4651,
+            "frame": 4561,
             "position": [
               -1.8,
               0.0,
@@ -1047,7 +1047,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "prop": "pen"
           },
           {
-            "frame": 4921,
+            "frame": 4831,
             "position": [
               -1.8,
               0.0,
@@ -1061,7 +1061,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "pops": [
           {
-            "frame": 4651,
+            "frame": 4561,
             "position": [
               2.2,
               0.0,
@@ -1072,7 +1072,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 4921,
+            "frame": 4831,
             "position": [
               2.2,
               0.0,
@@ -1093,12 +1093,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#14100C",
       "storm": true,
       "minimal": false,
-      "startFrame": 4921,
-      "endFrame": 5244,
+      "startFrame": 4831,
+      "endFrame": 5154,
       "cameraShots": [
         {
-          "startFrame": 4921,
-          "endFrame": 5244,
+          "startFrame": 4831,
+          "endFrame": 5154,
           "fromPos": [
             -3.4,
             4.2,
@@ -1125,7 +1125,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 4921,
+            "frame": 4831,
             "position": [
               -1.8,
               0.0,
@@ -1138,7 +1138,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "'Write your own story.' You gave me this. Did you mean it?"
           },
           {
-            "frame": 5244,
+            "frame": 5154,
             "position": [
               -1.8,
               0.0,
@@ -1153,7 +1153,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "pops": [
           {
-            "frame": 4921,
+            "frame": 4831,
             "position": [
               2.2,
               0.0,
@@ -1164,7 +1164,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 5244,
+            "frame": 5154,
             "position": [
               2.2,
               0.0,
@@ -1185,12 +1185,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#14100C",
       "storm": true,
       "minimal": false,
-      "startFrame": 5244,
-      "endFrame": 5484,
+      "startFrame": 5154,
+      "endFrame": 5394,
       "cameraShots": [
         {
-          "startFrame": 5244,
-          "endFrame": 5484,
+          "startFrame": 5154,
+          "endFrame": 5394,
           "fromPos": [
             3.4,
             4.2,
@@ -1217,7 +1217,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 5244,
+            "frame": 5154,
             "position": [
               -1.8,
               0.0,
@@ -1228,7 +1228,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 5484,
+            "frame": 5394,
             "position": [
               -1.8,
               0.0,
@@ -1241,7 +1241,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "pops": [
           {
-            "frame": 5244,
+            "frame": 5154,
             "position": [
               2.2,
               0.0,
@@ -1252,7 +1252,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "sad"
           },
           {
-            "frame": 5484,
+            "frame": 5394,
             "position": [
               2.2,
               0.0,
@@ -1273,12 +1273,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "skyColor": "#14100C",
       "storm": true,
       "minimal": false,
-      "startFrame": 5484,
-      "endFrame": 6107,
+      "startFrame": 5394,
+      "endFrame": 5994,
       "cameraShots": [
         {
-          "startFrame": 5484,
-          "endFrame": 6107,
+          "startFrame": 5394,
+          "endFrame": 5994,
           "fromPos": [
             0,
             4.3,
@@ -1305,7 +1305,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       "characters": {
         "lily": [
           {
-            "frame": 5484,
+            "frame": 5394,
             "position": [
               -1.8,
               0.0,
@@ -1316,7 +1316,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "expression": "shocked"
           },
           {
-            "frame": 6107,
+            "frame": 5994,
             "position": [
               -1.8,
               0.0,
@@ -1329,7 +1329,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         ],
         "pops": [
           {
-            "frame": 5484,
+            "frame": 5394,
             "position": [
               2.2,
               0.0,
@@ -1341,7 +1341,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
             "chatBubble": "The master ledger. Every name, every Fixer, every order Vivian signed. Founders' Day. The whole town will be there."
           },
           {
-            "frame": 6107,
+            "frame": 5994,
             "position": [
               2.2,
               0.0,
