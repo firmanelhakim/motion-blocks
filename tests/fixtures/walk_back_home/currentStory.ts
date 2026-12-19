@@ -6090,10 +6090,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.55, 3.45, 2.5725],
       }, {
         frame: 752,
-        position: [-0.6654, 3.45, 2.6494],
+        position: [2.5, 3.45, 2.7075],
+      }, {
+        frame: 757,
+        position: [2.95, 3.45, 2.7225],
       }, {
         frame: 824,
-        position: [0.75, 3.45, 2.7725],
+        position: [3.3, 3.45, 2.7725],
       }],
       radius: 0.817,
       color: '#FFFFFF',
@@ -6112,10 +6115,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.55, 3.45, 3.0],
       }, {
         frame: 752,
-        position: [-0.6654, 3.45, 3.0769],
+        position: [2.5, 3.45, 3.135],
+      }, {
+        frame: 757,
+        position: [2.95, 3.45, 3.15],
       }, {
         frame: 824,
-        position: [0.75, 3.45, 3.2],
+        position: [3.3, 3.45, 3.2],
       }],
       radius: 0.9025,
       tube: 0.1615,
@@ -6138,10 +6144,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.55, 3.45, 3.285],
       }, {
         frame: 752,
-        position: [-0.6654, 3.45, 3.3619],
+        position: [2.5, 3.45, 3.42],
+      }, {
+        frame: 757,
+        position: [2.95, 3.45, 3.435],
       }, {
         frame: 824,
-        position: [0.75, 3.45, 3.485],
+        position: [3.3, 3.45, 3.485],
       }],
       radius: 0.722,
       tube: 0.0427,
@@ -6162,10 +6171,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.55, 4.666, 3.0],
       }, {
         frame: 752,
-        position: [-0.6654, 4.666, 3.0769],
+        position: [2.5, 4.666, 3.135],
+      }, {
+        frame: 757,
+        position: [2.95, 4.666, 3.15],
       }, {
         frame: 824,
-        position: [0.75, 4.666, 3.2],
+        position: [3.3, 4.666, 3.2],
       }],
       radius: 0.19,
       tube: 0.057,
@@ -6186,10 +6198,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.55, 4.4475, 3.0],
       }, {
         frame: 752,
-        position: [-0.6654, 4.4475, 3.0769],
+        position: [2.5, 4.4475, 3.135],
+      }, {
+        frame: 757,
+        position: [2.95, 4.4475, 3.15],
       }, {
         frame: 824,
-        position: [0.75, 4.4475, 3.2],
+        position: [3.3, 4.4475, 3.2],
       }],
       size: [0.152, 0.285, 0.152],
       color: '#92400E',
@@ -6208,10 +6223,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.55, 4.058, 3.342],
       }, {
         frame: 752,
-        position: [-0.6654, 4.058, 3.4189],
+        position: [2.5, 4.058, 3.477],
+      }, {
+        frame: 757,
+        position: [2.95, 4.058, 3.492],
       }, {
         frame: 824,
-        position: [0.75, 4.058, 3.542],
+        position: [3.3, 4.058, 3.542],
       }],
       size: [0.19, 0.361, 0.095],
       color: '#DC2626',
@@ -6232,10 +6250,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.55, 2.842, 3.342],
       }, {
         frame: 752,
-        position: [-0.6654, 2.842, 3.4189],
+        position: [2.5, 2.842, 3.477],
+      }, {
+        frame: 757,
+        position: [2.95, 2.842, 3.492],
       }, {
         frame: 824,
-        position: [0.75, 2.842, 3.542],
+        position: [3.3, 2.842, 3.542],
       }],
       size: [0.152, 0.285, 0.095],
       color: '#111827',
@@ -6255,10 +6276,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-0.942, 3.45, 3.342],
       }, {
         frame: 752,
-        position: [-0.0574, 3.45, 3.4189],
+        position: [3.108, 3.45, 3.477],
+      }, {
+        frame: 757,
+        position: [3.558, 3.45, 3.492],
       }, {
         frame: 824,
-        position: [1.358, 3.45, 3.542],
+        position: [3.908, 3.45, 3.542],
       }],
       size: [0.285, 0.152, 0.095],
       color: '#111827',
@@ -6278,10 +6302,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-2.158, 3.45, 3.342],
       }, {
         frame: 752,
-        position: [-1.2734, 3.45, 3.4189],
+        position: [1.892, 3.45, 3.477],
+      }, {
+        frame: 757,
+        position: [2.342, 3.45, 3.492],
       }, {
         frame: 824,
-        position: [0.142, 3.45, 3.542],
+        position: [2.692, 3.45, 3.542],
       }],
       size: [0.285, 0.152, 0.095],
       color: '#111827',
@@ -6301,10 +6328,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.1201, 3.8799, 3.342],
       }, {
         frame: 752,
-        position: [-0.2355, 3.8799, 3.4189],
+        position: [2.9299, 3.8799, 3.477],
+      }, {
+        frame: 757,
+        position: [3.3799, 3.8799, 3.492],
       }, {
         frame: 824,
-        position: [1.1799, 3.8799, 3.542],
+        position: [3.7299, 3.8799, 3.542],
       }],
       size: [0.1235, 0.228, 0.095],
       color: '#6B7280',
@@ -6324,10 +6354,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.1201, 3.0201, 3.342],
       }, {
         frame: 752,
-        position: [-0.2355, 3.0201, 3.4189],
+        position: [2.9299, 3.0201, 3.477],
+      }, {
+        frame: 757,
+        position: [3.3799, 3.0201, 3.492],
       }, {
         frame: 824,
-        position: [1.1799, 3.0201, 3.542],
+        position: [3.7299, 3.0201, 3.542],
       }],
       size: [0.1235, 0.228, 0.095],
       color: '#6B7280',
@@ -6347,10 +6380,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.9799, 3.0201, 3.342],
       }, {
         frame: 752,
-        position: [-1.0953, 3.0201, 3.4189],
+        position: [2.0701, 3.0201, 3.477],
+      }, {
+        frame: 757,
+        position: [2.5201, 3.0201, 3.492],
       }, {
         frame: 824,
-        position: [0.3201, 3.0201, 3.542],
+        position: [2.8701, 3.0201, 3.542],
       }],
       size: [0.1235, 0.228, 0.095],
       color: '#6B7280',
@@ -6370,10 +6406,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.9799, 3.8799, 3.342],
       }, {
         frame: 752,
-        position: [-1.0953, 3.8799, 3.4189],
+        position: [2.0701, 3.8799, 3.477],
+      }, {
+        frame: 757,
+        position: [2.5201, 3.8799, 3.492],
       }, {
         frame: 824,
-        position: [0.3201, 3.8799, 3.542],
+        position: [2.8701, 3.8799, 3.542],
       }],
       size: [0.1235, 0.228, 0.095],
       color: '#6B7280',
@@ -6393,10 +6432,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.3342, 3.3763, 3.399],
       }, {
         frame: 752,
-        position: [-0.4429, 3.4999, 3.4759],
+        position: [2.7225, 3.4999, 3.534],
+      }, {
+        frame: 757,
+        position: [3.1741, 3.4922, 3.549],
       }, {
         frame: 824,
-        position: [0.9692, 3.3872, 3.599],
+        position: [3.5192, 3.3872, 3.599],
       }],
       size: [0.209, 0.209, 0.114],
       color: '#DC2626',
@@ -6417,10 +6459,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.1365, 3.3087, 3.399],
       }, {
         frame: 752,
-        position: [-0.239, 3.5457, 3.4759],
+        position: [2.9264, 3.5457, 3.534],
+      }, {
+        frame: 757,
+        position: [3.3795, 3.5308, 3.549],
       }, {
         frame: 824,
-        position: [1.1701, 3.3296, 3.599],
+        position: [3.7201, 3.3296, 3.599],
       }],
       size: [0.1805, 0.1805, 0.114],
       color: '#DC2626',
@@ -6441,10 +6486,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-0.9567, 3.2473, 3.399],
       }, {
         frame: 752,
-        position: [-0.0536, 3.5873, 3.4759],
+        position: [3.1118, 3.5873, 3.534],
+      }, {
+        frame: 757,
+        position: [3.5662, 3.566, 3.549],
       }, {
         frame: 824,
-        position: [1.3527, 3.2772, 3.599],
+        position: [3.9027, 3.2772, 3.599],
       }],
       size: [0.152, 0.152, 0.114],
       color: '#DC2626',
@@ -6465,10 +6513,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-0.7949, 3.192, 3.399],
       }, {
         frame: 752,
-        position: [0.1132, 3.6248, 3.4759],
+        position: [3.2786, 3.6248, 3.534],
+      }, {
+        frame: 757,
+        position: [3.7342, 3.5976, 3.549],
       }, {
         frame: 824,
-        position: [1.5171, 3.2301, 3.599],
+        position: [4.0671, 3.2301, 3.599],
       }],
       radius: 0.1615,
       color: '#EF4444',
@@ -6489,10 +6540,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.7658, 3.5237, 3.399],
       }, {
         frame: 752,
-        position: [-0.8878, 3.4001, 3.4759],
+        position: [2.2775, 3.4001, 3.534],
+      }, {
+        frame: 757,
+        position: [2.7259, 3.4078, 3.549],
       }, {
         frame: 824,
-        position: [0.5308, 3.5128, 3.599],
+        position: [3.0808, 3.5128, 3.599],
       }],
       size: [0.1615, 0.1615, 0.114],
       color: '#111827',
@@ -6511,10 +6565,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.9456, 3.5851, 3.399],
       }, {
         frame: 752,
-        position: [-1.0732, 3.3585, 3.4759],
+        position: [2.0921, 3.3585, 3.534],
+      }, {
+        frame: 757,
+        position: [2.5392, 3.3727, 3.549],
       }, {
         frame: 824,
-        position: [0.3482, 3.5652, 3.599],
+        position: [2.8982, 3.5652, 3.599],
       }],
       size: [0.1615, 0.1615, 0.114],
       color: '#111827',
@@ -6533,10 +6590,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         position: [-1.55, 3.45, 3.437],
       }, {
         frame: 752,
-        position: [-0.6654, 3.45, 3.5139],
+        position: [2.5, 3.45, 3.572],
+      }, {
+        frame: 757,
+        position: [2.95, 3.45, 3.587],
       }, {
         frame: 824,
-        position: [0.75, 3.45, 3.637],
+        position: [3.3, 3.45, 3.637],
       }],
       radius: 0.1425,
       color: '#92400E',
@@ -7071,14 +7131,27 @@ export const CURRENT_STORY: MotionBlocksStory = {
         expression: 'smile',
         chatBubble: 'No expiration date.',
       }, {
+        frame: 699,
+        position: [-2.9, 0.0, 1.8],
+        rotationY: 0.4,
+        anim: 'point',
+        expression: 'laugh',
+        chatBubble: 'No expiration date.',
+      }, {
         frame: 707,
         position: [-2.9, 0.0, 1.8],
-        rotationY: 0.6,
+        rotationY: 1.5708,
+        anim: 'walk',
+        expression: 'laugh',
+      }, {
+        frame: 750,
+        position: [0.72, 0.0, 1.93],
+        rotationY: 1.5708,
         anim: 'walk',
         expression: 'laugh',
       }, {
         frame: 757,
-        position: [-2.2, 0.0, 1.95],
+        position: [1.3, 0.0, 1.95],
         rotationY: 0.7,
         anim: 'point',
         expression: 'laugh',
@@ -7086,10 +7159,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
         bubbleAnchor: [3.9, 3.1, 1.6],
       }, {
         frame: 824,
-        position: [-1.0, 0.0, 2.0],
-        rotationY: 1.5708,
-        anim: 'walk',
+        position: [1.3, 0.0, 1.95],
+        rotationY: 0.7,
+        anim: 'point',
         expression: 'laugh',
+        chatBubble: 'Found!',
+        bubbleAnchor: [3.9, 3.1, 1.6],
       }],
       cat: [{
         frame: 629,
@@ -7098,15 +7173,9 @@ export const CURRENT_STORY: MotionBlocksStory = {
         anim: 'idle',
         expression: 'smile',
       }, {
-        frame: 737,
+        frame: 824,
         position: [4.4, 0.0, -1.4],
         rotationY: -0.9,
-        anim: 'walk',
-        expression: 'smile',
-      }, {
-        frame: 824,
-        position: [3.6, 0.0, 2.9],
-        rotationY: -1.1,
         anim: 'idle',
         expression: 'smile',
       }],
@@ -7739,19 +7808,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'sphere',
       keyframes: [{
         frame: 824,
-        position: [-0.3, 3.45, 1.3225],
+        position: [-2.9, 3.45, 1.3225],
       }, {
         frame: 842,
-        position: [0.7421, 3.45, 1.3225],
+        position: [-1.1, 3.45, 1.3225],
       }, {
         frame: 860,
-        position: [1.7842, 3.45, 1.3225],
+        position: [0.7, 3.45, 1.3225],
       }, {
         frame: 878,
-        position: [2.8263, 3.45, 1.3225],
+        position: [2.5, 3.45, 1.3225],
       }, {
         frame: 900,
-        position: [4.1, 3.45, 1.3225],
+        position: [4.7, 3.45, 1.3225],
       }],
       radius: 0.817,
       color: '#FFFFFF',
@@ -7761,19 +7830,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'ring',
       keyframes: [{
         frame: 824,
-        position: [-0.3, 3.45, 1.75],
+        position: [-2.9, 3.45, 1.75],
       }, {
         frame: 842,
-        position: [0.7421, 3.45, 1.75],
+        position: [-1.1, 3.45, 1.75],
       }, {
         frame: 860,
-        position: [1.7842, 3.45, 1.75],
+        position: [0.7, 3.45, 1.75],
       }, {
         frame: 878,
-        position: [2.8263, 3.45, 1.75],
+        position: [2.5, 3.45, 1.75],
       }, {
         frame: 900,
-        position: [4.1, 3.45, 1.75],
+        position: [4.7, 3.45, 1.75],
       }],
       radius: 0.9025,
       tube: 0.1615,
@@ -7787,19 +7856,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'ring',
       keyframes: [{
         frame: 824,
-        position: [-0.3, 3.45, 2.035],
+        position: [-2.9, 3.45, 2.035],
       }, {
         frame: 842,
-        position: [0.7421, 3.45, 2.035],
+        position: [-1.1, 3.45, 2.035],
       }, {
         frame: 860,
-        position: [1.7842, 3.45, 2.035],
+        position: [0.7, 3.45, 2.035],
       }, {
         frame: 878,
-        position: [2.8263, 3.45, 2.035],
+        position: [2.5, 3.45, 2.035],
       }, {
         frame: 900,
-        position: [4.1, 3.45, 2.035],
+        position: [4.7, 3.45, 2.035],
       }],
       radius: 0.722,
       tube: 0.0427,
@@ -7811,19 +7880,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'ring',
       keyframes: [{
         frame: 824,
-        position: [-0.3, 4.666, 1.75],
+        position: [-2.9, 4.666, 1.75],
       }, {
         frame: 842,
-        position: [0.7421, 4.666, 1.75],
+        position: [-1.1, 4.666, 1.75],
       }, {
         frame: 860,
-        position: [1.7842, 4.666, 1.75],
+        position: [0.7, 4.666, 1.75],
       }, {
         frame: 878,
-        position: [2.8263, 4.666, 1.75],
+        position: [2.5, 4.666, 1.75],
       }, {
         frame: 900,
-        position: [4.1, 4.666, 1.75],
+        position: [4.7, 4.666, 1.75],
       }],
       radius: 0.19,
       tube: 0.057,
@@ -7835,19 +7904,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [-0.3, 4.4475, 1.75],
+        position: [-2.9, 4.4475, 1.75],
       }, {
         frame: 842,
-        position: [0.7421, 4.4475, 1.75],
+        position: [-1.1, 4.4475, 1.75],
       }, {
         frame: 860,
-        position: [1.7842, 4.4475, 1.75],
+        position: [0.7, 4.4475, 1.75],
       }, {
         frame: 878,
-        position: [2.8263, 4.4475, 1.75],
+        position: [2.5, 4.4475, 1.75],
       }, {
         frame: 900,
-        position: [4.1, 4.4475, 1.75],
+        position: [4.7, 4.4475, 1.75],
       }],
       size: [0.152, 0.285, 0.152],
       color: '#92400E',
@@ -7857,19 +7926,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [-0.3, 4.058, 2.092],
+        position: [-2.9, 4.058, 2.092],
       }, {
         frame: 842,
-        position: [0.7421, 4.058, 2.092],
+        position: [-1.1, 4.058, 2.092],
       }, {
         frame: 860,
-        position: [1.7842, 4.058, 2.092],
+        position: [0.7, 4.058, 2.092],
       }, {
         frame: 878,
-        position: [2.8263, 4.058, 2.092],
+        position: [2.5, 4.058, 2.092],
       }, {
         frame: 900,
-        position: [4.1, 4.058, 2.092],
+        position: [4.7, 4.058, 2.092],
       }],
       size: [0.19, 0.361, 0.095],
       color: '#DC2626',
@@ -7881,19 +7950,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [-0.3, 2.842, 2.092],
+        position: [-2.9, 2.842, 2.092],
       }, {
         frame: 842,
-        position: [0.7421, 2.842, 2.092],
+        position: [-1.1, 2.842, 2.092],
       }, {
         frame: 860,
-        position: [1.7842, 2.842, 2.092],
+        position: [0.7, 2.842, 2.092],
       }, {
         frame: 878,
-        position: [2.8263, 2.842, 2.092],
+        position: [2.5, 2.842, 2.092],
       }, {
         frame: 900,
-        position: [4.1, 2.842, 2.092],
+        position: [4.7, 2.842, 2.092],
       }],
       size: [0.152, 0.285, 0.095],
       color: '#111827',
@@ -7904,19 +7973,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [0.308, 3.45, 2.092],
+        position: [-2.292, 3.45, 2.092],
       }, {
         frame: 842,
-        position: [1.3501, 3.45, 2.092],
+        position: [-0.492, 3.45, 2.092],
       }, {
         frame: 860,
-        position: [2.3922, 3.45, 2.092],
+        position: [1.308, 3.45, 2.092],
       }, {
         frame: 878,
-        position: [3.4343, 3.45, 2.092],
+        position: [3.108, 3.45, 2.092],
       }, {
         frame: 900,
-        position: [4.708, 3.45, 2.092],
+        position: [5.308, 3.45, 2.092],
       }],
       size: [0.285, 0.152, 0.095],
       color: '#111827',
@@ -7927,19 +7996,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [-0.908, 3.45, 2.092],
+        position: [-3.508, 3.45, 2.092],
       }, {
         frame: 842,
-        position: [0.1341, 3.45, 2.092],
+        position: [-1.708, 3.45, 2.092],
       }, {
         frame: 860,
-        position: [1.1762, 3.45, 2.092],
+        position: [0.092, 3.45, 2.092],
       }, {
         frame: 878,
-        position: [2.2183, 3.45, 2.092],
+        position: [1.892, 3.45, 2.092],
       }, {
         frame: 900,
-        position: [3.492, 3.45, 2.092],
+        position: [4.092, 3.45, 2.092],
       }],
       size: [0.285, 0.152, 0.095],
       color: '#111827',
@@ -7950,19 +8019,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [0.1299, 3.8799, 2.092],
+        position: [-2.4701, 3.8799, 2.092],
       }, {
         frame: 842,
-        position: [1.172, 3.8799, 2.092],
+        position: [-0.6701, 3.8799, 2.092],
       }, {
         frame: 860,
-        position: [2.2141, 3.8799, 2.092],
+        position: [1.1299, 3.8799, 2.092],
       }, {
         frame: 878,
-        position: [3.2562, 3.8799, 2.092],
+        position: [2.9299, 3.8799, 2.092],
       }, {
         frame: 900,
-        position: [4.5299, 3.8799, 2.092],
+        position: [5.1299, 3.8799, 2.092],
       }],
       size: [0.1235, 0.228, 0.095],
       color: '#6B7280',
@@ -7973,19 +8042,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [0.1299, 3.0201, 2.092],
+        position: [-2.4701, 3.0201, 2.092],
       }, {
         frame: 842,
-        position: [1.172, 3.0201, 2.092],
+        position: [-0.6701, 3.0201, 2.092],
       }, {
         frame: 860,
-        position: [2.2141, 3.0201, 2.092],
+        position: [1.1299, 3.0201, 2.092],
       }, {
         frame: 878,
-        position: [3.2562, 3.0201, 2.092],
+        position: [2.9299, 3.0201, 2.092],
       }, {
         frame: 900,
-        position: [4.5299, 3.0201, 2.092],
+        position: [5.1299, 3.0201, 2.092],
       }],
       size: [0.1235, 0.228, 0.095],
       color: '#6B7280',
@@ -7996,19 +8065,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [-0.7299, 3.0201, 2.092],
+        position: [-3.3299, 3.0201, 2.092],
       }, {
         frame: 842,
-        position: [0.3122, 3.0201, 2.092],
+        position: [-1.5299, 3.0201, 2.092],
       }, {
         frame: 860,
-        position: [1.3543, 3.0201, 2.092],
+        position: [0.2701, 3.0201, 2.092],
       }, {
         frame: 878,
-        position: [2.3964, 3.0201, 2.092],
+        position: [2.0701, 3.0201, 2.092],
       }, {
         frame: 900,
-        position: [3.6701, 3.0201, 2.092],
+        position: [4.2701, 3.0201, 2.092],
       }],
       size: [0.1235, 0.228, 0.095],
       color: '#6B7280',
@@ -8019,19 +8088,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [-0.7299, 3.8799, 2.092],
+        position: [-3.3299, 3.8799, 2.092],
       }, {
         frame: 842,
-        position: [0.3122, 3.8799, 2.092],
+        position: [-1.5299, 3.8799, 2.092],
       }, {
         frame: 860,
-        position: [1.3543, 3.8799, 2.092],
+        position: [0.2701, 3.8799, 2.092],
       }, {
         frame: 878,
-        position: [2.3964, 3.8799, 2.092],
+        position: [2.0701, 3.8799, 2.092],
       }, {
         frame: 900,
-        position: [3.6701, 3.8799, 2.092],
+        position: [4.2701, 3.8799, 2.092],
       }],
       size: [0.1235, 0.228, 0.095],
       color: '#6B7280',
@@ -8042,19 +8111,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [-0.0726, 3.4661, 2.149],
+        position: [-2.6726, 3.4661, 2.149],
       }, {
         frame: 842,
-        position: [0.9562, 3.5284, 2.149],
+        position: [-0.8859, 3.5284, 2.149],
       }, {
         frame: 860,
-        position: [2.0072, 3.4026, 2.149],
+        position: [0.923, 3.4026, 2.149],
       }, {
         frame: 878,
-        position: [3.046, 3.511, 2.149],
+        position: [2.7197, 3.511, 2.149],
       }, {
         frame: 900,
-        position: [4.328, 3.4547, 2.149],
+        position: [4.928, 3.4547, 2.149],
       }],
       size: [0.209, 0.209, 0.114],
       color: '#DC2626',
@@ -8066,19 +8135,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [0.1359, 3.4809, 2.149],
+        position: [-2.4641, 3.4809, 2.149],
       }, {
         frame: 842,
-        position: [1.1525, 3.6002, 2.149],
+        position: [-0.6896, 3.6002, 2.149],
       }, {
         frame: 860,
-        position: [2.2117, 3.3592, 2.149],
+        position: [1.1275, 3.3592, 2.149],
       }, {
         frame: 878,
-        position: [3.2474, 3.5669, 2.149],
+        position: [2.9211, 3.5669, 2.149],
       }, {
         frame: 900,
-        position: [4.5369, 3.4591, 2.149],
+        position: [5.1369, 3.4591, 2.149],
       }],
       size: [0.1805, 0.1805, 0.114],
       color: '#DC2626',
@@ -8090,19 +8159,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [0.3254, 3.4944, 2.149],
+        position: [-2.2746, 3.4944, 2.149],
       }, {
         frame: 842,
-        position: [1.3309, 3.6655, 2.149],
+        position: [-0.5112, 3.6655, 2.149],
       }, {
         frame: 860,
-        position: [2.3975, 3.3198, 2.149],
+        position: [1.3133, 3.3198, 2.149],
       }, {
         frame: 878,
-        position: [3.4305, 3.6177, 2.149],
+        position: [3.1042, 3.6177, 2.149],
       }, {
         frame: 900,
-        position: [4.7269, 3.463, 2.149],
+        position: [5.3269, 3.463, 2.149],
       }],
       size: [0.152, 0.152, 0.114],
       color: '#DC2626',
@@ -8114,19 +8183,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'sphere',
       keyframes: [{
         frame: 824,
-        position: [0.496, 3.5064, 2.149],
+        position: [-2.104, 3.5064, 2.149],
       }, {
         frame: 842,
-        position: [1.4915, 3.7242, 2.149],
+        position: [-0.3506, 3.7242, 2.149],
       }, {
         frame: 860,
-        position: [2.5648, 3.2843, 2.149],
+        position: [1.4806, 3.2843, 2.149],
       }, {
         frame: 878,
-        position: [3.5952, 3.6635, 2.149],
+        position: [3.2689, 3.6635, 2.149],
       }, {
         frame: 900,
-        position: [4.8978, 3.4666, 2.149],
+        position: [5.4978, 3.4666, 2.149],
       }],
       radius: 0.1615,
       color: '#EF4444',
@@ -8138,19 +8207,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [-0.5274, 3.4339, 2.149],
+        position: [-3.1274, 3.4339, 2.149],
       }, {
         frame: 842,
-        position: [0.528, 3.3716, 2.149],
+        position: [-1.3141, 3.3716, 2.149],
       }, {
         frame: 860,
-        position: [1.5612, 3.4974, 2.149],
+        position: [0.477, 3.4974, 2.149],
       }, {
         frame: 878,
-        position: [2.6066, 3.389, 2.149],
+        position: [2.2803, 3.389, 2.149],
       }, {
         frame: 900,
-        position: [3.872, 3.4453, 2.149],
+        position: [4.472, 3.4453, 2.149],
       }],
       size: [0.1615, 0.1615, 0.114],
       color: '#111827',
@@ -8160,19 +8229,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'box',
       keyframes: [{
         frame: 824,
-        position: [-0.717, 3.4204, 2.149],
+        position: [-3.317, 3.4204, 2.149],
       }, {
         frame: 842,
-        position: [0.3496, 3.3064, 2.149],
+        position: [-1.4925, 3.3064, 2.149],
       }, {
         frame: 860,
-        position: [1.3753, 3.5368, 2.149],
+        position: [0.2911, 3.5368, 2.149],
       }, {
         frame: 878,
-        position: [2.4235, 3.3382, 2.149],
+        position: [2.0972, 3.3382, 2.149],
       }, {
         frame: 900,
-        position: [3.6821, 3.4413, 2.149],
+        position: [4.2821, 3.4413, 2.149],
       }],
       size: [0.1615, 0.1615, 0.114],
       color: '#111827',
@@ -8182,19 +8251,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       shape: 'sphere',
       keyframes: [{
         frame: 824,
-        position: [-0.3, 3.45, 2.187],
+        position: [-2.9, 3.45, 2.187],
       }, {
         frame: 842,
-        position: [0.7421, 3.45, 2.187],
+        position: [-1.1, 3.45, 2.187],
       }, {
         frame: 860,
-        position: [1.7842, 3.45, 2.187],
+        position: [0.7, 3.45, 2.187],
       }, {
         frame: 878,
-        position: [2.8263, 3.45, 2.187],
+        position: [2.5, 3.45, 2.187],
       }, {
         frame: 900,
-        position: [4.1, 3.45, 2.187],
+        position: [4.7, 3.45, 2.187],
       }],
       radius: 0.1425,
       color: '#92400E',
@@ -8203,33 +8272,33 @@ export const CURRENT_STORY: MotionBlocksStory = {
     characters: {
       woman: [{
         frame: 824,
-        position: [-2.0, 0.0, 0.6],
+        position: [-4.6, 0.0, 0.6],
         rotationY: 1.5708,
         anim: 'walk',
         expression: 'smile',
       }, {
         frame: 862,
-        position: [0.2, 0.0, 0.6],
+        position: [-0.8, 0.0, 0.6],
         rotationY: 1.5708,
         anim: 'walk',
         expression: 'smile',
         chatBubble: 'Six miles...',
       }, {
         frame: 900,
-        position: [2.4, 0.0, 0.6],
+        position: [3.0, 0.0, 0.6],
         rotationY: 1.5708,
         anim: 'walk',
         expression: 'laugh',
       }],
       cat: [{
         frame: 824,
-        position: [-4.7, 0.0, 4.2],
+        position: [-6.2, 0.0, 5.0],
         rotationY: 1.5708,
         anim: 'walk',
         expression: 'smile',
       }, {
         frame: 900,
-        position: [-0.2, 0.0, 4.4],
+        position: [-1.7, 0.0, 5.1],
         rotationY: 1.5708,
         anim: 'walk',
         expression: 'smile',
