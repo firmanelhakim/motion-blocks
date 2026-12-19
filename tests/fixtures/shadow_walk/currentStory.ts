@@ -139,94 +139,94 @@ export const CURRENT_STORY: MotionBlocksStory = {
       }],
       prisoner: [{
         frame: 0,
-        position: [0.25, 0.16, 0.95],
+        position: [0.0, 0.16, 0.5],
         rotationY: 0.55,
-        rotationZ: -0.1,
+        rotationZ: 0,
         anim: 'walk',
         expression: 'panic',
       }, {
         frame: 16,
-        position: [1.45, 0.16, 1.8],
-        rotationY: 0.55,
-        rotationZ: -0.22,
-        anim: 'point',
-        expression: 'shocked',
-      }, {
-        frame: 25,
-        position: [1.45, 0.16, 1.8],
-        rotationY: 0.55,
+        position: [1.42, 0.16, 2.12],
+        rotationY: 0.72,
         rotationZ: -0.28,
         anim: 'point',
         expression: 'shocked',
       }, {
+        frame: 25,
+        position: [1.42, 0.16, 2.12],
+        rotationY: 0.72,
+        rotationZ: -0.34,
+        anim: 'point',
+        expression: 'shocked',
+      }, {
+        frame: 32,
+        position: [0.71, 1.15, 1.31],
+        rotationY: 0.72,
+        rotationZ: 0.18,
+        anim: 'jump',
+        expression: 'shocked',
+      }, {
         frame: 39,
-        position: [-0.2, 0.16, 0.2],
-        rotationY: 0.2,
-        rotationZ: 0.24,
+        position: [0.0, 0.16, 0.5],
+        rotationY: 0.72,
+        rotationZ: 0.12,
         anim: 'idle',
         expression: 'shocked',
       }, {
-        frame: 55,
+        frame: 48,
         position: [0.0, 0.16, 0.5],
-        rotationY: 0,
+        rotationY: 0.55,
         rotationZ: 0,
         anim: 'idle',
         expression: 'panic',
       }, {
         frame: 78,
         position: [0.0, 0.16, 0.5],
-        rotationY: 0,
+        rotationY: 0.55,
         rotationZ: 0,
-        anim: 'idle',
+        anim: 'walk',
         expression: 'panic',
       }, {
         frame: 97,
-        position: [1.45, 0.16, 1.8],
-        rotationY: 0.55,
-        rotationZ: -0.22,
-        anim: 'point',
-        expression: 'shocked',
-      }, {
-        frame: 107,
-        position: [1.45, 0.16, 1.8],
-        rotationY: 0.55,
+        position: [1.42, 0.16, 2.12],
+        rotationY: 0.72,
         rotationZ: -0.28,
         anim: 'point',
         expression: 'shocked',
       }, {
+        frame: 107,
+        position: [1.42, 0.16, 2.12],
+        rotationY: 0.72,
+        rotationZ: -0.34,
+        anim: 'point',
+        expression: 'shocked',
+      }, {
+        frame: 115,
+        position: [0.71, 1.15, 1.31],
+        rotationY: 0.72,
+        rotationZ: 0.18,
+        anim: 'jump',
+        expression: 'shocked',
+      }, {
         frame: 123,
-        position: [-0.2, 0.16, 0.2],
-        rotationY: 0.2,
-        rotationZ: 0.24,
+        position: [0.0, 0.16, 0.5],
+        rotationY: 0.72,
+        rotationZ: 0.12,
         anim: 'idle',
         expression: 'shocked',
       }, {
-        frame: 139,
+        frame: 132,
         position: [0.0, 0.16, 0.5],
-        rotationY: 0,
-        rotationZ: 0,
-        anim: 'idle',
-        expression: 'panic',
-      }, {
-        frame: 163,
-        position: [0.0, 0.16, 0.5],
-        rotationY: 0,
-        rotationZ: 0,
-        anim: 'idle',
-        expression: 'panic',
-      }, {
-        frame: 178,
-        position: [0.25, 0.16, 0.95],
         rotationY: 0.55,
-        rotationZ: -0.1,
-        anim: 'walk',
+        rotationZ: 0,
+        anim: 'idle',
         expression: 'panic',
       }, {
         frame: 189,
-        position: [0.25, 0.16, 0.95],
+        position: [0.0, 0.16, 0.5],
         rotationY: 0.55,
-        rotationZ: -0.1,
-        anim: 'walk',
+        rotationZ: 0,
+        anim: 'idle',
         expression: 'panic',
       }],
     },
@@ -632,16 +632,65 @@ export const CURRENT_STORY: MotionBlocksStory = {
     characters: {
       prisoner: [{
         frame: 189,
-        position: [0.0, 0.0, 0.5],
-        rotationY: 1.5708,
+        position: [-0.6, 0.0, -1.3],
+        rotationY: 0.58,
+        anim: 'idle',
+        expression: 'panic',
+      }, {
+        frame: 197,
+        position: [-0.6, 0.0, -1.3],
+        rotationY: 0.58,
         anim: 'walk',
         expression: 'panic',
       }, {
-        frame: 283,
-        position: [0.6, 0.0, 0.5],
-        rotationY: 1.5708,
+        frame: 217,
+        position: [0.58, 0.0, 0.5],
+        rotationY: 0.58,
+        rotationZ: -0.28,
+        anim: 'point',
+        expression: 'shocked',
+      }, {
+        frame: 227,
+        position: [0.58, 0.0, 0.5],
+        rotationY: 0.58,
+        rotationZ: -0.34,
+        anim: 'point',
+        expression: 'shocked',
+      }, {
+        frame: 234,
+        position: [-0.01, 0.95, -0.4],
+        rotationY: 0.58,
+        rotationZ: 0.18,
+        anim: 'jump',
+        expression: 'shocked',
+      }, {
+        frame: 241,
+        position: [-0.6, 0.0, -1.3],
+        rotationY: 0.58,
+        rotationZ: 0.1,
         anim: 'idle',
+        expression: 'shocked',
+      }, {
+        frame: 249,
+        position: [-0.6, 0.0, -1.3],
+        rotationY: 0.58,
+        rotationZ: 0,
+        anim: 'walk',
         expression: 'panic',
+      }, {
+        frame: 269,
+        position: [0.58, 0.0, 0.5],
+        rotationY: 0.58,
+        rotationZ: -0.28,
+        anim: 'point',
+        expression: 'shocked',
+      }, {
+        frame: 283,
+        position: [0.58, 0.0, 0.5],
+        rotationY: 0.58,
+        rotationZ: -0.34,
+        anim: 'point',
+        expression: 'shocked',
       }],
       guard1: [{
         frame: 189,
@@ -955,10 +1004,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#000000',
       keyframes: [{
         frame: 189,
-        position: [0.3, 0.24, 0.5],
+        position: [-0.6, 0.24, -1.3],
       }, {
         frame: 283,
-        position: [0.3, 0.24, 0.5],
+        position: [-0.6, 0.24, -1.3],
       }],
       opacity: 0.95,
     }, {
@@ -1013,28 +1062,52 @@ export const CURRENT_STORY: MotionBlocksStory = {
     characters: {
       woman: [{
         frame: 283,
-        position: [-2.6, 0.16, 2.1],
+        position: [-6.5, 0.16, 2.1],
+        rotationY: 1.5708,
+        anim: 'idle',
+        expression: 'smile',
+      }, {
+        frame: 292,
+        position: [-6.5, 0.16, 2.1],
         rotationY: 1.5708,
         anim: 'walk',
         expression: 'smile',
       }, {
-        frame: 401,
-        position: [0.8, 0.16, 2.1],
+        frame: 392,
+        position: [2.11, 0.16, 2.1],
         rotationY: 1.5708,
-        anim: 'walk',
+        anim: 'idle',
+        expression: 'smile',
+      }, {
+        frame: 401,
+        position: [2.11, 0.16, 2.1],
+        rotationY: 1.5708,
+        anim: 'idle',
         expression: 'smile',
       }],
       man: [{
         frame: 283,
-        position: [1.8, 0.16, -1.5],
+        position: [-3.7, 0.16, -1.5],
+        rotationY: 1.5708,
+        anim: 'idle',
+        expression: 'smile',
+      }, {
+        frame: 292,
+        position: [-3.7, 0.16, -1.5],
         rotationY: 1.5708,
         anim: 'walk',
         expression: 'smile',
       }, {
-        frame: 401,
-        position: [4.9, 0.16, -1.5],
+        frame: 392,
+        position: [4.91, 0.16, -1.5],
         rotationY: 1.5708,
-        anim: 'walk',
+        anim: 'idle',
+        expression: 'smile',
+      }, {
+        frame: 401,
+        position: [4.91, 0.16, -1.5],
+        rotationY: 1.5708,
+        anim: 'idle',
         expression: 'smile',
       }],
     },
@@ -1170,20 +1243,20 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       id: 'longsh1',
       shape: 'box',
-      size: [12.5, 0.1, 2.1],
+      size: [15, 0.1, 2.1],
       color: '#030712',
       keyframes: [{
         frame: 283,
-        position: [0.9, 0.21, 2.1],
+        position: [0.5, 0.21, 2.1],
       }, {
         frame: 401,
-        position: [0.9, 0.21, 2.1],
+        position: [0.5, 0.21, 2.1],
       }],
       opacity: 0.95,
     }, {
       id: 'longsh2',
       shape: 'box',
-      size: [11.5, 0.1, 2.1],
+      size: [13, 0.1, 2.1],
       color: '#030712',
       keyframes: [{
         frame: 283,
@@ -1398,25 +1471,113 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 483,
         position: [-4.6, 0.16, 0.5],
         rotationY: 1.5708,
+        rotationZ: 0,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 498,
+        position: [-4.6, 0.16, 0.5],
+        rotationY: 1.5708,
+        rotationZ: -0.12,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 508,
+        position: [-3.8, 1.16, 0.5],
+        rotationY: 1.5708,
+        rotationZ: -0.05,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 518,
+        position: [-3.0, 0.16, 0.5],
+        rotationY: 1.5708,
+        rotationZ: 0.08,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 526,
+        position: [-3.0, 0.16, 0.5],
+        rotationY: 1.5708,
+        rotationZ: -0.12,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 536,
+        position: [-2.2, 1.16, 0.5],
+        rotationY: 1.5708,
+        rotationZ: -0.05,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 546,
+        position: [-1.4, 0.16, 0.5],
+        rotationY: 1.5708,
+        rotationZ: 0.08,
         anim: 'point',
         expression: 'smile',
       }, {
         frame: 561,
-        position: [-3.0, 0.16, 0.5],
+        position: [-1.4, 0.16, 0.5],
         rotationY: 1.5708,
+        rotationZ: 0,
         anim: 'point',
         expression: 'smile',
       }],
       man: [{
         frame: 483,
-        position: [1.4, 0.16, 0.5],
+        position: [1.0, 0.16, 0.5],
         rotationY: 1.5708,
+        rotationZ: 0,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 498,
+        position: [1.0, 0.16, 0.5],
+        rotationY: 1.5708,
+        rotationZ: -0.12,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 508,
+        position: [1.8, 1.16, 0.5],
+        rotationY: 1.5708,
+        rotationZ: -0.05,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 518,
+        position: [2.6, 0.16, 0.5],
+        rotationY: 1.5708,
+        rotationZ: 0.08,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 526,
+        position: [2.6, 0.16, 0.5],
+        rotationY: 1.5708,
+        rotationZ: -0.12,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 536,
+        position: [3.4, 1.16, 0.5],
+        rotationY: 1.5708,
+        rotationZ: -0.05,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 546,
+        position: [4.2, 0.16, 0.5],
+        rotationY: 1.5708,
+        rotationZ: 0.08,
         anim: 'point',
         expression: 'smile',
       }, {
         frame: 561,
-        position: [3.0, 0.16, 0.5],
+        position: [4.2, 0.16, 0.5],
         rotationY: 1.5708,
+        rotationZ: 0,
         anim: 'point',
         expression: 'smile',
       }],
@@ -1454,8 +1615,26 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 483,
         position: [-3.05, 3.55, 0.5],
       }, {
-        frame: 561,
+        frame: 498,
+        position: [-3.05, 3.55, 0.5],
+      }, {
+        frame: 508,
+        position: [-2.25, 4.55, 0.5],
+      }, {
+        frame: 518,
         position: [-1.45, 3.55, 0.5],
+      }, {
+        frame: 526,
+        position: [-1.45, 3.55, 0.5],
+      }, {
+        frame: 536,
+        position: [-0.65, 4.55, 0.5],
+      }, {
+        frame: 546,
+        position: [0.15, 3.55, 0.5],
+      }, {
+        frame: 561,
+        position: [0.15, 3.55, 0.5],
       }],
       rotation: [0, 0, -0.35],
     }, {
@@ -1467,8 +1646,26 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 483,
         position: [-2.57, 3.38, 0.5],
       }, {
-        frame: 561,
+        frame: 498,
+        position: [-2.57, 3.38, 0.5],
+      }, {
+        frame: 508,
+        position: [-1.77, 4.38, 0.5],
+      }, {
+        frame: 518,
         position: [-0.97, 3.38, 0.5],
+      }, {
+        frame: 526,
+        position: [-0.97, 3.38, 0.5],
+      }, {
+        frame: 536,
+        position: [-0.17, 4.38, 0.5],
+      }, {
+        frame: 546,
+        position: [0.63, 3.38, 0.5],
+      }, {
+        frame: 561,
+        position: [0.63, 3.38, 0.5],
       }],
       emissive: '#FDE047',
       emissiveIntensity: 0.9,
@@ -1482,8 +1679,26 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 483,
         position: [-3.3, 3.1, 0.5],
       }, {
-        frame: 561,
+        frame: 498,
+        position: [-3.3, 3.1, 0.5],
+      }, {
+        frame: 508,
+        position: [-2.5, 4.1, 0.5],
+      }, {
+        frame: 518,
         position: [-1.7, 3.1, 0.5],
+      }, {
+        frame: 526,
+        position: [-1.7, 3.1, 0.5],
+      }, {
+        frame: 536,
+        position: [-0.9, 4.1, 0.5],
+      }, {
+        frame: 546,
+        position: [-0.1, 3.1, 0.5],
+      }, {
+        frame: 561,
+        position: [-0.1, 3.1, 0.5],
       }],
     }, {
       id: 'spot1-cone',
@@ -1494,8 +1709,26 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 483,
         position: [-1.7, 1.825, 0.5],
       }, {
-        frame: 561,
+        frame: 498,
+        position: [-1.7, 1.825, 0.5],
+      }, {
+        frame: 508,
+        position: [-0.9, 2.825, 0.5],
+      }, {
+        frame: 518,
         position: [-0.1, 1.825, 0.5],
+      }, {
+        frame: 526,
+        position: [-0.1, 1.825, 0.5],
+      }, {
+        frame: 536,
+        position: [0.7, 2.825, 0.5],
+      }, {
+        frame: 546,
+        position: [1.5, 1.825, 0.5],
+      }, {
+        frame: 561,
+        position: [1.5, 1.825, 0.5],
       }],
       opacity: 0.32,
       rotation: [0, 0, -1.0623],
@@ -1508,8 +1741,26 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 483,
         position: [-0.85, 0.2, 0.5],
       }, {
-        frame: 561,
+        frame: 498,
+        position: [-0.85, 0.2, 0.5],
+      }, {
+        frame: 508,
+        position: [-0.05, 0.2, 0.5],
+      }, {
+        frame: 518,
         position: [0.75, 0.2, 0.5],
+      }, {
+        frame: 526,
+        position: [0.75, 0.2, 0.5],
+      }, {
+        frame: 536,
+        position: [1.55, 0.2, 0.5],
+      }, {
+        frame: 546,
+        position: [2.35, 0.2, 0.5],
+      }, {
+        frame: 561,
+        position: [2.35, 0.2, 0.5],
       }],
       opacity: 0.9,
       emissive: '#FDE68A',
@@ -1523,8 +1774,26 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 483,
         position: [-0.5, 0.26, 0.5],
       }, {
-        frame: 561,
+        frame: 498,
+        position: [-0.5, 0.26, 0.5],
+      }, {
+        frame: 508,
+        position: [0.3, 0.26, 0.5],
+      }, {
+        frame: 518,
         position: [1.1, 0.26, 0.5],
+      }, {
+        frame: 526,
+        position: [1.1, 0.26, 0.5],
+      }, {
+        frame: 536,
+        position: [1.9, 0.26, 0.5],
+      }, {
+        frame: 546,
+        position: [2.7, 0.26, 0.5],
+      }, {
+        frame: 561,
+        position: [2.7, 0.26, 0.5],
       }],
       opacity: 0.95,
     }, {
@@ -1534,10 +1803,28 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#111827',
       keyframes: [{
         frame: 483,
-        position: [2.95, 3.55, 0.5],
+        position: [2.55, 3.55, 0.5],
+      }, {
+        frame: 498,
+        position: [2.55, 3.55, 0.5],
+      }, {
+        frame: 508,
+        position: [3.35, 4.55, 0.5],
+      }, {
+        frame: 518,
+        position: [4.15, 3.55, 0.5],
+      }, {
+        frame: 526,
+        position: [4.15, 3.55, 0.5],
+      }, {
+        frame: 536,
+        position: [4.95, 4.55, 0.5],
+      }, {
+        frame: 546,
+        position: [5.75, 3.55, 0.5],
       }, {
         frame: 561,
-        position: [4.55, 3.55, 0.5],
+        position: [5.75, 3.55, 0.5],
       }],
       rotation: [0, 0, -0.35],
     }, {
@@ -1547,10 +1834,28 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#FEF9C3',
       keyframes: [{
         frame: 483,
-        position: [3.43, 3.38, 0.5],
+        position: [3.03, 3.38, 0.5],
+      }, {
+        frame: 498,
+        position: [3.03, 3.38, 0.5],
+      }, {
+        frame: 508,
+        position: [3.83, 4.38, 0.5],
+      }, {
+        frame: 518,
+        position: [4.63, 3.38, 0.5],
+      }, {
+        frame: 526,
+        position: [4.63, 3.38, 0.5],
+      }, {
+        frame: 536,
+        position: [5.43, 4.38, 0.5],
+      }, {
+        frame: 546,
+        position: [6.23, 3.38, 0.5],
       }, {
         frame: 561,
-        position: [5.03, 3.38, 0.5],
+        position: [6.23, 3.38, 0.5],
       }],
       emissive: '#FDE047',
       emissiveIntensity: 0.9,
@@ -1562,10 +1867,28 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#374151',
       keyframes: [{
         frame: 483,
-        position: [2.7, 3.1, 0.5],
+        position: [2.3, 3.1, 0.5],
+      }, {
+        frame: 498,
+        position: [2.3, 3.1, 0.5],
+      }, {
+        frame: 508,
+        position: [3.1, 4.1, 0.5],
+      }, {
+        frame: 518,
+        position: [3.9, 3.1, 0.5],
+      }, {
+        frame: 526,
+        position: [3.9, 3.1, 0.5],
+      }, {
+        frame: 536,
+        position: [4.7, 4.1, 0.5],
+      }, {
+        frame: 546,
+        position: [5.5, 3.1, 0.5],
       }, {
         frame: 561,
-        position: [4.3, 3.1, 0.5],
+        position: [5.5, 3.1, 0.5],
       }],
     }, {
       id: 'spot2-cone',
@@ -1574,10 +1897,28 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#FEF08A',
       keyframes: [{
         frame: 483,
-        position: [4.3, 1.825, 0.5],
+        position: [3.9, 1.825, 0.5],
+      }, {
+        frame: 498,
+        position: [3.9, 1.825, 0.5],
+      }, {
+        frame: 508,
+        position: [4.7, 2.825, 0.5],
+      }, {
+        frame: 518,
+        position: [5.5, 1.825, 0.5],
+      }, {
+        frame: 526,
+        position: [5.5, 1.825, 0.5],
+      }, {
+        frame: 536,
+        position: [6.3, 2.825, 0.5],
+      }, {
+        frame: 546,
+        position: [7.1, 1.825, 0.5],
       }, {
         frame: 561,
-        position: [5.9, 1.825, 0.5],
+        position: [7.1, 1.825, 0.5],
       }],
       opacity: 0.32,
       rotation: [0, 0, -1.0623],
@@ -1588,10 +1929,28 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#FEF3C7',
       keyframes: [{
         frame: 483,
-        position: [5.15, 0.2, 0.5],
+        position: [4.75, 0.2, 0.5],
+      }, {
+        frame: 498,
+        position: [4.75, 0.2, 0.5],
+      }, {
+        frame: 508,
+        position: [5.55, 0.2, 0.5],
+      }, {
+        frame: 518,
+        position: [6.35, 0.2, 0.5],
+      }, {
+        frame: 526,
+        position: [6.35, 0.2, 0.5],
+      }, {
+        frame: 536,
+        position: [7.15, 0.2, 0.5],
+      }, {
+        frame: 546,
+        position: [7.95, 0.2, 0.5],
       }, {
         frame: 561,
-        position: [6.75, 0.2, 0.5],
+        position: [7.95, 0.2, 0.5],
       }],
       opacity: 0.9,
       emissive: '#FDE68A',
@@ -1603,10 +1962,28 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#030712',
       keyframes: [{
         frame: 483,
-        position: [5.5, 0.26, 0.5],
+        position: [5.1, 0.26, 0.5],
+      }, {
+        frame: 498,
+        position: [5.1, 0.26, 0.5],
+      }, {
+        frame: 508,
+        position: [5.9, 0.26, 0.5],
+      }, {
+        frame: 518,
+        position: [6.7, 0.26, 0.5],
+      }, {
+        frame: 526,
+        position: [6.7, 0.26, 0.5],
+      }, {
+        frame: 536,
+        position: [7.5, 0.26, 0.5],
+      }, {
+        frame: 546,
+        position: [8.3, 0.26, 0.5],
       }, {
         frame: 561,
-        position: [7.1, 0.26, 0.5],
+        position: [8.3, 0.26, 0.5],
       }],
       opacity: 0.95,
     }],
@@ -2369,10 +2746,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
         anim: 'walk',
         expression: 'cool',
       }, {
-        frame: 910,
+        frame: 940,
         position: [0.6, 0.0, 5.8],
         rotationY: 0,
-        anim: 'walk',
+        anim: 'idle',
         expression: 'cool',
       }, {
         frame: 950,
@@ -2777,94 +3154,94 @@ export const CURRENT_STORY: MotionBlocksStory = {
       }],
       prisoner: [{
         frame: 950,
-        position: [0.25, 0.16, 0.95],
+        position: [0.0, 0.16, 0.5],
         rotationY: 0.55,
-        rotationZ: -0.1,
+        rotationZ: 0,
         anim: 'walk',
         expression: 'panic',
       }, {
         frame: 960,
-        position: [1.45, 0.16, 1.8],
-        rotationY: 0.55,
-        rotationZ: -0.22,
-        anim: 'point',
-        expression: 'shocked',
-      }, {
-        frame: 965,
-        position: [1.45, 0.16, 1.8],
-        rotationY: 0.55,
+        position: [1.42, 0.16, 2.12],
+        rotationY: 0.72,
         rotationZ: -0.28,
         anim: 'point',
         expression: 'shocked',
       }, {
+        frame: 965,
+        position: [1.42, 0.16, 2.12],
+        rotationY: 0.72,
+        rotationZ: -0.34,
+        anim: 'point',
+        expression: 'shocked',
+      }, {
+        frame: 969,
+        position: [0.71, 1.15, 1.31],
+        rotationY: 0.72,
+        rotationZ: 0.18,
+        anim: 'jump',
+        expression: 'shocked',
+      }, {
         frame: 974,
-        position: [-0.2, 0.16, 0.2],
-        rotationY: 0.2,
-        rotationZ: 0.24,
+        position: [0.0, 0.16, 0.5],
+        rotationY: 0.72,
+        rotationZ: 0.12,
         anim: 'idle',
         expression: 'shocked',
       }, {
-        frame: 983,
+        frame: 979,
         position: [0.0, 0.16, 0.5],
-        rotationY: 0,
+        rotationY: 0.55,
         rotationZ: 0,
         anim: 'idle',
         expression: 'panic',
       }, {
         frame: 997,
         position: [0.0, 0.16, 0.5],
-        rotationY: 0,
+        rotationY: 0.55,
         rotationZ: 0,
-        anim: 'idle',
+        anim: 'walk',
         expression: 'panic',
       }, {
         frame: 1009,
-        position: [1.45, 0.16, 1.8],
-        rotationY: 0.55,
-        rotationZ: -0.22,
-        anim: 'point',
-        expression: 'shocked',
-      }, {
-        frame: 1015,
-        position: [1.45, 0.16, 1.8],
-        rotationY: 0.55,
+        position: [1.42, 0.16, 2.12],
+        rotationY: 0.72,
         rotationZ: -0.28,
         anim: 'point',
         expression: 'shocked',
       }, {
+        frame: 1015,
+        position: [1.42, 0.16, 2.12],
+        rotationY: 0.72,
+        rotationZ: -0.34,
+        anim: 'point',
+        expression: 'shocked',
+      }, {
+        frame: 1020,
+        position: [0.71, 1.15, 1.31],
+        rotationY: 0.72,
+        rotationZ: 0.18,
+        anim: 'jump',
+        expression: 'shocked',
+      }, {
         frame: 1025,
-        position: [-0.2, 0.16, 0.2],
-        rotationY: 0.2,
-        rotationZ: 0.24,
+        position: [0.0, 0.16, 0.5],
+        rotationY: 0.72,
+        rotationZ: 0.12,
         anim: 'idle',
         expression: 'shocked',
       }, {
-        frame: 1035,
+        frame: 1030,
         position: [0.0, 0.16, 0.5],
-        rotationY: 0,
-        rotationZ: 0,
-        anim: 'idle',
-        expression: 'panic',
-      }, {
-        frame: 1049,
-        position: [0.0, 0.16, 0.5],
-        rotationY: 0,
-        rotationZ: 0,
-        anim: 'idle',
-        expression: 'panic',
-      }, {
-        frame: 1058,
-        position: [0.25, 0.16, 0.95],
         rotationY: 0.55,
-        rotationZ: -0.1,
-        anim: 'walk',
+        rotationZ: 0,
+        anim: 'idle',
         expression: 'panic',
       }, {
         frame: 1065,
-        position: [0.25, 0.16, 0.95],
+        position: [0.0, 0.16, 0.5],
         rotationY: 0.55,
-        rotationZ: -0.1,
-        anim: 'walk',
+        rotationZ: 0,
+        anim: 'idle',
         expression: 'panic',
       }],
     },
