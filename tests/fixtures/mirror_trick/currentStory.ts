@@ -35,12 +35,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       skin: 'light',
       hair: {
         style: 'sidePart',
-        color: 'darkBrown',
+        color: 'black',
+        highlight: '#23120B',
       },
       top: {
         style: 'tshirt',
-        color: 'sky',
-        secondary: 'cream',
+        color: 'blue',
+        secondary: 'yellow',
       },
       bottom: {
         style: 'jeans',
@@ -79,17 +80,17 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       startFrame: 63,
       endFrame: 126,
-      fromPos: [2.9, 5.0, 5.85],
-      toPos: [2.9, 4.8, 4.65],
-      fromTarget: [2.9, 4.4, -2.15],
-      toTarget: [2.9, 4.4, -2.15],
-      fov: 44,
+      fromPos: [2.9, 5.6, 8.85],
+      toPos: [2.9, 5.3, 8.05],
+      fromTarget: [2.9, 4.3, -2.15],
+      toTarget: [2.9, 4.3, -2.15],
+      fov: 50,
     }],
     fx: [{
       id: 'mirror-backdrop',
       shape: 'box',
       size: [5.2, 8.6, 0.2],
-      color: '#DBEAFE',
+      color: '#BFDBFE',
       keyframes: [{
         frame: 0,
         position: [2.9, 4.6, -3.95],
@@ -97,20 +98,20 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 126,
         position: [2.9, 4.6, -3.95],
       }],
-      emissive: '#BFDBFE',
+      emissive: '#93C5FD',
       emissiveIntensity: 0.35,
       roughness: 0.9,
     }, {
       id: 'mirror-floor',
       shape: 'box',
-      size: [5.2, 0.35, 2.2],
+      size: [5.2, 0.36, 2.2],
       color: '#EFF6FF',
       keyframes: [{
         frame: 0,
-        position: [2.9, 0.17, -2.6],
+        position: [2.9, 0.37, -2.6],
       }, {
         frame: 126,
-        position: [2.9, 0.17, -2.6],
+        position: [2.9, 0.37, -2.6],
       }],
       roughness: 0.9,
     }, {
@@ -125,7 +126,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 126,
         position: [2.9, 4.6, -1.55],
       }],
-      opacity: 0.16,
+      opacity: 0.07,
       roughness: 0.1,
     }, {
       id: 'frame-top',
@@ -143,14 +144,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       id: 'frame-bottom',
       shape: 'box',
-      size: [5.9, 0.6, 0.55],
+      size: [5.9, 0.28, 0.55],
       color: '#92400E',
       keyframes: [{
         frame: 0,
-        position: [2.9, 0.3, -1.55],
+        position: [2.9, 0.14, -1.55],
       }, {
         frame: 126,
-        position: [2.9, 0.3, -1.55],
+        position: [2.9, 0.14, -1.55],
       }],
       roughness: 0.5,
     }, {
@@ -195,14 +196,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       id: 'frame-trim-bottom',
       shape: 'box',
-      size: [5.1, 0.18, 0.6],
+      size: [5.1, 0.16, 0.6],
       color: '#D97706',
       keyframes: [{
         frame: 0,
-        position: [2.9, 0.68, -1.5],
+        position: [2.9, 0.36, -1.5],
       }, {
         frame: 126,
-        position: [2.9, 0.68, -1.5],
+        position: [2.9, 0.36, -1.5],
       }],
       roughness: 0.35,
     }, {
@@ -217,7 +218,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 126,
         position: [1.8, 7.3, -1.38],
       }],
-      opacity: 0.38,
+      opacity: 0.26,
       rotation: [0, 0, -0.7],
       roughness: 0.1,
     }, {
@@ -232,7 +233,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 126,
         position: [4.0, 2.7, -1.38],
       }],
-      opacity: 0.3,
+      opacity: 0.2,
       rotation: [0, 0, -0.7],
       roughness: 0.1,
     }, {
@@ -337,13 +338,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       }],
       reflection: [{
         frame: 0,
-        position: [2.9, 0.35, -2.15],
+        position: [2.9, 0.55, -2.15],
         rotationY: -0.5,
         anim: 'wave',
         expression: 'shocked',
       }, {
         frame: 126,
-        position: [2.9, 0.35, -2.15],
+        position: [2.9, 0.55, -2.15],
         rotationY: -0.5,
         anim: 'wave',
         expression: 'shocked',
@@ -358,54 +359,54 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 126,
       endFrame: 202,
-      fromPos: [-2.9, 5.0, 8.2],
-      toPos: [-2.9, 4.8, 7.0],
-      fromTarget: [-2.9, 4.4, 1.2],
-      toTarget: [-2.9, 4.4, 1.2],
-      fov: 44,
+      fromPos: [0.9, 6.8, 23.8],
+      toPos: [0.9, 6.5, 22.6],
+      fromTarget: [0.9, 4.3, -0.2],
+      toTarget: [0.9, 4.3, -0.2],
+      fov: 54,
     }, {
       startFrame: 202,
       endFrame: 278,
-      fromPos: [0.0, 6.6, 20.4],
-      toPos: [0.0, 6.3, 19.2],
-      fromTarget: [0.0, 4.3, -0.6],
-      toTarget: [0.0, 4.3, -0.6],
-      fov: 54,
+      fromPos: [4.5, 5.6, 10.05],
+      toPos: [4.5, 5.3, 9.25],
+      fromTarget: [4.5, 4.3, -0.95],
+      toTarget: [4.5, 4.3, -0.95],
+      fov: 50,
     }, {
       startFrame: 278,
       endFrame: 354,
-      fromPos: [2.9, 5.0, 5.85],
-      toPos: [2.9, 4.8, 4.65],
-      fromTarget: [2.9, 4.4, -2.15],
-      toTarget: [2.9, 4.4, -2.15],
-      fov: 44,
+      fromPos: [0.9, 6.2, 23.8],
+      toPos: [1.7, 6.2, 22.8],
+      fromTarget: [0.9, 4.3, -0.2],
+      toTarget: [1.3, 4.3, -0.2],
+      fov: 54,
     }],
     fx: [{
       id: 'mirror-backdrop',
       shape: 'box',
       size: [5.2, 8.6, 0.2],
-      color: '#DBEAFE',
+      color: '#BFDBFE',
       keyframes: [{
         frame: 126,
-        position: [2.9, 4.6, -3.95],
+        position: [4.5, 4.6, -2.75],
       }, {
         frame: 354,
-        position: [2.9, 4.6, -3.95],
+        position: [4.5, 4.6, -2.75],
       }],
-      emissive: '#BFDBFE',
+      emissive: '#93C5FD',
       emissiveIntensity: 0.35,
       roughness: 0.9,
     }, {
       id: 'mirror-floor',
       shape: 'box',
-      size: [5.2, 0.35, 2.2],
+      size: [5.2, 0.36, 2.2],
       color: '#EFF6FF',
       keyframes: [{
         frame: 126,
-        position: [2.9, 0.17, -2.6],
+        position: [4.5, 0.37, -1.4],
       }, {
         frame: 354,
-        position: [2.9, 0.17, -2.6],
+        position: [4.5, 0.37, -1.4],
       }],
       roughness: 0.9,
     }, {
@@ -415,12 +416,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#BAE6FD',
       keyframes: [{
         frame: 126,
-        position: [2.9, 4.6, -1.55],
+        position: [4.5, 4.6, -0.35],
       }, {
         frame: 354,
-        position: [2.9, 4.6, -1.55],
+        position: [4.5, 4.6, -0.35],
       }],
-      opacity: 0.16,
+      opacity: 0.07,
       roughness: 0.1,
     }, {
       id: 'frame-top',
@@ -429,23 +430,23 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#92400E',
       keyframes: [{
         frame: 126,
-        position: [2.9, 9.05, -1.55],
+        position: [4.5, 9.05, -0.35],
       }, {
         frame: 354,
-        position: [2.9, 9.05, -1.55],
+        position: [4.5, 9.05, -0.35],
       }],
       roughness: 0.5,
     }, {
       id: 'frame-bottom',
       shape: 'box',
-      size: [5.9, 0.6, 0.55],
+      size: [5.9, 0.28, 0.55],
       color: '#92400E',
       keyframes: [{
         frame: 126,
-        position: [2.9, 0.3, -1.55],
+        position: [4.5, 0.14, -0.35],
       }, {
         frame: 354,
-        position: [2.9, 0.3, -1.55],
+        position: [4.5, 0.14, -0.35],
       }],
       roughness: 0.5,
     }, {
@@ -455,10 +456,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#92400E',
       keyframes: [{
         frame: 126,
-        position: [0.25, 4.65, -1.55],
+        position: [1.85, 4.65, -0.35],
       }, {
         frame: 354,
-        position: [0.25, 4.65, -1.55],
+        position: [1.85, 4.65, -0.35],
       }],
       roughness: 0.5,
     }, {
@@ -468,10 +469,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#92400E',
       keyframes: [{
         frame: 126,
-        position: [5.55, 4.65, -1.55],
+        position: [7.15, 4.65, -0.35],
       }, {
         frame: 354,
-        position: [5.55, 4.65, -1.55],
+        position: [7.15, 4.65, -0.35],
       }],
       roughness: 0.5,
     }, {
@@ -481,23 +482,23 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#D97706',
       keyframes: [{
         frame: 126,
-        position: [2.9, 8.68, -1.5],
+        position: [4.5, 8.68, -0.3],
       }, {
         frame: 354,
-        position: [2.9, 8.68, -1.5],
+        position: [4.5, 8.68, -0.3],
       }],
       roughness: 0.35,
     }, {
       id: 'frame-trim-bottom',
       shape: 'box',
-      size: [5.1, 0.18, 0.6],
+      size: [5.1, 0.16, 0.6],
       color: '#D97706',
       keyframes: [{
         frame: 126,
-        position: [2.9, 0.68, -1.5],
+        position: [4.5, 0.36, -0.3],
       }, {
         frame: 354,
-        position: [2.9, 0.68, -1.5],
+        position: [4.5, 0.36, -0.3],
       }],
       roughness: 0.35,
     }, {
@@ -507,12 +508,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#FFFFFF',
       keyframes: [{
         frame: 126,
-        position: [1.8, 7.3, -1.38],
+        position: [3.4, 7.3, -0.18],
       }, {
         frame: 354,
-        position: [1.8, 7.3, -1.38],
+        position: [3.4, 7.3, -0.18],
       }],
-      opacity: 0.38,
+      opacity: 0.26,
       rotation: [0, 0, -0.7],
       roughness: 0.1,
     }, {
@@ -522,12 +523,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#FFFFFF',
       keyframes: [{
         frame: 126,
-        position: [4.0, 2.7, -1.38],
+        position: [5.6, 2.7, -0.18],
       }, {
         frame: 354,
-        position: [4.0, 2.7, -1.38],
+        position: [5.6, 2.7, -0.18],
       }],
-      opacity: 0.3,
+      opacity: 0.2,
       rotation: [0, 0, -0.7],
       roughness: 0.1,
     }, {
@@ -537,10 +538,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#92400E',
       keyframes: [{
         frame: 126,
-        position: [0.7, 0.18, -0.85],
+        position: [2.3, 0.18, 0.35],
       }, {
         frame: 354,
-        position: [0.7, 0.18, -0.85],
+        position: [2.3, 0.18, 0.35],
       }],
       roughness: 0.5,
     }, {
@@ -550,10 +551,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#92400E',
       keyframes: [{
         frame: 126,
-        position: [5.1, 0.18, -0.85],
+        position: [6.7, 0.18, 0.35],
       }, {
         frame: 354,
-        position: [5.1, 0.18, -0.85],
+        position: [6.7, 0.18, 0.35],
       }],
       roughness: 0.5,
     }, {
@@ -564,10 +565,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.35,
       keyframes: [{
         frame: 126,
-        position: [0.25, 9.05, -1.5],
+        position: [1.85, 9.05, -0.3],
       }, {
         frame: 354,
-        position: [0.25, 9.05, -1.5],
+        position: [1.85, 9.05, -0.3],
       }],
     }, {
       id: 'corner-1',
@@ -577,10 +578,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.35,
       keyframes: [{
         frame: 126,
-        position: [5.55, 9.05, -1.5],
+        position: [7.15, 9.05, -0.3],
       }, {
         frame: 354,
-        position: [5.55, 9.05, -1.5],
+        position: [7.15, 9.05, -0.3],
       }],
     }, {
       id: 'corner-2',
@@ -590,10 +591,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.35,
       keyframes: [{
         frame: 126,
-        position: [0.25, 0.3, -1.5],
+        position: [1.85, 0.3, -0.3],
       }, {
         frame: 354,
-        position: [0.25, 0.3, -1.5],
+        position: [1.85, 0.3, -0.3],
       }],
     }, {
       id: 'corner-3',
@@ -603,206 +604,206 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.35,
       keyframes: [{
         frame: 126,
-        position: [5.55, 0.3, -1.5],
+        position: [7.15, 0.3, -0.3],
       }, {
         frame: 354,
-        position: [5.55, 0.3, -1.5],
+        position: [7.15, 0.3, -0.3],
       }],
     }, {
       id: 'glove-real-palm',
       shape: 'box',
-      size: [1.15, 1.35, 0.35],
+      size: [1.35, 1.55, 0.35],
       color: '#DC2626',
       keyframes: [{
         frame: 126,
-        position: [-4.7, 7.6, 0.6],
+        position: [-4.1, 6.95, 0.9],
       }, {
         frame: 354,
-        position: [-4.7, 7.6, 0.6],
+        position: [-4.1, 6.95, 0.9],
       }],
       roughness: 0.8,
     }, {
       id: 'glove-real-cuff',
       shape: 'box',
-      size: [1.25, 0.4, 0.4],
+      size: [1.45, 0.4, 0.4],
       color: '#F8FAFC',
       keyframes: [{
         frame: 126,
-        position: [-4.7, 6.75, 0.6],
+        position: [-4.1, 5.97, 0.9],
       }, {
         frame: 354,
-        position: [-4.7, 6.75, 0.6],
+        position: [-4.1, 5.97, 0.9],
       }],
       roughness: 0.8,
     }, {
       id: 'glove-real-thumb',
       shape: 'box',
-      size: [0.38, 0.85, 0.35],
+      size: [0.44, 1.0, 0.35],
       color: '#DC2626',
       keyframes: [{
         frame: 126,
-        position: [-3.98, 7.45, 0.6],
+        position: [-3.22, 6.77, 0.9],
       }, {
         frame: 354,
-        position: [-3.98, 7.45, 0.6],
+        position: [-3.22, 6.77, 0.9],
       }],
       rotation: [0, 0, -0.55],
       roughness: 0.8,
     }, {
       id: 'glove-real-finger0',
       shape: 'box',
-      size: [0.32, 0.65, 0.35],
+      size: [0.38, 0.75, 0.35],
       color: '#DC2626',
       keyframes: [{
         frame: 126,
-        position: [-5.08, 8.55, 0.6],
+        position: [-4.55, 8.03, 0.9],
       }, {
         frame: 354,
-        position: [-5.08, 8.55, 0.6],
+        position: [-4.55, 8.03, 0.9],
       }],
       roughness: 0.8,
     }, {
       id: 'glove-real-finger1',
       shape: 'box',
-      size: [0.32, 0.65, 0.35],
+      size: [0.38, 0.75, 0.35],
       color: '#DC2626',
       keyframes: [{
         frame: 126,
-        position: [-4.7, 8.55, 0.6],
+        position: [-4.1, 8.03, 0.9],
       }, {
         frame: 354,
-        position: [-4.7, 8.55, 0.6],
+        position: [-4.1, 8.03, 0.9],
       }],
       roughness: 0.8,
     }, {
       id: 'glove-real-finger2',
       shape: 'box',
-      size: [0.32, 0.65, 0.35],
+      size: [0.38, 0.75, 0.35],
       color: '#DC2626',
       keyframes: [{
         frame: 126,
-        position: [-4.32, 8.55, 0.6],
+        position: [-3.65, 8.03, 0.9],
       }, {
         frame: 354,
-        position: [-4.32, 8.55, 0.6],
+        position: [-3.65, 8.03, 0.9],
       }],
       roughness: 0.8,
     }, {
       id: 'glove-mirror-palm',
       shape: 'box',
-      size: [1.15, 1.35, 0.35],
-      color: '#FCA5A5',
+      size: [1.35, 1.55, 0.35],
+      color: '#F472B6',
       keyframes: [{
         frame: 126,
-        position: [4.55, 7.6, -2.2],
+        position: [5.95, 6.95, -1.0],
       }, {
         frame: 354,
-        position: [4.55, 7.6, -2.2],
+        position: [5.95, 6.95, -1.0],
       }],
       roughness: 0.8,
     }, {
       id: 'glove-mirror-cuff',
       shape: 'box',
-      size: [1.25, 0.4, 0.4],
+      size: [1.45, 0.4, 0.4],
       color: '#F8FAFC',
       keyframes: [{
         frame: 126,
-        position: [4.55, 6.75, -2.2],
+        position: [5.95, 5.97, -1.0],
       }, {
         frame: 354,
-        position: [4.55, 6.75, -2.2],
+        position: [5.95, 5.97, -1.0],
       }],
       roughness: 0.8,
     }, {
       id: 'glove-mirror-thumb',
       shape: 'box',
-      size: [0.38, 0.85, 0.35],
-      color: '#FCA5A5',
+      size: [0.44, 1.0, 0.35],
+      color: '#F472B6',
       keyframes: [{
         frame: 126,
-        position: [3.83, 7.45, -2.2],
+        position: [5.07, 6.77, -1.0],
       }, {
         frame: 354,
-        position: [3.83, 7.45, -2.2],
+        position: [5.07, 6.77, -1.0],
       }],
       rotation: [0, 0, 0.55],
       roughness: 0.8,
     }, {
       id: 'glove-mirror-finger0',
       shape: 'box',
-      size: [0.32, 0.65, 0.35],
-      color: '#FCA5A5',
+      size: [0.38, 0.75, 0.35],
+      color: '#F472B6',
       keyframes: [{
         frame: 126,
-        position: [4.17, 8.55, -2.2],
+        position: [5.5, 8.03, -1.0],
       }, {
         frame: 354,
-        position: [4.17, 8.55, -2.2],
+        position: [5.5, 8.03, -1.0],
       }],
       roughness: 0.8,
     }, {
       id: 'glove-mirror-finger1',
       shape: 'box',
-      size: [0.32, 0.65, 0.35],
-      color: '#FCA5A5',
+      size: [0.38, 0.75, 0.35],
+      color: '#F472B6',
       keyframes: [{
         frame: 126,
-        position: [4.55, 8.55, -2.2],
+        position: [5.95, 8.03, -1.0],
       }, {
         frame: 354,
-        position: [4.55, 8.55, -2.2],
+        position: [5.95, 8.03, -1.0],
       }],
       roughness: 0.8,
     }, {
       id: 'glove-mirror-finger2',
       shape: 'box',
-      size: [0.32, 0.65, 0.35],
-      color: '#FCA5A5',
+      size: [0.38, 0.75, 0.35],
+      color: '#F472B6',
       keyframes: [{
         frame: 126,
-        position: [4.93, 8.55, -2.2],
+        position: [6.4, 8.03, -1.0],
       }, {
         frame: 354,
-        position: [4.93, 8.55, -2.2],
+        position: [6.4, 8.03, -1.0],
       }],
       roughness: 0.8,
     }],
     characters: {
       hero: [{
         frame: 126,
-        position: [-2.9, 0.0, 1.2],
-        rotationY: 0.35,
+        position: [-3.4, 0.0, 1.6],
+        rotationY: 1.883,
         anim: 'idle',
         expression: 'deadpan',
       }, {
         frame: 200,
-        position: [-2.9, 0.0, 1.2],
-        rotationY: 0.35,
+        position: [-3.4, 0.0, 1.6],
+        rotationY: 1.883,
         anim: 'celebrate',
         expression: 'smile',
       }, {
         frame: 354,
-        position: [-2.9, 0.0, 1.2],
-        rotationY: 0.35,
+        position: [-3.4, 0.0, 1.6],
+        rotationY: 1.883,
         anim: 'celebrate',
         expression: 'smile',
       }],
       reflection: [{
         frame: 126,
-        position: [2.9, 0.35, -2.15],
-        rotationY: -0.35,
+        position: [4.5, 0.55, -0.95],
+        rotationY: -0.5,
         anim: 'idle',
         expression: 'deadpan',
       }, {
         frame: 200,
-        position: [2.9, 0.35, -2.15],
-        rotationY: -0.35,
+        position: [4.5, 0.55, -0.95],
+        rotationY: -0.5,
         anim: 'celebrate',
         expression: 'smile',
       }, {
         frame: 354,
-        position: [2.9, 0.35, -2.15],
-        rotationY: -0.35,
+        position: [4.5, 0.55, -0.95],
+        rotationY: -0.5,
         anim: 'celebrate',
         expression: 'smile',
       }],
@@ -824,17 +825,17 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       startFrame: 436,
       endFrame: 518,
-      fromPos: [2.9, 5.0, 5.85],
-      toPos: [2.9, 4.8, 4.65],
-      fromTarget: [2.9, 4.4, -2.15],
-      toTarget: [2.9, 4.4, -2.15],
-      fov: 44,
+      fromPos: [2.9, 5.6, 8.85],
+      toPos: [2.9, 5.3, 8.05],
+      fromTarget: [2.9, 4.3, -2.15],
+      toTarget: [2.9, 4.3, -2.15],
+      fov: 50,
     }],
     fx: [{
       id: 'mirror-backdrop',
       shape: 'box',
       size: [5.2, 8.6, 0.2],
-      color: '#DBEAFE',
+      color: '#BFDBFE',
       keyframes: [{
         frame: 354,
         position: [2.9, 4.6, -3.95],
@@ -842,20 +843,20 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 518,
         position: [2.9, 4.6, -3.95],
       }],
-      emissive: '#BFDBFE',
+      emissive: '#93C5FD',
       emissiveIntensity: 0.35,
       roughness: 0.9,
     }, {
       id: 'mirror-floor',
       shape: 'box',
-      size: [5.2, 0.35, 2.2],
+      size: [5.2, 0.36, 2.2],
       color: '#EFF6FF',
       keyframes: [{
         frame: 354,
-        position: [2.9, 0.17, -2.6],
+        position: [2.9, 0.37, -2.6],
       }, {
         frame: 518,
-        position: [2.9, 0.17, -2.6],
+        position: [2.9, 0.37, -2.6],
       }],
       roughness: 0.9,
     }, {
@@ -870,7 +871,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 518,
         position: [2.9, 4.6, -1.55],
       }],
-      opacity: 0.16,
+      opacity: 0.07,
       roughness: 0.1,
     }, {
       id: 'frame-top',
@@ -888,14 +889,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       id: 'frame-bottom',
       shape: 'box',
-      size: [5.9, 0.6, 0.55],
+      size: [5.9, 0.28, 0.55],
       color: '#92400E',
       keyframes: [{
         frame: 354,
-        position: [2.9, 0.3, -1.55],
+        position: [2.9, 0.14, -1.55],
       }, {
         frame: 518,
-        position: [2.9, 0.3, -1.55],
+        position: [2.9, 0.14, -1.55],
       }],
       roughness: 0.5,
     }, {
@@ -940,14 +941,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       id: 'frame-trim-bottom',
       shape: 'box',
-      size: [5.1, 0.18, 0.6],
+      size: [5.1, 0.16, 0.6],
       color: '#D97706',
       keyframes: [{
         frame: 354,
-        position: [2.9, 0.68, -1.5],
+        position: [2.9, 0.36, -1.5],
       }, {
         frame: 518,
-        position: [2.9, 0.68, -1.5],
+        position: [2.9, 0.36, -1.5],
       }],
       roughness: 0.35,
     }, {
@@ -962,7 +963,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 518,
         position: [1.8, 7.3, -1.38],
       }],
-      opacity: 0.38,
+      opacity: 0.26,
       rotation: [0, 0, -0.7],
       roughness: 0.1,
     }, {
@@ -977,7 +978,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 518,
         position: [4.0, 2.7, -1.38],
       }],
-      opacity: 0.3,
+      opacity: 0.2,
       rotation: [0, 0, -0.7],
       roughness: 0.1,
     }, {
@@ -1081,19 +1082,19 @@ export const CURRENT_STORY: MotionBlocksStory = {
       }],
       reflection: [{
         frame: 354,
-        position: [2.9, 0.35, -2.15],
+        position: [2.9, 0.55, -2.15],
         rotationY: -0.5,
         anim: 'wave',
         expression: 'smile',
       }, {
         frame: 439,
-        position: [2.9, 0.35, -2.15],
+        position: [2.9, 0.55, -2.15],
         rotationY: -1.047,
         anim: 'point',
         expression: 'smile',
       }, {
         frame: 518,
-        position: [2.9, 0.35, -2.15],
+        position: [2.9, 0.55, -2.15],
         rotationY: -1.047,
         anim: 'point',
         expression: 'smile',
@@ -1116,17 +1117,17 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       startFrame: 566,
       endFrame: 613,
-      fromPos: [-2.9, 5.0, 8.2],
-      toPos: [-2.9, 4.8, 7.0],
+      fromPos: [-2.9, 5.0, 19.2],
+      toPos: [-2.9, 4.8, 18.4],
       fromTarget: [-2.9, 4.4, 1.2],
       toTarget: [-2.9, 4.4, 1.2],
-      fov: 44,
+      fov: 48,
     }],
     fx: [{
       id: 'mirror-backdrop',
       shape: 'box',
       size: [5.2, 8.6, 0.2],
-      color: '#DBEAFE',
+      color: '#BFDBFE',
       keyframes: [{
         frame: 518,
         position: [2.9, 4.6, -3.95],
@@ -1134,20 +1135,20 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 613,
         position: [2.9, 4.6, -3.95],
       }],
-      emissive: '#BFDBFE',
+      emissive: '#93C5FD',
       emissiveIntensity: 0.35,
       roughness: 0.9,
     }, {
       id: 'mirror-floor',
       shape: 'box',
-      size: [5.2, 0.35, 2.2],
+      size: [5.2, 0.36, 2.2],
       color: '#EFF6FF',
       keyframes: [{
         frame: 518,
-        position: [2.9, 0.17, -2.6],
+        position: [2.9, 0.37, -2.6],
       }, {
         frame: 613,
-        position: [2.9, 0.17, -2.6],
+        position: [2.9, 0.37, -2.6],
       }],
       roughness: 0.9,
     }, {
@@ -1162,7 +1163,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 613,
         position: [2.9, 4.6, -1.55],
       }],
-      opacity: 0.16,
+      opacity: 0.07,
       roughness: 0.1,
     }, {
       id: 'frame-top',
@@ -1180,14 +1181,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       id: 'frame-bottom',
       shape: 'box',
-      size: [5.9, 0.6, 0.55],
+      size: [5.9, 0.28, 0.55],
       color: '#92400E',
       keyframes: [{
         frame: 518,
-        position: [2.9, 0.3, -1.55],
+        position: [2.9, 0.14, -1.55],
       }, {
         frame: 613,
-        position: [2.9, 0.3, -1.55],
+        position: [2.9, 0.14, -1.55],
       }],
       roughness: 0.5,
     }, {
@@ -1232,14 +1233,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       id: 'frame-trim-bottom',
       shape: 'box',
-      size: [5.1, 0.18, 0.6],
+      size: [5.1, 0.16, 0.6],
       color: '#D97706',
       keyframes: [{
         frame: 518,
-        position: [2.9, 0.68, -1.5],
+        position: [2.9, 0.36, -1.5],
       }, {
         frame: 613,
-        position: [2.9, 0.68, -1.5],
+        position: [2.9, 0.36, -1.5],
       }],
       roughness: 0.35,
     }, {
@@ -1254,7 +1255,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 613,
         position: [1.8, 7.3, -1.38],
       }],
-      opacity: 0.38,
+      opacity: 0.26,
       rotation: [0, 0, -0.7],
       roughness: 0.1,
     }, {
@@ -1269,7 +1270,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 613,
         position: [4.0, 2.7, -1.38],
       }],
-      opacity: 0.3,
+      opacity: 0.2,
       rotation: [0, 0, -0.7],
       roughness: 0.1,
     }, {
@@ -1379,25 +1380,25 @@ export const CURRENT_STORY: MotionBlocksStory = {
       }],
       reflection: [{
         frame: 518,
-        position: [2.9, 0.35, -2.15],
+        position: [2.9, 0.55, -2.15],
         rotationY: -0.5,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 558,
-        position: [2.9, 0.35, -2.15],
+        position: [2.9, 0.55, -2.15],
         rotationY: 3.1416,
         anim: 'idle',
         expression: 'shocked',
       }, {
         frame: 570,
-        position: [2.9, 0.35, -2.15],
+        position: [2.9, 0.55, -2.15],
         rotationY: 3.1416,
         anim: 'celebrate',
         expression: 'laugh',
       }, {
         frame: 613,
-        position: [2.9, 0.35, -2.15],
+        position: [2.9, 0.55, -2.15],
         rotationY: 3.1416,
         anim: 'celebrate',
         expression: 'laugh',
@@ -1412,104 +1413,104 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 613,
       endFrame: 685,
-      fromPos: [0, 7.4, 23],
-      toPos: [0, 7.4, 23],
-      fromTarget: [0, 4.8, -1],
-      toTarget: [0, 4.8, -1],
+      fromPos: [0, 7.6, 23],
+      toPos: [0, 7.3, 22],
+      fromTarget: [0, 4.9, -1],
+      toTarget: [0, 4.9, -1],
       fov: 58,
     }, {
       startFrame: 685,
       endFrame: 758,
-      fromPos: [-0.5, 5.0, 7.5],
-      toPos: [-0.5, 4.8, 6.3],
-      fromTarget: [-0.5, 4.4, 0.5],
-      toTarget: [-0.5, 4.4, 0.5],
-      fov: 44,
+      fromPos: [0, 7.4, 18.5],
+      toPos: [0, 7.1, 17.5],
+      fromTarget: [0, 4.8, -1],
+      toTarget: [0, 4.8, -1],
+      fov: 54,
     }, {
       startFrame: 758,
       endFrame: 830,
-      fromPos: [4.0, 5.0, 7.5],
-      toPos: [4.0, 4.8, 6.3],
-      fromTarget: [4.0, 4.4, 0.5],
-      toTarget: [4.0, 4.4, 0.5],
-      fov: 44,
+      fromPos: [-4.8, 7.9, 18.5],
+      toPos: [-4.4, 7.6, 17.7],
+      fromTarget: [0.4, 5.0, -1],
+      toTarget: [0.4, 5.0, -1],
+      fov: 54,
     }, {
       startFrame: 830,
       endFrame: 903,
-      fromPos: [0, 7.4, 23],
-      toPos: [0, 7.4, 23],
-      fromTarget: [0, 4.8, -1],
-      toTarget: [0, 4.8, -1],
+      fromPos: [0, 7.6, 23],
+      toPos: [0, 7.3, 22],
+      fromTarget: [0, 4.9, -1],
+      toTarget: [0, 4.9, -1],
       fov: 58,
     }, {
       startFrame: 903,
       endFrame: 975,
-      fromPos: [-0.5, 5.0, 7.5],
-      toPos: [-0.5, 4.8, 6.3],
-      fromTarget: [-0.5, 4.4, 0.5],
-      toTarget: [-0.5, 4.4, 0.5],
-      fov: 44,
+      fromPos: [0, 7.4, 18.5],
+      toPos: [0, 7.1, 17.5],
+      fromTarget: [0, 4.8, -1],
+      toTarget: [0, 4.8, -1],
+      fov: 54,
     }],
     characters: {
       hero: [{
         frame: 613,
-        position: [-0.5, 0.0, 0.5],
+        position: [-2.6, 0.0, 0.5],
         rotationY: 0.3,
         anim: 'point',
         expression: 'shocked',
       }, {
         frame: 813,
-        position: [-0.5, 0.0, 0.5],
+        position: [-2.6, 0.0, 0.5],
         rotationY: 0.3,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 838,
-        position: [-0.5, 1.1, 0.5],
+        position: [-2.6, 1.1, 0.5],
         rotationY: 0.3,
         anim: 'jump',
         expression: 'laugh',
       }, {
         frame: 852,
-        position: [-0.5, 0.0, 0.5],
+        position: [-2.6, 0.0, 0.5],
         rotationY: 0.3,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 975,
-        position: [-0.5, 0.0, 0.5],
+        position: [-2.6, 0.0, 0.5],
         rotationY: 0.3,
         anim: 'idle',
         expression: 'smile',
       }],
       teacher: [{
         frame: 613,
-        position: [4.0, 0.0, 0.5],
+        position: [2.6, 0.0, 0.5],
         rotationY: -0.4,
         anim: 'point',
         expression: 'deadpan',
         prop: 'pointer',
       }, {
         frame: 813,
-        position: [4.0, 0.0, 0.5],
+        position: [2.6, 0.0, 0.5],
         rotationY: -0.4,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 838,
-        position: [4.0, 1.1, 0.5],
+        position: [2.6, 1.1, 0.5],
         rotationY: -0.4,
         anim: 'jump',
         expression: 'laugh',
       }, {
         frame: 852,
-        position: [4.0, 0.0, 0.5],
+        position: [2.6, 0.0, 0.5],
         rotationY: -0.4,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 975,
-        position: [4.0, 0.0, 0.5],
+        position: [2.6, 0.0, 0.5],
         rotationY: -0.4,
         anim: 'idle',
         expression: 'smile',
@@ -1524,38 +1525,38 @@ export const CURRENT_STORY: MotionBlocksStory = {
     cameraShots: [{
       startFrame: 975,
       endFrame: 1053,
-      fromPos: [0.0, 6.6, 20.4],
-      toPos: [0.0, 6.3, 19.2],
-      fromTarget: [0.0, 4.3, -0.6],
-      toTarget: [0.0, 4.3, -0.6],
+      fromPos: [0.9, 6.8, 23.8],
+      toPos: [0.9, 6.5, 22.6],
+      fromTarget: [0.9, 4.3, -0.2],
+      toTarget: [0.9, 4.3, -0.2],
       fov: 54,
     }],
     fx: [{
       id: 'mirror-backdrop',
       shape: 'box',
       size: [5.2, 8.6, 0.2],
-      color: '#DBEAFE',
+      color: '#BFDBFE',
       keyframes: [{
         frame: 975,
-        position: [2.9, 4.6, -3.95],
+        position: [4.5, 4.6, -2.75],
       }, {
         frame: 1053,
-        position: [2.9, 4.6, -3.95],
+        position: [4.5, 4.6, -2.75],
       }],
-      emissive: '#BFDBFE',
+      emissive: '#93C5FD',
       emissiveIntensity: 0.35,
       roughness: 0.9,
     }, {
       id: 'mirror-floor',
       shape: 'box',
-      size: [5.2, 0.35, 2.2],
+      size: [5.2, 0.36, 2.2],
       color: '#EFF6FF',
       keyframes: [{
         frame: 975,
-        position: [2.9, 0.17, -2.6],
+        position: [4.5, 0.37, -1.4],
       }, {
         frame: 1053,
-        position: [2.9, 0.17, -2.6],
+        position: [4.5, 0.37, -1.4],
       }],
       roughness: 0.9,
     }, {
@@ -1565,12 +1566,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#BAE6FD',
       keyframes: [{
         frame: 975,
-        position: [2.9, 4.6, -1.55],
+        position: [4.5, 4.6, -0.35],
       }, {
         frame: 1053,
-        position: [2.9, 4.6, -1.55],
+        position: [4.5, 4.6, -0.35],
       }],
-      opacity: 0.16,
+      opacity: 0.07,
       roughness: 0.1,
     }, {
       id: 'frame-top',
@@ -1579,23 +1580,23 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#92400E',
       keyframes: [{
         frame: 975,
-        position: [2.9, 9.05, -1.55],
+        position: [4.5, 9.05, -0.35],
       }, {
         frame: 1053,
-        position: [2.9, 9.05, -1.55],
+        position: [4.5, 9.05, -0.35],
       }],
       roughness: 0.5,
     }, {
       id: 'frame-bottom',
       shape: 'box',
-      size: [5.9, 0.6, 0.55],
+      size: [5.9, 0.28, 0.55],
       color: '#92400E',
       keyframes: [{
         frame: 975,
-        position: [2.9, 0.3, -1.55],
+        position: [4.5, 0.14, -0.35],
       }, {
         frame: 1053,
-        position: [2.9, 0.3, -1.55],
+        position: [4.5, 0.14, -0.35],
       }],
       roughness: 0.5,
     }, {
@@ -1605,10 +1606,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#92400E',
       keyframes: [{
         frame: 975,
-        position: [0.25, 4.65, -1.55],
+        position: [1.85, 4.65, -0.35],
       }, {
         frame: 1053,
-        position: [0.25, 4.65, -1.55],
+        position: [1.85, 4.65, -0.35],
       }],
       roughness: 0.5,
     }, {
@@ -1618,10 +1619,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#92400E',
       keyframes: [{
         frame: 975,
-        position: [5.55, 4.65, -1.55],
+        position: [7.15, 4.65, -0.35],
       }, {
         frame: 1053,
-        position: [5.55, 4.65, -1.55],
+        position: [7.15, 4.65, -0.35],
       }],
       roughness: 0.5,
     }, {
@@ -1631,23 +1632,23 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#D97706',
       keyframes: [{
         frame: 975,
-        position: [2.9, 8.68, -1.5],
+        position: [4.5, 8.68, -0.3],
       }, {
         frame: 1053,
-        position: [2.9, 8.68, -1.5],
+        position: [4.5, 8.68, -0.3],
       }],
       roughness: 0.35,
     }, {
       id: 'frame-trim-bottom',
       shape: 'box',
-      size: [5.1, 0.18, 0.6],
+      size: [5.1, 0.16, 0.6],
       color: '#D97706',
       keyframes: [{
         frame: 975,
-        position: [2.9, 0.68, -1.5],
+        position: [4.5, 0.36, -0.3],
       }, {
         frame: 1053,
-        position: [2.9, 0.68, -1.5],
+        position: [4.5, 0.36, -0.3],
       }],
       roughness: 0.35,
     }, {
@@ -1657,12 +1658,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#FFFFFF',
       keyframes: [{
         frame: 975,
-        position: [1.8, 7.3, -1.38],
+        position: [3.4, 7.3, -0.18],
       }, {
         frame: 1053,
-        position: [1.8, 7.3, -1.38],
+        position: [3.4, 7.3, -0.18],
       }],
-      opacity: 0.38,
+      opacity: 0.26,
       rotation: [0, 0, -0.7],
       roughness: 0.1,
     }, {
@@ -1672,12 +1673,12 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#FFFFFF',
       keyframes: [{
         frame: 975,
-        position: [4.0, 2.7, -1.38],
+        position: [5.6, 2.7, -0.18],
       }, {
         frame: 1053,
-        position: [4.0, 2.7, -1.38],
+        position: [5.6, 2.7, -0.18],
       }],
-      opacity: 0.3,
+      opacity: 0.2,
       rotation: [0, 0, -0.7],
       roughness: 0.1,
     }, {
@@ -1687,10 +1688,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#92400E',
       keyframes: [{
         frame: 975,
-        position: [0.7, 0.18, -0.85],
+        position: [2.3, 0.18, 0.35],
       }, {
         frame: 1053,
-        position: [0.7, 0.18, -0.85],
+        position: [2.3, 0.18, 0.35],
       }],
       roughness: 0.5,
     }, {
@@ -1700,10 +1701,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       color: '#92400E',
       keyframes: [{
         frame: 975,
-        position: [5.1, 0.18, -0.85],
+        position: [6.7, 0.18, 0.35],
       }, {
         frame: 1053,
-        position: [5.1, 0.18, -0.85],
+        position: [6.7, 0.18, 0.35],
       }],
       roughness: 0.5,
     }, {
@@ -1714,10 +1715,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.35,
       keyframes: [{
         frame: 975,
-        position: [0.25, 9.05, -1.5],
+        position: [1.85, 9.05, -0.3],
       }, {
         frame: 1053,
-        position: [0.25, 9.05, -1.5],
+        position: [1.85, 9.05, -0.3],
       }],
     }, {
       id: 'corner-1',
@@ -1727,10 +1728,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.35,
       keyframes: [{
         frame: 975,
-        position: [5.55, 9.05, -1.5],
+        position: [7.15, 9.05, -0.3],
       }, {
         frame: 1053,
-        position: [5.55, 9.05, -1.5],
+        position: [7.15, 9.05, -0.3],
       }],
     }, {
       id: 'corner-2',
@@ -1740,10 +1741,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.35,
       keyframes: [{
         frame: 975,
-        position: [0.25, 0.3, -1.5],
+        position: [1.85, 0.3, -0.3],
       }, {
         frame: 1053,
-        position: [0.25, 0.3, -1.5],
+        position: [1.85, 0.3, -0.3],
       }],
     }, {
       id: 'corner-3',
@@ -1753,35 +1754,35 @@ export const CURRENT_STORY: MotionBlocksStory = {
       roughness: 0.35,
       keyframes: [{
         frame: 975,
-        position: [5.55, 0.3, -1.5],
+        position: [7.15, 0.3, -0.3],
       }, {
         frame: 1053,
-        position: [5.55, 0.3, -1.5],
+        position: [7.15, 0.3, -0.3],
       }],
     }],
     characters: {
       hero: [{
         frame: 975,
-        position: [-2.9, 0.0, 1.2],
-        rotationY: 2.0946,
+        position: [-3.4, 0.0, 1.6],
+        rotationY: 1.883,
         anim: 'wave',
         expression: 'smile',
       }, {
         frame: 1053,
-        position: [-2.9, 0.0, 1.2],
-        rotationY: 2.0946,
+        position: [-3.4, 0.0, 1.6],
+        rotationY: 1.883,
         anim: 'wave',
         expression: 'smile',
       }],
       reflection: [{
         frame: 975,
-        position: [2.9, 0.35, -2.15],
+        position: [4.5, 0.55, -0.95],
         rotationY: -0.5,
         anim: 'wave',
         expression: 'smile',
       }, {
         frame: 1053,
-        position: [2.9, 0.35, -2.15],
+        position: [4.5, 0.55, -0.95],
         rotationY: -0.5,
         anim: 'wave',
         expression: 'smile',
@@ -1806,7 +1807,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       id: 'mirror-backdrop',
       shape: 'box',
       size: [5.2, 8.6, 0.2],
-      color: '#DBEAFE',
+      color: '#BFDBFE',
       keyframes: [{
         frame: 1053,
         position: [2.9, 4.6, -3.95],
@@ -1814,20 +1815,20 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 1127,
         position: [2.9, 4.6, -3.95],
       }],
-      emissive: '#BFDBFE',
+      emissive: '#93C5FD',
       emissiveIntensity: 0.35,
       roughness: 0.9,
     }, {
       id: 'mirror-floor',
       shape: 'box',
-      size: [5.2, 0.35, 2.2],
+      size: [5.2, 0.36, 2.2],
       color: '#EFF6FF',
       keyframes: [{
         frame: 1053,
-        position: [2.9, 0.17, -2.6],
+        position: [2.9, 0.37, -2.6],
       }, {
         frame: 1127,
-        position: [2.9, 0.17, -2.6],
+        position: [2.9, 0.37, -2.6],
       }],
       roughness: 0.9,
     }, {
@@ -1842,7 +1843,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 1127,
         position: [2.9, 4.6, -1.55],
       }],
-      opacity: 0.16,
+      opacity: 0.07,
       roughness: 0.1,
     }, {
       id: 'frame-top',
@@ -1860,14 +1861,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       id: 'frame-bottom',
       shape: 'box',
-      size: [5.9, 0.6, 0.55],
+      size: [5.9, 0.28, 0.55],
       color: '#92400E',
       keyframes: [{
         frame: 1053,
-        position: [2.9, 0.3, -1.55],
+        position: [2.9, 0.14, -1.55],
       }, {
         frame: 1127,
-        position: [2.9, 0.3, -1.55],
+        position: [2.9, 0.14, -1.55],
       }],
       roughness: 0.5,
     }, {
@@ -1912,14 +1913,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       id: 'frame-trim-bottom',
       shape: 'box',
-      size: [5.1, 0.18, 0.6],
+      size: [5.1, 0.16, 0.6],
       color: '#D97706',
       keyframes: [{
         frame: 1053,
-        position: [2.9, 0.68, -1.5],
+        position: [2.9, 0.36, -1.5],
       }, {
         frame: 1127,
-        position: [2.9, 0.68, -1.5],
+        position: [2.9, 0.36, -1.5],
       }],
       roughness: 0.35,
     }, {
@@ -1934,7 +1935,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 1127,
         position: [1.8, 7.3, -1.38],
       }],
-      opacity: 0.38,
+      opacity: 0.26,
       rotation: [0, 0, -0.7],
       roughness: 0.1,
     }, {
@@ -1949,7 +1950,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 1127,
         position: [4.0, 2.7, -1.38],
       }],
-      opacity: 0.3,
+      opacity: 0.2,
       rotation: [0, 0, -0.7],
       roughness: 0.1,
     }, {
@@ -2054,13 +2055,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
       }],
       reflection: [{
         frame: 1053,
-        position: [2.9, 0.35, -2.15],
+        position: [2.9, 0.55, -2.15],
         rotationY: -0.5,
         anim: 'wave',
         expression: 'shocked',
       }, {
         frame: 1127,
-        position: [2.9, 0.35, -2.15],
+        position: [2.9, 0.55, -2.15],
         rotationY: -0.5,
         anim: 'wave',
         expression: 'shocked',

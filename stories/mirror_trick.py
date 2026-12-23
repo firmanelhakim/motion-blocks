@@ -74,14 +74,20 @@ CAST = {
     "hero": dict(LOOK),
     # Identical twin of the look, but paler top + slightly smaller:
     # behind glass it must read as the same boy, washed by the mirror.
-    "reflection": {**LOOK, "top": {"style": "tshirt", "color": "sky", "secondary": "cream"},
+    "reflection": {**LOOK, "hair": {"style": "sidePart", "color": "black",
+                                    "highlight": "#23120B"},
                    "scale": 0.94},
     "teacher": {"extends": "teacher_woman", "skin": "fair",
                 "hair": {"style": "bun", "color": "blonde"}},
 }
 
 HERO_P = [-2.9, 0, 1.2]
-REFL_P = [2.9, 0.35, -2.15]
+REFL_P = [2.9, 0.55, -2.15]
+# Living-room staging shifted right/forward so the fixed coffee table
+# (x -2.1..2.1, z -2.4..-0.4, mug x=0.8) clears the mirror outline/stand.
+HERO_L = [-3.4, 0, 1.6]
+REFL_L = [4.5, 0.55, -0.95]
+HERO_L_TO_MIRROR = face(HERO_L, REFL_L)
 HERO_TO_MIRROR = face(HERO_P, REFL_P)      # ~2.13 rad, back 3/4 to camera
 REFL_TO_HERO = face(REFL_P, HERO_P)        # ~-0.98 rad
 
@@ -101,53 +107,61 @@ def box(fid, a, b, pos, size, color, opacity=None, emissive=None, rotation=None,
     return d
 
 
-def mirror_fx(a, b):
-    """Giant standing mirror, centre x=2.9: gold frame, pale backdrop
+def mirror_fx(a, b, dx=0.0, dz=0.0):
+    """Giant standing mirror, centre x=2.9+dx: gold frame, pale backdrop
     panel BEHIND the reflection, translucent glass + shine stripes in
-    FRONT of it. The reflection (z=-2.7) is sandwiched between backdrop
-    (z=-3.95) and glass (z=-1.55), wholly inside the frame outline."""
+    FRONT of it. Sill is low (top y=0.28) and the mirror floor top is
+    y=0.55 = reflection feet, so shoes show whole inside the glass."""
     frame = "#92400E"
     gold = "#D97706"
+    def B(fid, pos, size, color, **kw):
+        return box(fid, a, b, [pos[0] + dx, pos[1], pos[2] + dz], size, color, **kw)
     fx = [
-        box("mirror-backdrop", a, b, [2.9, 4.6, -3.95], [5.2, 8.6, 0.2], "#DBEAFE",
-            emissive="#BFDBFE", rough=0.9),
-        box("mirror-floor", a, b, [2.9, 0.17, -2.6], [5.2, 0.35, 2.2], "#EFF6FF", rough=0.9),
-        box("mirror-glass", a, b, [2.9, 4.6, -1.55], [5.0, 8.4, 0.08], "#BAE6FD",
-            opacity=0.16, rough=0.1),
-        box("frame-top", a, b, [2.9, 9.05, -1.55], [5.9, 0.6, 0.55], frame, rough=0.5),
-        box("frame-bottom", a, b, [2.9, 0.3, -1.55], [5.9, 0.6, 0.55], frame, rough=0.5),
-        box("frame-left", a, b, [0.25, 4.65, -1.55], [0.6, 9.3, 0.55], frame, rough=0.5),
-        box("frame-right", a, b, [5.55, 4.65, -1.55], [0.6, 9.3, 0.55], frame, rough=0.5),
-        box("frame-trim-top", a, b, [2.9, 8.68, -1.5], [5.1, 0.18, 0.6], gold, rough=0.35),
-        box("frame-trim-bottom", a, b, [2.9, 0.68, -1.5], [5.1, 0.18, 0.6], gold, rough=0.35),
-        # diagonal shine stripes on the glass, in front of the reflection
-        box("shine-1", a, b, [1.8, 7.3, -1.38], [3.1, 0.5, 0.06], "#FFFFFF",
-            opacity=0.38, rotation=[0, 0, -0.7], rough=0.1),
-        box("shine-2", a, b, [4.0, 2.7, -1.38], [3.1, 0.38, 0.06], "#FFFFFF",
-            opacity=0.30, rotation=[0, 0, -0.7], rough=0.1),
-        # stand feet
-        box("stand-l", a, b, [0.7, 0.18, -0.85], [0.7, 0.36, 1.6], frame, rough=0.5),
-        box("stand-r", a, b, [5.1, 0.18, -0.85], [0.7, 0.36, 1.6], frame, rough=0.5),
+        B("mirror-backdrop", [2.9, 4.6, -3.95], [5.2, 8.6, 0.2], "#BFDBFE",
+          emissive="#93C5FD", rough=0.9),
+        B("mirror-floor", [2.9, 0.37, -2.6], [5.2, 0.36, 2.2], "#EFF6FF", rough=0.9),
+        B("mirror-glass", [2.9, 4.6, -1.55], [5.0, 8.4, 0.08], "#BAE6FD",
+          opacity=0.07, rough=0.1),
+        B("frame-top", [2.9, 9.05, -1.55], [5.9, 0.6, 0.55], frame, rough=0.5),
+        B("frame-bottom", [2.9, 0.14, -1.55], [5.9, 0.28, 0.55], frame, rough=0.5),
+        B("frame-left", [0.25, 4.65, -1.55], [0.6, 9.3, 0.55], frame, rough=0.5),
+        B("frame-right", [5.55, 4.65, -1.55], [0.6, 9.3, 0.55], frame, rough=0.5),
+        B("frame-trim-top", [2.9, 8.68, -1.5], [5.1, 0.18, 0.6], gold, rough=0.35),
+        B("frame-trim-bottom", [2.9, 0.36, -1.5], [5.1, 0.16, 0.6], gold, rough=0.35),
+        B("shine-1", [1.8, 7.3, -1.38], [3.1, 0.5, 0.06], "#FFFFFF",
+          opacity=0.26, rotation=[0, 0, -0.7], rough=0.1),
+        B("shine-2", [4.0, 2.7, -1.38], [3.1, 0.38, 0.06], "#FFFFFF",
+          opacity=0.20, rotation=[0, 0, -0.7], rough=0.1),
+        B("stand-l", [0.7, 0.18, -0.85], [0.7, 0.36, 1.6], frame, rough=0.5),
+        B("stand-r", [5.1, 0.18, -0.85], [0.7, 0.36, 1.6], frame, rough=0.5),
     ]
     for i, (cx, cy) in enumerate([(0.25, 9.05), (5.55, 9.05), (0.25, 0.3), (5.55, 0.3)]):
         fx.append({"id": f"corner-{i}", "shape": "sphere", "radius": 0.42, "color": gold,
                    "roughness": 0.35,
-                   "keyframes": [{"frame": a, "position": [cx, cy, -1.5]},
-                                 {"frame": b, "position": [cx, cy, -1.5]}]})
+                   "keyframes": [{"frame": a, "position": [cx + dx, cy, -1.5 + dz]},
+                                 {"frame": b, "position": [cx + dx, cy, -1.5 + dz]}]})
     return fx
+
+
+def refl_shot(a, b, pos):
+    """Reflection 'close-up' wide enough to keep frame/glass context and
+    whole arms: mirror sides + top/bottom frame stay in shot."""
+    x, _, z = pos
+    return shot(a, b, [x, 5.6, z + 11.0], [x, 5.3, z + 10.2],
+                [x, 4.3, z], [x, 4.3, z], 50)
 
 
 def glove_fx(a, b, tag, cx, cy, z, color, thumb_side):
     """Simple mitten glove: palm + 3 fingers + cuff + thumb on one side.
     thumb_side=+1 thumb screen-right (normal glove), -1 thumb
     screen-left (inside-out / mirrored glove)."""
-    fx = [box(f"{tag}-palm", a, b, [cx, cy, z], [1.15, 1.35, 0.35], color, rough=0.8),
-          box(f"{tag}-cuff", a, b, [cx, cy - 0.85, z], [1.25, 0.4, 0.4], "#F8FAFC", rough=0.8),
-          box(f"{tag}-thumb", a, b, [cx + thumb_side * 0.72, cy - 0.15, z],
-              [0.38, 0.85, 0.35], color, rotation=[0, 0, -thumb_side * 0.55], rough=0.8)]
-    for i, dx in enumerate((-0.38, 0.0, 0.38)):
-        fx.append(box(f"{tag}-finger{i}", a, b, [cx + dx, cy + 0.95, z],
-                      [0.32, 0.65, 0.35], color, rough=0.8))
+    fx = [box(f"{tag}-palm", a, b, [cx, cy, z], [1.35, 1.55, 0.35], color, rough=0.8),
+          box(f"{tag}-cuff", a, b, [cx, cy - 0.98, z], [1.45, 0.4, 0.4], "#F8FAFC", rough=0.8),
+          box(f"{tag}-thumb", a, b, [cx + thumb_side * 0.88, cy - 0.18, z],
+              [0.44, 1.0, 0.35], color, rotation=[0, 0, -thumb_side * 0.55], rough=0.8)]
+    for i, dx in enumerate((-0.45, 0.0, 0.45)):
+        fx.append(box(f"{tag}-finger{i}", a, b, [cx + dx, cy + 1.08, z],
+                      [0.38, 0.75, 0.35], color, rough=0.8))
     return fx
 
 
@@ -160,8 +174,8 @@ def hook_scene(T, a, b, scene_id):
         "startFrame": a, "endFrame": b,
         "cameraShots": cover(a, b, [
             lambda x, y: medium(x, y, [0.0, 0, -0.6], dist=21.0, height=6.6, fov=54),
-            lambda x, y: close_up(x, y, REFL_P, dist=8.0),
-            lambda x, y: medium(x, y, [-0.4, 0, 0], dist=18.5, height=6.2, fov=52),
+            lambda x, y: refl_shot(x, y, REFL_P),
+            lambda x, y: medium(x, y, [0.2, 0, 0], dist=20.5, height=6.4, fov=52),
         ], target_sec=2.5),
         "fx": mirror_fx(a, b),
         "characters": {
@@ -185,24 +199,27 @@ def scenes(T):
     out = [hook_scene(T, 0, S2, "hook")]
 
     # 2. LIVING ROOM - front/back flip, glove inside out -------------------
+    # Reflection logic: hero FACES the mirror the whole scene (back 3/4 to
+    # camera), reflection faces him front-on - never both front-on.
     out.append({
         "id": "secret", "location": "living_room", "variant": "blue",
         "startFrame": S2, "endFrame": S3,
         "cameraShots": cover(S2, S3, [
-            lambda x, y: close_up(x, y, HERO_P),
-            lambda x, y: medium(x, y, [0.0, 0, -0.6], dist=21.0, height=6.6, fov=54),
-            lambda x, y: close_up(x, y, REFL_P, dist=8.0),
+            lambda x, y: medium(x, y, [0.9, 0, -0.2], dist=24.0, height=6.8, fov=54),
+            lambda x, y: refl_shot(x, y, REFL_L),
+            lambda x, y: medium(x, y, [0.9, 0, -0.2], dist=24.0, height=6.2, fov=54,
+                                 drift=(0.8, 0.3, -1.0)),
         ], target_sec=2.5),
-        "fx": mirror_fx(S2, S3)
-              + glove_fx(S2, S3, "glove-real", -4.7, 7.6, 0.6, "#DC2626", +1)
-              + glove_fx(S2, S3, "glove-mirror", 4.55, 7.6, -2.2, "#FCA5A5", -1),
+        "fx": mirror_fx(S2, S3, dx=1.6, dz=1.2)
+              + glove_fx(S2, S3, "glove-real", -4.1, 6.95, 0.9, "#DC2626", +1)
+              + glove_fx(S2, S3, "glove-mirror", 5.95, 6.95, -1.0, "#F472B6", -1),
         "characters": {
-            "hero": [kf(S2, HERO_P, 0.35, "idle", "deadpan"),
-                     kf(B["b4"], HERO_P, 0.35, "celebrate", "smile"),
-                     kf(S3, HERO_P, 0.35, "celebrate", "smile")],
-            "reflection": [kf(S2, REFL_P, -0.35, "idle", "deadpan"),
-                           kf(B["b4"], REFL_P, -0.35, "celebrate", "smile"),
-                           kf(S3, REFL_P, -0.35, "celebrate", "smile")],
+            "hero": [kf(S2, HERO_L, HERO_L_TO_MIRROR, "idle", "deadpan"),
+                     kf(B["b4"], HERO_L, HERO_L_TO_MIRROR, "celebrate", "smile"),
+                     kf(S3, HERO_L, HERO_L_TO_MIRROR, "celebrate", "smile")],
+            "reflection": [kf(S2, REFL_L, -0.5, "idle", "deadpan"),
+                           kf(B["b4"], REFL_L, -0.5, "celebrate", "smile"),
+                           kf(S3, REFL_L, -0.5, "celebrate", "smile")],
         },
     })
 
@@ -212,8 +229,8 @@ def scenes(T):
         "startFrame": S3, "endFrame": S4,
         "cameraShots": cover(S3, S4, [
             lambda x, y: medium(x, y, [0.0, 0, -0.6], dist=21.0, height=6.6, fov=54),
-            lambda x, y: close_up(x, y, REFL_P, dist=8.0),
-            lambda x, y: medium(x, y, [-0.4, 0, 0], dist=18.5, height=6.2, fov=52),
+            lambda x, y: refl_shot(x, y, REFL_P),
+            lambda x, y: medium(x, y, [0.2, 0, 0], dist=20.5, height=6.4, fov=52),
         ], target_sec=2.5),
         "fx": mirror_fx(S3, S4),
         "characters": {
@@ -233,7 +250,7 @@ def scenes(T):
         "startFrame": S4, "endFrame": S5,
         "cameraShots": cover(S4, S5, [
             lambda x, y: medium(x, y, [0.0, 0, -0.6], dist=21.0, height=6.6, fov=54),
-            lambda x, y: close_up(x, y, HERO_P),
+            lambda x, y: close_up(x, y, HERO_P, dist=18.0, push=0.8, fov=48),
             lambda x, y: medium(x, y, [0.0, 0, -0.6], dist=19.0, height=6.4, fov=52),
         ], target_sec=2.0),  # 2.5 rounds this scene to one 3.7 s shot (rule fail)
         "fx": mirror_fx(S4, S5),
@@ -251,27 +268,29 @@ def scenes(T):
     })
 
     # 5. CLASSROOM - HELLO reads OLLEH; up stays up -------------------------
+    # Actors flank the board centre and cameras stay high/medium so all
+    # three board lines (incl. UP STAYS UP) clear their heads in every shot.
     hop = B["b9"] + 25
     out.append({
         "id": "shirt", "location": "classroom",
         "boardText": ["HELLO", "OLLEH", "UP STAYS UP"],
         "startFrame": S5, "endFrame": S6,
         "cameraShots": cover(S5, S6, [
-            lambda x, y: shot(x, y, [0, 7.4, 23], [0, 7.4, 23], [0, 4.8, -1], [0, 4.8, -1], 58),
-            lambda x, y: close_up(x, y, [-0.5, 0, 0.5]),
-            lambda x, y: close_up(x, y, [4.0, 0, 0.5]),
+            lambda x, y: shot(x, y, [0, 7.6, 23], [0, 7.3, 22], [0, 4.9, -1], [0, 4.9, -1], 58),
+            lambda x, y: shot(x, y, [0, 7.4, 18.5], [0, 7.1, 17.5], [0, 4.8, -1], [0, 4.8, -1], 54),
+            lambda x, y: shot(x, y, [-4.8, 7.9, 18.5], [-4.4, 7.6, 17.7], [0.4, 5.0, -1], [0.4, 5.0, -1], 54),
         ], target_sec=2.5),
         "characters": {
-            "hero": [kf(S5, [-0.5, 0, 0.5], 0.3, "point", "shocked"),
-                     kf(B["b9"], [-0.5, 0, 0.5], 0.3, "idle", "smile"),
-                     kf(hop, [-0.5, 1.1, 0.5], 0.3, "jump", "laugh"),
-                     kf(hop + 14, [-0.5, 0, 0.5], 0.3, "idle", "smile"),
-                     kf(S6, [-0.5, 0, 0.5], 0.3, "idle", "smile")],
-            "teacher": [kf(S5, [4.0, 0, 0.5], -0.4, "point", "deadpan", "pointer"),
-                        kf(B["b9"], [4.0, 0, 0.5], -0.4, "idle", "smile"),
-                        kf(hop, [4.0, 1.1, 0.5], -0.4, "jump", "laugh"),
-                        kf(hop + 14, [4.0, 0, 0.5], -0.4, "idle", "smile"),
-                        kf(S6, [4.0, 0, 0.5], -0.4, "idle", "smile")],
+            "hero": [kf(S5, [-2.6, 0, 0.5], 0.3, "point", "shocked"),
+                     kf(B["b9"], [-2.6, 0, 0.5], 0.3, "idle", "smile"),
+                     kf(hop, [-2.6, 1.1, 0.5], 0.3, "jump", "laugh"),
+                     kf(hop + 14, [-2.6, 0, 0.5], 0.3, "idle", "smile"),
+                     kf(S6, [-2.6, 0, 0.5], 0.3, "idle", "smile")],
+            "teacher": [kf(S5, [2.6, 0, 0.5], -0.4, "point", "deadpan", "pointer"),
+                        kf(B["b9"], [2.6, 0, 0.5], -0.4, "idle", "smile"),
+                        kf(hop, [2.6, 1.1, 0.5], -0.4, "jump", "laugh"),
+                        kf(hop + 14, [2.6, 0, 0.5], -0.4, "idle", "smile"),
+                        kf(S6, [2.6, 0, 0.5], -0.4, "idle", "smile")],
         },
     })
 
@@ -280,17 +299,18 @@ def scenes(T):
         "id": "honest", "location": "living_room", "variant": "blue",
         "startFrame": S6, "endFrame": S7,
         "cameraShots": cover(S6, S7, [
-            lambda x, y: medium(x, y, [0.0, 0, -0.6], dist=21.0, height=6.6, fov=54),
-            lambda x, y: close_up(x, y, REFL_P, dist=8.0),
-            lambda x, y: medium(x, y, [-0.4, 0, 0], dist=18.5, height=6.2, fov=52),
+            lambda x, y: medium(x, y, [0.9, 0, -0.2], dist=24.0, height=6.8, fov=54),
+            lambda x, y: refl_shot(x, y, REFL_L),
+            lambda x, y: medium(x, y, [0.9, 0, -0.2], dist=24.0, height=6.2, fov=54,
+                                 drift=(-0.8, 0.3, -1.0)),
         ], target_sec=2.5),
-        "fx": mirror_fx(S6, S7),
+        "fx": mirror_fx(S6, S7, dx=1.6, dz=1.2),
         "characters": {
-            # hero back to the mirror again so the wave stays mirrored
-            "hero": [kf(S6, HERO_P, HERO_TO_MIRROR, "wave", "smile"),
-                     kf(S7, HERO_P, HERO_TO_MIRROR, "wave", "smile")],
-            "reflection": [kf(S6, REFL_P, -0.5, "wave", "smile"),
-                           kf(S7, REFL_P, -0.5, "wave", "smile")],
+            # hero faces the mirror so the wave stays mirrored
+            "hero": [kf(S6, HERO_L, HERO_L_TO_MIRROR, "wave", "smile"),
+                     kf(S7, HERO_L, HERO_L_TO_MIRROR, "wave", "smile")],
+            "reflection": [kf(S6, REFL_L, -0.5, "wave", "smile"),
+                           kf(S7, REFL_L, -0.5, "wave", "smile")],
         },
     })
 
