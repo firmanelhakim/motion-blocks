@@ -59,56 +59,56 @@ export const CURRENT_STORY: MotionBlocksStory = {
     characters: {
       cat: [{
         frame: 0,
-        position: [-0.85, 8.32, 2.2],
-        rotationY: 1.5708,
+        position: [-1.02, 8.32, 2.2],
+        rotationY: 1.2308,
         rotationZ: 3.1416,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 24,
-        position: [-0.85, 8.0255, 1.8],
-        rotationY: 1.5708,
+        position: [-0.8866, 8.0255, 1.8229],
+        rotationY: 1.2308,
         rotationZ: 2.92,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 52,
-        position: [-0.85, 6.8789, 0.9051],
-        rotationY: 1.5708,
+        position: [-0.6373, 6.8789, 0.963],
+        rotationY: 1.2708,
         rotationZ: 2.35,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 80,
-        position: [-0.85, 4.9, 0.38],
-        rotationY: 1.5708,
+        position: [-0.6942, 4.9, 0.4094],
+        rotationY: 1.3908,
         rotationZ: 1.5708,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 106,
-        position: [-0.85, 2.7183, 0.9594],
-        rotationY: 1.5708,
+        position: [-0.9209, 2.7183, 0.9634],
+        rotationY: 1.4908,
         rotationZ: 0.75,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 126,
-        position: [-0.85, 0.7, 2.2],
+        position: [-1.02, 0.7, 2.2],
         rotationY: 1.5708,
         rotationZ: 0,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 138,
-        position: [-0.85, 0.96, 2.2],
+        position: [-1.02, 0.96, 2.2],
         rotationY: 1.5708,
         rotationZ: 0,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 151,
-        position: [-0.85, 0.7, 2.2],
+        position: [-1.02, 0.7, 2.2],
         rotationY: 1.5708,
         rotationZ: 0,
         anim: 'idle',
@@ -258,21 +258,28 @@ export const CURRENT_STORY: MotionBlocksStory = {
         expression: 'smile',
       }, {
         frame: 236,
-        position: [-0.85, 7.736, 1.0818],
-        rotationY: 1.5708,
+        position: [-0.6829, 7.736, 1.0944],
+        rotationY: 1.4208,
         rotationZ: 2.48,
         anim: 'idle',
         expression: 'smile',
       }, {
-        frame: 275,
-        position: [-0.85, 7.2352, 0.8188],
-        rotationY: 1.1908,
-        rotationZ: 2.28,
+        frame: 272,
+        position: [-0.4037, 7.0326, 1.0799],
+        rotationY: 0.9708,
+        rotationZ: 2.3,
+        anim: 'idle',
+        expression: 'smile',
+      }, {
+        frame: 298,
+        position: [-1.7379, 6.9309, 0.8402],
+        rotationY: 2.0508,
+        rotationZ: 2.14,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 314,
-        position: [-0.85, 6.9403, 0.5606],
+        position: [-1.3845, 6.8903, 0.6338],
         rotationY: 1.8708,
         rotationZ: 2.02,
         anim: 'idle',
@@ -415,7 +422,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
       id: 'ring-front',
       shape: 'ring',
       radius: 2.12,
-      tube: 0.15,
+      tube: 0.18,
       arc: 3.6128,
       color: '#14B8A6',
       emissive: '#14B8A6',
@@ -431,11 +438,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 236,
         position: [-0.3, 6.3, 2.2],
       }, {
-        frame: 275,
-        position: [-0.3, 6.05, 2.2],
+        frame: 272,
+        position: [-0.3, 5.82, 2.2],
+      }, {
+        frame: 298,
+        position: [-0.3, 5.95, 2.2],
       }, {
         frame: 314,
-        position: [-0.3, 6.15, 2.2],
+        position: [-0.3, 6.1, 2.2],
       }, {
         frame: 360,
         position: [-0.3, 5.9, 2.2],
@@ -467,314 +477,314 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       id: 'bead-front-0',
       shape: 'box',
-      size: [0.34, 0.34, 0.34],
+      size: [0.46, 0.46, 0.46],
       color: '#14B8A6',
       emissive: '#14B8A6',
       emissiveIntensity: 0.85,
       rotation: [0.6, 0.6, 0],
       keyframes: [{
         frame: 151,
-        position: [-0.3, 8.72, 2.2],
+        position: [-0.3, 8.84, 2.2],
       }, {
         frame: 161,
-        position: [-0.3, 8.2845, 3.4461],
+        position: [-0.3, 8.3816, 3.5166],
       }, {
         frame: 171,
-        position: [-0.3, 7.1939, 4.2162],
+        position: [-0.3, 7.231, 4.3304],
       }, {
         frame: 181,
-        position: [-0.3, 5.853, 4.2162],
+        position: [-0.3, 5.816, 4.3304],
       }, {
         frame: 191,
-        position: [-0.3, 4.7624, 3.4461],
+        position: [-0.3, 4.6654, 3.5166],
       }, {
         frame: 201,
-        position: [-0.3, 4.3258, 2.2],
+        position: [-0.3, 4.2058, 2.2],
       }, {
         frame: 211,
-        position: [-0.3, 4.6891, 0.9539],
+        position: [-0.3, 4.592, 0.8834],
       }, {
         frame: 221,
-        position: [-0.3, 5.7074, 0.1838],
+        position: [-0.3, 5.6703, 0.0696],
       }, {
         frame: 231,
-        position: [-0.3, 6.9759, 0.1838],
+        position: [-0.3, 7.013, 0.0696],
       }, {
         frame: 241,
-        position: [-0.3, 7.9831, 0.9539],
+        position: [-0.3, 8.0455, 0.8834],
       }, {
         frame: 251,
-        position: [-0.3, 8.3238, 2.2],
+        position: [-0.3, 8.34, 2.2],
       }, {
         frame: 261,
-        position: [-0.3, 7.8549, 3.4461],
+        position: [-0.3, 7.7789, 3.5166],
       }, {
         frame: 271,
-        position: [-0.3, 6.7308, 4.2162],
+        position: [-0.3, 6.5255, 4.3304],
       }, {
         frame: 281,
-        position: [-0.3, 5.4103, 4.2162],
+        position: [-0.3, 5.1728, 4.3304],
       }, {
         frame: 291,
-        position: [-0.3, 4.3759, 3.4461],
+        position: [-0.3, 4.1028, 3.5166],
       }, {
         frame: 301,
-        position: [-0.3, 3.9967, 2.2],
+        position: [-0.3, 3.7381, 2.2],
       }, {
         frame: 311,
-        position: [-0.3, 4.4272, 0.9539],
+        position: [-0.3, 4.2597, 0.8834],
       }, {
         frame: 321,
-        position: [-0.3, 5.4568, 0.1838],
+        position: [-0.3, 5.3774, 0.0696],
       }, {
         frame: 331,
-        position: [-0.3, 6.7127, 0.1838],
+        position: [-0.3, 6.7183, 0.0696],
       }, {
         frame: 341,
-        position: [-0.3, 7.7184, 0.9539],
+        position: [-0.3, 7.7948, 0.8834],
       }, {
         frame: 351,
-        position: [-0.3, 8.0689, 2.2],
+        position: [-0.3, 8.1791, 2.2],
       }, {
         frame: 361,
-        position: [-0.3, 7.6093, 3.4461],
+        position: [-0.3, 7.7064, 3.5166],
       }, {
         frame: 371,
-        position: [-0.3, 6.4912, 4.2162],
+        position: [-0.3, 6.5282, 4.3304],
       }, {
         frame: 381,
-        position: [-0.3, 5.1228, 4.2162],
+        position: [-0.3, 5.0857, 4.3304],
       }, {
         frame: 391,
-        position: [-0.3, 4.0047, 3.4461],
+        position: [-0.3, 3.9076, 3.5166],
       }, {
         frame: 401,
-        position: [-0.3, 3.5416, 2.2],
+        position: [-0.3, 3.4216, 2.2],
       }, {
         frame: 411,
-        position: [-0.3, 3.8964, 0.9539],
+        position: [-0.3, 3.7993, 0.8834],
       }, {
         frame: 421,
-        position: [-0.3, 4.9083, 0.1838],
+        position: [-0.3, 4.8713, 0.0696],
       }, {
         frame: 431,
-        position: [-0.3, 6.1705, 0.1838],
+        position: [-0.3, 6.2076, 0.0696],
       }, {
         frame: 441,
-        position: [-0.3, 7.1824, 0.9539],
+        position: [-0.3, 7.2795, 0.8834],
       }, {
         frame: 451,
-        position: [-0.3, 7.5392, 2.2],
+        position: [-0.3, 7.6592, 2.2],
       }, {
         frame: 461,
-        position: [-0.3, 7.0911, 3.4461],
+        position: [-0.3, 7.1882, 3.5166],
       }, {
         frame: 471,
-        position: [-0.3, 5.9911, 4.2162],
+        position: [-0.3, 6.0282, 4.3304],
       }, {
         frame: 481,
-        position: [-0.3, 4.6409, 4.2162],
+        position: [-0.3, 4.6038, 4.3304],
       }, {
         frame: 491,
-        position: [-0.3, 3.5409, 3.4461],
+        position: [-0.3, 3.4438, 3.5166],
       }, {
         frame: 501,
-        position: [-0.3, 3.096, 2.2],
+        position: [-0.3, 2.976, 2.2],
       }, {
         frame: 511,
-        position: [-0.3, 3.7867, 0.601],
+        position: [-0.3, 3.7079, 0.5105],
       }, {
         frame: 521,
-        position: [-0.3, 6.4507, 0.5331],
+        position: [-0.3, 6.5248, 0.4387],
       }, {
         frame: 531,
-        position: [-0.3, 6.9858, 3.1743],
+        position: [-0.3, 7.0924, 3.2295],
       }, {
         frame: 541,
-        position: [-0.3, 4.4609, 4.2321],
+        position: [-0.3, 4.4267, 4.3471],
       }, {
         frame: 551,
-        position: [-0.3, 3.2823, 3.3916],
+        position: [-0.3, 3.1831, 3.4591],
       }, {
         frame: 561,
-        position: [-0.3, 3.0408, 2.9804],
+        position: [-0.3, 2.9292, 3.0246],
       }, {
         frame: 571,
-        position: [-0.3, 2.8942, 2.5316],
+        position: [-0.3, 2.7757, 2.5504],
       }, {
         frame: 581,
-        position: [-0.3, 2.8485, 2.0669],
+        position: [-0.3, 2.7287, 2.0593],
       }, {
         frame: 591,
-        position: [-0.3, 3.1792, 1.0084],
+        position: [-0.3, 3.0799, 0.9409],
       }, {
         frame: 601,
-        position: [-0.3, 4.9557, 0.081],
+        position: [-0.3, 4.9595, -0.0389],
       }, {
         frame: 611,
-        position: [-0.3, 6.6748, 1.1208],
+        position: [-0.3, 6.7781, 1.0597],
       }, {
         frame: 621,
-        position: [-0.3, 6.9606, 2.3995],
+        position: [-0.3, 7.0801, 2.4108],
       }],
     }, {
       id: 'bead-front-1',
       shape: 'box',
-      size: [0.34, 0.34, 0.34],
+      size: [0.46, 0.46, 0.46],
       color: '#14B8A6',
       emissive: '#14B8A6',
       emissiveIntensity: 0.85,
       rotation: [0.6, 0.6, 0],
       keyframes: [{
         frame: 151,
-        position: [-0.3, 4.48, 2.2],
+        position: [-0.3, 4.36, 2.2],
       }, {
         frame: 161,
-        position: [-0.3, 4.8543, 0.9539],
+        position: [-0.3, 4.7572, 0.8834],
       }, {
         frame: 171,
-        position: [-0.3, 5.8837, 0.1838],
+        position: [-0.3, 5.8466, 0.0696],
       }, {
         frame: 181,
-        position: [-0.3, 7.1633, 0.1838],
+        position: [-0.3, 7.2004, 0.0696],
       }, {
         frame: 191,
-        position: [-0.3, 8.1927, 0.9539],
+        position: [-0.3, 8.2897, 0.8834],
       }, {
         frame: 201,
-        position: [-0.3, 8.5658, 2.2],
+        position: [-0.3, 8.6858, 2.2],
       }, {
         frame: 211,
-        position: [-0.3, 8.1193, 3.4461],
+        position: [-0.3, 8.2164, 3.5166],
       }, {
         frame: 221,
-        position: [-0.3, 7.0176, 4.2162],
+        position: [-0.3, 7.0547, 4.3304],
       }, {
         frame: 231,
-        position: [-0.3, 5.6657, 4.2162],
+        position: [-0.3, 5.6286, 4.3304],
       }, {
         frame: 241,
-        position: [-0.3, 4.5528, 3.4461],
+        position: [-0.3, 4.4211, 3.5166],
       }, {
         frame: 251,
-        position: [-0.3, 4.0838, 2.2],
+        position: [-0.3, 3.86, 2.2],
       }, {
         frame: 261,
-        position: [-0.3, 4.4246, 0.9539],
+        position: [-0.3, 4.1545, 0.8834],
       }, {
         frame: 271,
-        position: [-0.3, 5.4205, 0.1838],
+        position: [-0.3, 5.1411, 0.0696],
       }, {
         frame: 281,
-        position: [-0.3, 6.7205, 0.1838],
+        position: [-0.3, 6.5572, 0.0696],
       }, {
         frame: 291,
-        position: [-0.3, 7.8061, 0.9539],
+        position: [-0.3, 7.7272, 0.8834],
       }, {
         frame: 301,
-        position: [-0.3, 8.2367, 2.2],
+        position: [-0.3, 8.2181, 2.2],
       }, {
         frame: 311,
-        position: [-0.3, 7.8574, 3.4461],
+        position: [-0.3, 7.8841, 3.5166],
       }, {
         frame: 321,
-        position: [-0.3, 6.7671, 4.2162],
+        position: [-0.3, 6.7618, 4.3304],
       }, {
         frame: 331,
-        position: [-0.3, 5.4025, 4.2162],
+        position: [-0.3, 5.3339, 4.3304],
       }, {
         frame: 341,
-        position: [-0.3, 4.2881, 3.4461],
+        position: [-0.3, 4.1704, 3.5166],
       }, {
         frame: 351,
-        position: [-0.3, 3.8289, 2.2],
+        position: [-0.3, 3.6991, 2.2],
       }, {
         frame: 361,
-        position: [-0.3, 4.1791, 0.9539],
+        position: [-0.3, 4.082, 0.8834],
       }, {
         frame: 371,
-        position: [-0.3, 5.1809, 0.1838],
+        position: [-0.3, 5.1438, 0.0696],
       }, {
         frame: 381,
-        position: [-0.3, 6.433, 0.1838],
+        position: [-0.3, 6.4701, 0.0696],
       }, {
         frame: 391,
-        position: [-0.3, 7.4349, 0.9539],
+        position: [-0.3, 7.532, 0.8834],
       }, {
         frame: 401,
-        position: [-0.3, 7.7816, 2.2],
+        position: [-0.3, 7.9016, 2.2],
       }, {
         frame: 411,
-        position: [-0.3, 7.3267, 3.4461],
+        position: [-0.3, 7.4237, 3.5166],
       }, {
         frame: 421,
-        position: [-0.3, 6.2186, 4.2162],
+        position: [-0.3, 6.2557, 4.3304],
       }, {
         frame: 431,
-        position: [-0.3, 4.8603, 4.2162],
+        position: [-0.3, 4.8232, 4.3304],
       }, {
         frame: 441,
-        position: [-0.3, 3.7522, 3.4461],
+        position: [-0.3, 3.6551, 3.5166],
       }, {
         frame: 451,
-        position: [-0.3, 3.2992, 2.2],
+        position: [-0.3, 3.1792, 2.2],
       }, {
         frame: 461,
-        position: [-0.3, 3.6609, 0.9539],
+        position: [-0.3, 3.5638, 0.8834],
       }, {
         frame: 471,
-        position: [-0.3, 4.6809, 0.1838],
+        position: [-0.3, 4.6438, 0.0696],
       }, {
         frame: 481,
-        position: [-0.3, 5.9511, 0.1838],
+        position: [-0.3, 5.9882, 0.0696],
       }, {
         frame: 491,
-        position: [-0.3, 6.9711, 0.9539],
+        position: [-0.3, 7.0682, 0.8834],
       }, {
         frame: 501,
-        position: [-0.3, 7.336, 2.2],
+        position: [-0.3, 7.456, 2.2],
       }, {
         frame: 511,
-        position: [-0.3, 6.5706, 3.799],
+        position: [-0.3, 6.6494, 3.8895],
       }, {
         frame: 521,
-        position: [-0.3, 3.8309, 3.8669],
+        position: [-0.3, 3.7568, 3.9613],
       }, {
         frame: 531,
-        position: [-0.3, 3.2201, 1.2257],
+        position: [-0.3, 3.1135, 1.1705],
       }, {
         frame: 541,
-        position: [-0.3, 5.6694, 0.1679],
+        position: [-0.3, 5.7036, 0.0529],
       }, {
         frame: 551,
-        position: [-0.3, 6.7891, 1.0084],
+        position: [-0.3, 6.8884, 0.9409],
       }, {
         frame: 561,
-        position: [-0.3, 6.983, 1.4196],
+        position: [-0.3, 7.0946, 1.3754],
       }, {
         frame: 571,
-        position: [-0.3, 7.082, 1.8684],
+        position: [-0.3, 7.2005, 1.8496],
       }, {
         frame: 581,
-        position: [-0.3, 7.0801, 2.3331],
+        position: [-0.3, 7.1999, 2.3407],
       }, {
         frame: 591,
-        position: [-0.3, 6.686, 3.3916],
+        position: [-0.3, 6.7853, 3.4591],
       }, {
         frame: 601,
-        position: [-0.3, 4.8225, 4.319],
+        position: [-0.3, 4.8188, 4.4389],
       }, {
         frame: 611,
-        position: [-0.3, 3.0252, 3.2792],
+        position: [-0.3, 2.9219, 3.3403],
       }, {
         frame: 621,
-        position: [-0.3, 2.7394, 2.0005],
+        position: [-0.3, 2.6199, 1.9892],
       }],
     }, {
       id: 'ring-back',
       shape: 'ring',
       radius: 2.12,
-      tube: 0.15,
+      tube: 0.18,
       arc: 3.6128,
       color: '#F97316',
       emissive: '#F97316',
@@ -790,11 +800,14 @@ export const CURRENT_STORY: MotionBlocksStory = {
         frame: 236,
         position: [-1.7, 6.3, 2.2],
       }, {
-        frame: 275,
-        position: [-1.7, 6.05, 2.2],
+        frame: 272,
+        position: [-1.7, 5.82, 2.2],
+      }, {
+        frame: 298,
+        position: [-1.7, 5.95, 2.2],
       }, {
         frame: 314,
-        position: [-1.7, 6.15, 2.2],
+        position: [-1.7, 6.1, 2.2],
       }, {
         frame: 360,
         position: [-1.7, 5.9, 2.2],
@@ -826,349 +839,349 @@ export const CURRENT_STORY: MotionBlocksStory = {
     }, {
       id: 'bead-back-0',
       shape: 'box',
-      size: [0.34, 0.34, 0.34],
+      size: [0.46, 0.46, 0.46],
       color: '#F97316',
       emissive: '#F97316',
       emissiveIntensity: 0.85,
       rotation: [0.6, 0.6, 0],
       keyframes: [{
         frame: 151,
-        position: [-1.7, 8.72, 2.2],
+        position: [-1.7, 8.84, 2.2],
       }, {
         frame: 161,
-        position: [-1.7, 8.2845, 0.9539],
+        position: [-1.7, 8.3816, 0.8834],
       }, {
         frame: 171,
-        position: [-1.7, 7.1939, 0.1838],
+        position: [-1.7, 7.231, 0.0696],
       }, {
         frame: 181,
-        position: [-1.7, 5.853, 0.1838],
+        position: [-1.7, 5.816, 0.0696],
       }, {
         frame: 191,
-        position: [-1.7, 4.7624, 0.9539],
+        position: [-1.7, 4.6654, 0.8834],
       }, {
         frame: 201,
-        position: [-1.7, 4.3258, 2.2],
+        position: [-1.7, 4.2058, 2.2],
       }, {
         frame: 211,
-        position: [-1.7, 4.6891, 3.4461],
+        position: [-1.7, 4.592, 3.5166],
       }, {
         frame: 221,
-        position: [-1.7, 5.7074, 4.2162],
+        position: [-1.7, 5.6703, 4.3304],
       }, {
         frame: 231,
-        position: [-1.7, 6.9759, 4.2162],
+        position: [-1.7, 7.013, 4.3304],
       }, {
         frame: 241,
-        position: [-1.7, 7.9831, 3.4461],
+        position: [-1.7, 8.0455, 3.5166],
       }, {
         frame: 251,
-        position: [-1.7, 8.3238, 2.2],
+        position: [-1.7, 8.34, 2.2],
       }, {
         frame: 261,
-        position: [-1.7, 7.8549, 0.9539],
+        position: [-1.7, 7.7789, 0.8834],
       }, {
         frame: 271,
-        position: [-1.7, 6.7308, 0.1838],
+        position: [-1.7, 6.5255, 0.0696],
       }, {
         frame: 281,
-        position: [-1.7, 5.4103, 0.1838],
+        position: [-1.7, 5.1728, 0.0696],
       }, {
         frame: 291,
-        position: [-1.7, 4.3759, 0.9539],
+        position: [-1.7, 4.1028, 0.8834],
       }, {
         frame: 301,
-        position: [-1.7, 3.9967, 2.2],
+        position: [-1.7, 3.7381, 2.2],
       }, {
         frame: 311,
-        position: [-1.7, 4.4272, 3.4461],
+        position: [-1.7, 4.2597, 3.5166],
       }, {
         frame: 321,
-        position: [-1.7, 5.4568, 4.2162],
+        position: [-1.7, 5.3774, 4.3304],
       }, {
         frame: 331,
-        position: [-1.7, 6.7127, 4.2162],
+        position: [-1.7, 6.7183, 4.3304],
       }, {
         frame: 341,
-        position: [-1.7, 7.7184, 3.4461],
+        position: [-1.7, 7.7948, 3.5166],
       }, {
         frame: 351,
-        position: [-1.7, 8.0689, 2.2],
+        position: [-1.7, 8.1791, 2.2],
       }, {
         frame: 361,
-        position: [-1.7, 7.6093, 0.9539],
+        position: [-1.7, 7.7064, 0.8834],
       }, {
         frame: 371,
-        position: [-1.7, 6.4912, 0.1838],
+        position: [-1.7, 6.5282, 0.0696],
       }, {
         frame: 381,
-        position: [-1.7, 5.1228, 0.1838],
+        position: [-1.7, 5.0857, 0.0696],
       }, {
         frame: 391,
-        position: [-1.7, 4.0047, 0.9539],
+        position: [-1.7, 3.9076, 0.8834],
       }, {
         frame: 401,
-        position: [-1.7, 3.5416, 2.2],
+        position: [-1.7, 3.4216, 2.2],
       }, {
         frame: 411,
-        position: [-1.7, 3.8964, 3.4461],
+        position: [-1.7, 3.7993, 3.5166],
       }, {
         frame: 421,
-        position: [-1.7, 4.9083, 4.2162],
+        position: [-1.7, 4.8713, 4.3304],
       }, {
         frame: 431,
-        position: [-1.7, 6.1705, 4.2162],
+        position: [-1.7, 6.2076, 4.3304],
       }, {
         frame: 441,
-        position: [-1.7, 7.1824, 3.4461],
+        position: [-1.7, 7.2795, 3.5166],
       }, {
         frame: 451,
-        position: [-1.7, 7.5392, 2.2],
+        position: [-1.7, 7.6592, 2.2],
       }, {
         frame: 461,
-        position: [-1.7, 7.0911, 0.9539],
+        position: [-1.7, 7.1882, 0.8834],
       }, {
         frame: 471,
-        position: [-1.7, 5.9911, 0.1838],
+        position: [-1.7, 6.0282, 0.0696],
       }, {
         frame: 481,
-        position: [-1.7, 4.6409, 0.1838],
+        position: [-1.7, 4.6038, 0.0696],
       }, {
         frame: 491,
-        position: [-1.7, 3.5409, 0.9539],
+        position: [-1.7, 3.4438, 0.8834],
       }, {
         frame: 501,
-        position: [-1.7, 3.096, 2.2],
+        position: [-1.7, 2.976, 2.2],
       }, {
         frame: 511,
-        position: [-1.7, 3.7867, 3.799],
+        position: [-1.7, 3.7079, 3.8895],
       }, {
         frame: 521,
-        position: [-1.7, 6.4507, 3.8669],
+        position: [-1.7, 6.5248, 3.9613],
       }, {
         frame: 531,
-        position: [-1.7, 6.9858, 1.2257],
+        position: [-1.7, 7.0924, 1.1705],
       }, {
         frame: 541,
-        position: [-1.7, 4.4609, 0.1679],
+        position: [-1.7, 4.4267, 0.0529],
       }, {
         frame: 551,
-        position: [-1.7, 3.2823, 1.0084],
+        position: [-1.7, 3.1831, 0.9409],
       }, {
         frame: 561,
-        position: [-1.7, 3.0408, 1.4196],
+        position: [-1.7, 2.9292, 1.3754],
       }, {
         frame: 571,
-        position: [-1.7, 2.8942, 1.8684],
+        position: [-1.7, 2.7757, 1.8496],
       }, {
         frame: 581,
-        position: [-1.7, 2.8485, 2.3331],
+        position: [-1.7, 2.7287, 2.3407],
       }, {
         frame: 591,
-        position: [-1.7, 3.1792, 3.3916],
+        position: [-1.7, 3.0799, 3.4591],
       }, {
         frame: 601,
-        position: [-1.7, 4.9557, 4.319],
+        position: [-1.7, 4.9595, 4.4389],
       }, {
         frame: 611,
-        position: [-1.7, 6.6748, 3.2792],
+        position: [-1.7, 6.7781, 3.3403],
       }, {
         frame: 621,
-        position: [-1.7, 6.9606, 2.0005],
+        position: [-1.7, 7.0801, 1.9892],
       }],
     }, {
       id: 'bead-back-1',
       shape: 'box',
-      size: [0.34, 0.34, 0.34],
+      size: [0.46, 0.46, 0.46],
       color: '#F97316',
       emissive: '#F97316',
       emissiveIntensity: 0.85,
       rotation: [0.6, 0.6, 0],
       keyframes: [{
         frame: 151,
-        position: [-1.7, 4.48, 2.2],
+        position: [-1.7, 4.36, 2.2],
       }, {
         frame: 161,
-        position: [-1.7, 4.8543, 3.4461],
+        position: [-1.7, 4.7572, 3.5166],
       }, {
         frame: 171,
-        position: [-1.7, 5.8837, 4.2162],
+        position: [-1.7, 5.8466, 4.3304],
       }, {
         frame: 181,
-        position: [-1.7, 7.1633, 4.2162],
+        position: [-1.7, 7.2004, 4.3304],
       }, {
         frame: 191,
-        position: [-1.7, 8.1927, 3.4461],
+        position: [-1.7, 8.2897, 3.5166],
       }, {
         frame: 201,
-        position: [-1.7, 8.5658, 2.2],
+        position: [-1.7, 8.6858, 2.2],
       }, {
         frame: 211,
-        position: [-1.7, 8.1193, 0.9539],
+        position: [-1.7, 8.2164, 0.8834],
       }, {
         frame: 221,
-        position: [-1.7, 7.0176, 0.1838],
+        position: [-1.7, 7.0547, 0.0696],
       }, {
         frame: 231,
-        position: [-1.7, 5.6657, 0.1838],
+        position: [-1.7, 5.6286, 0.0696],
       }, {
         frame: 241,
-        position: [-1.7, 4.5528, 0.9539],
+        position: [-1.7, 4.4211, 0.8834],
       }, {
         frame: 251,
-        position: [-1.7, 4.0838, 2.2],
+        position: [-1.7, 3.86, 2.2],
       }, {
         frame: 261,
-        position: [-1.7, 4.4246, 3.4461],
+        position: [-1.7, 4.1545, 3.5166],
       }, {
         frame: 271,
-        position: [-1.7, 5.4205, 4.2162],
+        position: [-1.7, 5.1411, 4.3304],
       }, {
         frame: 281,
-        position: [-1.7, 6.7205, 4.2162],
+        position: [-1.7, 6.5572, 4.3304],
       }, {
         frame: 291,
-        position: [-1.7, 7.8061, 3.4461],
+        position: [-1.7, 7.7272, 3.5166],
       }, {
         frame: 301,
-        position: [-1.7, 8.2367, 2.2],
+        position: [-1.7, 8.2181, 2.2],
       }, {
         frame: 311,
-        position: [-1.7, 7.8574, 0.9539],
+        position: [-1.7, 7.8841, 0.8834],
       }, {
         frame: 321,
-        position: [-1.7, 6.7671, 0.1838],
+        position: [-1.7, 6.7618, 0.0696],
       }, {
         frame: 331,
-        position: [-1.7, 5.4025, 0.1838],
+        position: [-1.7, 5.3339, 0.0696],
       }, {
         frame: 341,
-        position: [-1.7, 4.2881, 0.9539],
+        position: [-1.7, 4.1704, 0.8834],
       }, {
         frame: 351,
-        position: [-1.7, 3.8289, 2.2],
+        position: [-1.7, 3.6991, 2.2],
       }, {
         frame: 361,
-        position: [-1.7, 4.1791, 3.4461],
+        position: [-1.7, 4.082, 3.5166],
       }, {
         frame: 371,
-        position: [-1.7, 5.1809, 4.2162],
+        position: [-1.7, 5.1438, 4.3304],
       }, {
         frame: 381,
-        position: [-1.7, 6.433, 4.2162],
+        position: [-1.7, 6.4701, 4.3304],
       }, {
         frame: 391,
-        position: [-1.7, 7.4349, 3.4461],
+        position: [-1.7, 7.532, 3.5166],
       }, {
         frame: 401,
-        position: [-1.7, 7.7816, 2.2],
+        position: [-1.7, 7.9016, 2.2],
       }, {
         frame: 411,
-        position: [-1.7, 7.3267, 0.9539],
+        position: [-1.7, 7.4237, 0.8834],
       }, {
         frame: 421,
-        position: [-1.7, 6.2186, 0.1838],
+        position: [-1.7, 6.2557, 0.0696],
       }, {
         frame: 431,
-        position: [-1.7, 4.8603, 0.1838],
+        position: [-1.7, 4.8232, 0.0696],
       }, {
         frame: 441,
-        position: [-1.7, 3.7522, 0.9539],
+        position: [-1.7, 3.6551, 0.8834],
       }, {
         frame: 451,
-        position: [-1.7, 3.2992, 2.2],
+        position: [-1.7, 3.1792, 2.2],
       }, {
         frame: 461,
-        position: [-1.7, 3.6609, 3.4461],
+        position: [-1.7, 3.5638, 3.5166],
       }, {
         frame: 471,
-        position: [-1.7, 4.6809, 4.2162],
+        position: [-1.7, 4.6438, 4.3304],
       }, {
         frame: 481,
-        position: [-1.7, 5.9511, 4.2162],
+        position: [-1.7, 5.9882, 4.3304],
       }, {
         frame: 491,
-        position: [-1.7, 6.9711, 3.4461],
+        position: [-1.7, 7.0682, 3.5166],
       }, {
         frame: 501,
-        position: [-1.7, 7.336, 2.2],
+        position: [-1.7, 7.456, 2.2],
       }, {
         frame: 511,
-        position: [-1.7, 6.5706, 0.601],
+        position: [-1.7, 6.6494, 0.5105],
       }, {
         frame: 521,
-        position: [-1.7, 3.8309, 0.5331],
+        position: [-1.7, 3.7568, 0.4387],
       }, {
         frame: 531,
-        position: [-1.7, 3.2201, 3.1743],
+        position: [-1.7, 3.1135, 3.2295],
       }, {
         frame: 541,
-        position: [-1.7, 5.6694, 4.2321],
+        position: [-1.7, 5.7036, 4.3471],
       }, {
         frame: 551,
-        position: [-1.7, 6.7891, 3.3916],
+        position: [-1.7, 6.8884, 3.4591],
       }, {
         frame: 561,
-        position: [-1.7, 6.983, 2.9804],
+        position: [-1.7, 7.0946, 3.0246],
       }, {
         frame: 571,
-        position: [-1.7, 7.082, 2.5316],
+        position: [-1.7, 7.2005, 2.5504],
       }, {
         frame: 581,
-        position: [-1.7, 7.0801, 2.0669],
+        position: [-1.7, 7.1999, 2.0593],
       }, {
         frame: 591,
-        position: [-1.7, 6.686, 1.0084],
+        position: [-1.7, 6.7853, 0.9409],
       }, {
         frame: 601,
-        position: [-1.7, 4.8225, 0.081],
+        position: [-1.7, 4.8188, -0.0389],
       }, {
         frame: 611,
-        position: [-1.7, 3.0252, 1.1208],
+        position: [-1.7, 2.9219, 1.0597],
       }, {
         frame: 621,
-        position: [-1.7, 2.7394, 2.3995],
+        position: [-1.7, 2.6199, 2.4108],
       }],
     }, {
       id: 'hinge-arc',
       shape: 'ring',
-      radius: 1.55,
-      tube: 0.13,
+      radius: 1.8,
+      tube: 0.17,
       arc: 3.1416,
       color: '#FACC15',
       emissive: '#FACC15',
-      emissiveIntensity: 0.7,
+      emissiveIntensity: 0.85,
       rotation: [0, 0, 0],
       keyframes: [{
         frame: 151,
-        position: [-0.85, -2.0, 2.2],
+        position: [-12.0, 7.0933, 3.1],
       }, {
         frame: 230,
-        position: [-0.85, -2.0, 2.2],
+        position: [-12.0, 7.0933, 3.1],
       }, {
         frame: 244,
-        position: [-0.95, 7.2487, 3.1],
+        position: [-0.95, 7.0933, 3.1],
       }, {
         frame: 259,
-        position: [-0.95, 7.1526, 3.1],
+        position: [-0.95, 7.0333, 3.1],
       }, {
         frame: 274,
-        position: [-0.95, 7.0564, 3.1],
+        position: [-0.95, 6.59, 3.1],
       }, {
         frame: 289,
-        position: [-0.95, 7.0859, 3.1],
+        position: [-0.95, 6.945, 3.1],
       }, {
         frame: 304,
-        position: [-0.95, 7.1244, 3.1],
+        position: [-0.95, 6.7663, 3.1],
       }, {
         frame: 314,
-        position: [-0.95, 7.15, 3.1],
+        position: [-0.95, 7.0, 3.1],
       }, {
         frame: 326,
-        position: [-0.85, -2.0, 2.2],
+        position: [-12.0, 7.0, 3.1],
       }, {
         frame: 621,
-        position: [-0.85, -2.0, 2.2],
+        position: [-12.0, 7.0, 3.1],
       }],
     }],
   }, {
@@ -1309,25 +1322,60 @@ export const CURRENT_STORY: MotionBlocksStory = {
         anim: 'idle',
         expression: 'smile',
       }, {
-        frame: 849,
-        position: [-0.85, 1.7103, 2.8241],
+        frame: 843,
+        position: [-0.85, 0.7, 2.2],
         rotationY: 1.5708,
-        rotationZ: -0.35,
-        anim: 'walk',
+        rotationZ: 0,
+        anim: 'idle',
         expression: 'smile',
       }, {
-        frame: 873,
-        position: [-0.85, 3.0883, 3.4406],
-        rotationY: 1.5708,
-        rotationZ: -0.75,
-        anim: 'walk',
+        frame: 861,
+        position: [-0.85, 0.7, 2.2],
+        rotationY: 1.1508,
+        rotationZ: 0,
+        anim: 'idle',
         expression: 'smile',
       }, {
-        frame: 897,
-        position: [-0.85, 2.4437, 2.9087],
+        frame: 885,
+        position: [-0.85, 0.7, 2.2],
+        rotationY: 1.1508,
+        rotationZ: 0,
+        anim: 'idle',
+        expression: 'smile',
+      }, {
+        frame: 894,
+        position: [-0.85, 0.7, 2.2],
         rotationY: 1.5708,
-        rotationZ: -0.4,
-        anim: 'walk',
+        rotationZ: 0,
+        anim: 'idle',
+        expression: 'smile',
+      }, {
+        frame: 900,
+        position: [-0.85, 0.6, 2.2],
+        rotationY: 1.5708,
+        rotationZ: 0,
+        anim: 'idle',
+        expression: 'smile',
+      }, {
+        frame: 906,
+        position: [-0.85, 1.5242, 2.8069],
+        rotationY: 1.5708,
+        rotationZ: -0.34,
+        anim: 'idle',
+        expression: 'smile',
+      }, {
+        frame: 912,
+        position: [-0.85, 2.1776, 3.1974],
+        rotationY: 1.5708,
+        rotationZ: -0.58,
+        anim: 'idle',
+        expression: 'smile',
+      }, {
+        frame: 918,
+        position: [-0.85, 1.5013, 2.7378],
+        rotationY: 1.5708,
+        rotationZ: -0.3,
+        anim: 'idle',
         expression: 'smile',
       }, {
         frame: 924,
@@ -1338,7 +1386,7 @@ export const CURRENT_STORY: MotionBlocksStory = {
         expression: 'smile',
       }, {
         frame: 936,
-        position: [-0.85, 1.0, 2.2],
+        position: [-0.85, 0.96, 2.2],
         rotationY: 1.5708,
         rotationZ: 0,
         anim: 'idle',
@@ -1371,7 +1419,13 @@ export const CURRENT_STORY: MotionBlocksStory = {
         anim: 'celebrate',
         expression: 'laugh',
       }, {
-        frame: 849,
+        frame: 843,
+        position: [3.45, 0.0, -3.1],
+        rotationY: -0.65,
+        anim: 'point',
+        expression: 'smile',
+      }, {
+        frame: 900,
         position: [3.45, 0.0, -3.1],
         rotationY: -0.65,
         anim: 'point',
@@ -1454,15 +1508,15 @@ export const CURRENT_STORY: MotionBlocksStory = {
     characters: {
       cat: [{
         frame: 1006,
-        position: [-0.85, 8.72, 2.2],
-        rotationY: 1.5708,
+        position: [-1.02, 8.72, 2.2],
+        rotationY: 1.2308,
         rotationZ: 3.1416,
         anim: 'idle',
         expression: 'smile',
       }, {
         frame: 1131,
-        position: [-0.85, 8.32, 2.2],
-        rotationY: 1.5708,
+        position: [-1.02, 8.32, 2.2],
+        rotationY: 1.2308,
         rotationZ: 3.1416,
         anim: 'idle',
         expression: 'smile',

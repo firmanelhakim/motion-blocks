@@ -10,6 +10,14 @@ The twist is a true roll about the cat's long axis: rz pi -> pi/2
 times: hook fall, slow-mo replay with opposing front/back rings,
 fast touchdown. Ending loops to the opening framing/pose.
 
+FIX ROUND 2 (v2 review FAIL): kittens-line hover-walk deleted — cat
+planted on cushion through b9b (face turned to camera), one fast
+ballistic hop-twist plants exactly on b10 "Touchdown"; bend S-flex
+stronger (yaw -0.60/+0.48, dip, compression) with hinge arc sliding
+in at height (no cushion spawn), counter-orbit beads enlarged; hook
+cat yawed 0.38 to camera so the upside-down face reads three-quarter;
+cat_kf centre compensation generalised for yawed keys.
+
 FIX ROUND 1 (independent review FAIL): girl stays present and whole in
 every outdoor shot (back-right, wider mediums, no girl close-up, no
 disembodied arm); cat head / bubble no longer occlude girl or cat face
@@ -103,7 +111,14 @@ def cat_kf(frame, centre, theta, bubble=None, anim="idle", ry=HALF):
     `anim='walk'` swings the legs (tuck/paddle illusion); `ry` off HALF
     yaws the body (bend illusion on b4)."""
     cx, cy, cz = centre
-    pos = [cx, cy - 1.82 * math.cos(theta), cz - 1.82 * math.sin(theta)]
+    # Centre offset after Rz(theta) then Ry(ry) is
+    # (-1.82 sin(theta) cos(ry), 1.82 cos(theta), 1.82 sin(theta) sin(ry));
+    # at ry=HALF this reduces to the original (0, 1.82cos, 1.82sin), and
+    # yawed keys (bend / face-to-camera) now keep the visual centre put
+    # instead of swinging on the offset arm.
+    pos = [cx + 1.82 * math.sin(theta) * math.cos(ry),
+           cy - 1.82 * math.cos(theta),
+           cz - 1.82 * math.sin(theta) * math.sin(ry)]
     return kf(frame, pos, ry, anim, "smile", rz=theta, bubble=bubble)
 
 
@@ -164,7 +179,7 @@ def twist_rings(path, a, b):
             ("back", -0.85, "#F97316", -0.7, -1)):
         phase = gap - math.pi - arc / 2
         fx.append({"id": f"ring-{tag}", "shape": "ring", "radius": 2.12,
-                   "tube": 0.15, "arc": arc, "color": color,
+                   "tube": 0.18, "arc": arc, "color": color,
                    "emissive": color, "emissiveIntensity": 0.55,
                    "rotation": [0, math.pi / 2, phase],
                    "keyframes": [{"frame": fr,
@@ -191,36 +206,44 @@ def twist_rings(path, a, b):
             prev = fr
         for k in (0, 1):
             fx.append({"id": f"bead-{tag}-{k}", "shape": "box",
-                       "size": [0.34, 0.34, 0.34], "color": color,
+                       "size": [0.46, 0.46, 0.46], "color": color,
                        "emissive": color, "emissiveIntensity": 0.85,
                        "rotation": [0.6, 0.6, 0],
                        "keyframes": [
                            {"frame": fr,
                             "position": [CAT_X + dx,
-                                         _interp(path, fr) + 2.12 * math.sin(ph + k * math.pi),
-                                         2.2 - 2.12 * math.cos(ph + k * math.pi)]}
+                                         _interp(path, fr) + 2.24 * math.sin(ph + k * math.pi),
+                                         2.2 - 2.24 * math.cos(ph + k * math.pi)]}
                            for fr, ph in zip(frames, angles)]})
     return fx
 
 
 def hinge_arc(path, a, b, up0, up1, down0, down1):
     """Yellow bend arc drawn over the cat's middle for b4 ('bends in
-    the middle, like a furry hinge'). Parked below ground
-    (hidden) outside the beat, rises in front of the cat (z +0.9
-    toward camera, no body contact) and sinks back after."""
-    keys = [{"frame": a, "position": [CAT_X, -2.0, 2.2]},
-            {"frame": up0, "position": [CAT_X, -2.0, 2.2]},
-            {"frame": up1, "position": [CAT_X - 0.1, _interp(path, up1) + 1.0, 3.1]}]
+    the middle, like a furry hinge'). FIX R2: it no longer rises out
+    of the cushion (review f235 spawn glitch) — it waits off-frame
+    left AT arc height and slides in horizontally over the cat
+    (z +0.9 toward camera, no body contact), bobs gently with the
+    bend, then slides back out the way it came."""
+    y_in = _interp(path, up1) + 0.9
+    keys = [{"frame": a, "position": [-12.0, y_in, 3.1]},
+            {"frame": up0, "position": [-12.0, y_in, 3.1]},
+            {"frame": up1, "position": [CAT_X - 0.1, y_in, 3.1]}]
+    bob = 0.14
     for fr in range(up1 + 15, down0, 15):
         keys.append({"frame": fr,
-                     "position": [CAT_X - 0.1, _interp(path, fr) + 1.0, 3.1]})
+                     "position": [CAT_X - 0.1,
+                                  _interp(path, fr) + 0.9 + bob, 3.1]})
+        bob = -bob
     keys.append({"frame": down0,
-                 "position": [CAT_X - 0.1, _interp(path, down0) + 1.0, 3.1]})
-    keys.append({"frame": down1, "position": [CAT_X, -2.0, 2.2]})
-    keys.append({"frame": b, "position": [CAT_X, -2.0, 2.2]})
-    return [{"id": "hinge-arc", "shape": "ring", "radius": 1.55,
-             "tube": 0.13, "arc": math.pi, "color": "#FACC15",
-             "emissive": "#FACC15", "emissiveIntensity": 0.7,
+                 "position": [CAT_X - 0.1, _interp(path, down0) + 0.9, 3.1]})
+    keys.append({"frame": down1,
+                 "position": [-12.0, _interp(path, down0) + 0.9, 3.1]})
+    keys.append({"frame": b,
+                 "position": [-12.0, _interp(path, down0) + 0.9, 3.1]})
+    return [{"id": "hinge-arc", "shape": "ring", "radius": 1.8,
+             "tube": 0.17, "arc": math.pi, "color": "#FACC15",
+             "emissive": "#FACC15", "emissiveIntensity": 0.85,
              "rotation": [0, 0, 0], "keyframes": keys}]
 
 
@@ -248,21 +271,27 @@ def scenes(T):
     # continuously from the first frame (no near-static hang), bend
     # yaw + centre dip on b4, tuck-fast / stretch-slow roll rates and
     # leg anims on b6, upright finish held on screen to the cut.
+    # (frame, centre_y, theta, anim, ry, centre_x)
     replay_keys = [
-        (S_REPLAY, 6.6, math.pi, "idle", HALF),
-        (200, 6.45, 2.78, "idle", HALF),
-        (B["b4"], 6.3, 2.48, "idle", HALF),
-        (275, 6.05, 2.28, "idle", HALF - 0.38),   # bend: nose swings in
-        (B["b5"] - 3, 6.15, 2.02, "idle", HALF + 0.30),  # bend back
-        (360, 5.9, math.pi / 2, "idle", HALF),
-        (B["b5b"] - 3, 5.65, 1.24, "idle", HALF),
-        (455, 5.4, 0.96, "idle", HALF),
-        (B["b6"] - 3, 5.2, 0.80, "idle", HALF),
-        (B["b6"], 5.19, 0.77, "walk", HALF),  # tucked legs: fast roll
-        (545, 5.05, 0.40, "idle", HALF),   # stretched legs: slow roll
-        (587, 4.95, 0.31, "walk", HALF),   # secret: legs paddle again
-        (610, 4.85, 0.0, "idle", HALF),    # upright finish, held
-        (S_CLASS, 4.85, 0.0, "idle", HALF),
+        (S_REPLAY, 6.6, math.pi, "idle", HALF, CAT_X),
+        (200, 6.45, 2.78, "idle", HALF, CAT_X),
+        (B["b4"], 6.3, 2.48, "idle", HALF - 0.15, CAT_X),
+        # FIX R2 bend, stronger: nose swings hard toward camera
+        # (foreshortened/folded read), centre dips and compresses
+        # toward the tail, then swings the other way — an S-flex
+        # across the hinge line, not a gentle yaw wobble.
+        (272, 5.82, 2.30, "idle", HALF - 0.60, CAT_X - 0.32),
+        (298, 5.95, 2.14, "idle", HALF + 0.48, CAT_X - 0.18),
+        (B["b5"] - 3, 6.1, 2.02, "idle", HALF + 0.30, CAT_X - 0.05),
+        (360, 5.9, math.pi / 2, "idle", HALF, CAT_X),
+        (B["b5b"] - 3, 5.65, 1.24, "idle", HALF, CAT_X),
+        (455, 5.4, 0.96, "idle", HALF, CAT_X),
+        (B["b6"] - 3, 5.2, 0.80, "idle", HALF, CAT_X),
+        (B["b6"], 5.19, 0.77, "walk", HALF, CAT_X),  # tucked: fast roll
+        (545, 5.05, 0.40, "idle", HALF, CAT_X),   # stretched: slow roll
+        (587, 4.95, 0.31, "walk", HALF, CAT_X),   # secret: legs paddle
+        (610, 4.85, 0.0, "idle", HALF, CAT_X),    # upright finish, held
+        (S_CLASS, 4.85, 0.0, "idle", HALF, CAT_X),
     ]
     replay_path = [(fr, cy) for fr, cy, *_ in replay_keys]
 
@@ -276,15 +305,23 @@ def scenes(T):
                 lambda a, b: stage_cam(a, b, dist=13.2, cx=0.1, height=6.0),
             ], target_sec=2.5),
             "characters": {
+                # FIX R2 face: yawed 0.38 toward camera while upside
+                # down so the face reads three-quarter (both eyes /
+                # muzzle) instead of a profile sliver, easing back
+                # to clean profile for the landing. Centre held by
+                # cat_kf's general compensation; gate framing kept.
+                # Centre 0.17 left of CAT_X: the yaw compensation
+                # shifts the origin toward the girl mid-roll, and
+                # this keeps actor spacing above the 5.40 minimum.
                 "cat": [
-                    cat_kf(0, [CAT_X, 6.5, 2.2], math.pi),
-                    cat_kf(24, [CAT_X, 6.25, 2.2], 2.92),
-                    cat_kf(52, [CAT_X, 5.6, 2.2], 2.35),
-                    cat_kf(80, [CAT_X, 4.9, 2.2], math.pi / 2),
-                    cat_kf(106, [CAT_X, 4.05, 2.2], 0.75),
-                    cat_kf(126, [CAT_X, LAND_CY, 2.2], 0),
-                    cat_kf(138, [CAT_X, LAND_CY + 0.26, 2.2], 0),
-                    cat_kf(S_REPLAY, [CAT_X, LAND_CY, 2.2], 0),
+                    cat_kf(0, [CAT_X - 0.17, 6.5, 2.2], math.pi, ry=HALF - 0.34),
+                    cat_kf(24, [CAT_X - 0.17, 6.25, 2.2], 2.92, ry=HALF - 0.34),
+                    cat_kf(52, [CAT_X - 0.17, 5.6, 2.2], 2.35, ry=HALF - 0.30),
+                    cat_kf(80, [CAT_X - 0.17, 4.9, 2.2], math.pi / 2, ry=HALF - 0.18),
+                    cat_kf(106, [CAT_X - 0.17, 4.05, 2.2], 0.75, ry=HALF - 0.08),
+                    cat_kf(126, [CAT_X - 0.17, LAND_CY, 2.2], 0),
+                    cat_kf(138, [CAT_X - 0.17, LAND_CY + 0.26, 2.2], 0),
+                    cat_kf(S_REPLAY, [CAT_X - 0.17, LAND_CY, 2.2], 0),
                 ],
                 "girl": [
                     kf(0, GIRL_P, GIRL_RY, "point", "shocked",
@@ -308,8 +345,8 @@ def scenes(T):
                 lambda a, b: stage_cam(a, b, dist=13.8, cx=0.15, height=6.2),
             ], target_sec=2.5),
             "characters": {
-                "cat": [cat_kf(fr, [CAT_X, cy, 2.2], th, anim=an, ry=ry)
-                        for fr, cy, th, an, ry in replay_keys],
+                "cat": [cat_kf(fr, [cx, cy, 2.2], th, anim=an, ry=ry)
+                        for fr, cy, th, an, ry, cx in replay_keys],
                 "girl": [
                     kf(S_REPLAY, GIRL_R, GIRL_RY, "point", "shocked"),
                     kf(B["b5"], GIRL_R, GIRL_RY, "point", "smile"),
@@ -354,9 +391,15 @@ def scenes(T):
         },
         {   # TOUCHDOWN: fast twist-fall timed to b9 — upright and
             # planted within ~1 s of "In under a second" (plant at
-            # b9+36), bounce/settle while b9 finishes, then a mini
-            # hop-twist through the kittens line (b9b) that lands
-            # again exactly on b10 "Touchdown". No hover anywhere.
+            # b9+36), bounce/settle while b9 finishes.
+            # FIX R2 (hover-walk FAIL): the old slow hop through the
+            # kittens line levitated ~2.5 s with walk legs splayed.
+            # Now the cat stays PLANTED on the cushion through b9b
+            # (feet at cushion top, idle, turning its face to camera
+            # with attitude), crouches, then one fast ballistic
+            # hop-twist (airborne b10-24..b10, feet clear, legs
+            # down ready) whose plant lands exactly on b10
+            # "Touchdown". No translation above ground anywhere.
             "id": "touchdown", "location": "street",
             "startFrame": S_TOUCH, "endFrame": S_LOOP,
             "cameraShots": cover(S_TOUCH, S_LOOP, [
@@ -371,22 +414,31 @@ def scenes(T):
                     cat_kf(B["b9"] + 36, [CAT_X, LAND_CY, 2.2], 0),
                     cat_kf(B["b9"] + 48, [CAT_X, LAND_CY + 0.28, 2.2], 0),
                     cat_kf(B["b9"] + 62, [CAT_X, LAND_CY, 2.2], 0),
-                    # Mini hop-twist on the kittens line.
-                    cat_kf(B["b9b"] + 6, [CAT_X, LAND_CY + 0.9, 2.2], -0.35,
-                           anim="walk"),
-                    cat_kf(B["b9b"] + 30, [CAT_X, LAND_CY + 1.9, 2.2], -0.75,
-                           anim="walk"),
-                    cat_kf(B["b9b"] + 54, [CAT_X, LAND_CY + 1.6, 2.2], -0.4,
-                           anim="walk"),
-                    cat_kf(B["b10"], [CAT_X, LAND_CY, 2.2], 0),
-                    cat_kf(B["b10"] + 12, [CAT_X, LAND_CY + 0.3, 2.2], 0),
+                    # Kittens line: planted on the cushion, turning
+                    # to camera (ry HALF -> HALF-0.42, feet stay at
+                    # LAND_CY throughout), proud hold, turn back.
+                    cat_kf(B["b9b"], [CAT_X, LAND_CY, 2.2], 0),
+                    cat_kf(B["b9b"] + 18, [CAT_X, LAND_CY, 2.2], 0,
+                           ry=HALF - 0.42),
+                    cat_kf(B["b9b"] + 42, [CAT_X, LAND_CY, 2.2], 0,
+                           ry=HALF - 0.42),
+                    cat_kf(B["b10"] - 30, [CAT_X, LAND_CY, 2.2], 0),
+                    # Crouch (squash into cushion) then hop-twist:
+                    # dense keys so the arc is ballistic, not a hover.
+                    cat_kf(B["b10"] - 24, [CAT_X, LAND_CY - 0.10, 2.2], 0),
+                    cat_kf(B["b10"] - 18, [CAT_X, LAND_CY + 0.72, 2.2], -0.34),
+                    cat_kf(B["b10"] - 12, [CAT_X, LAND_CY + 1.18, 2.2], -0.58),
+                    cat_kf(B["b10"] - 6, [CAT_X, LAND_CY + 0.72, 2.2], -0.30),
+                    cat_kf(B["b10"], [CAT_X, LAND_CY, 2.2], 0),  # Touchdown
+                    cat_kf(B["b10"] + 12, [CAT_X, LAND_CY + 0.26, 2.2], 0),
                     cat_kf(B["b10"] + 24, [CAT_X, LAND_CY, 2.2], 0),
                     cat_kf(S_LOOP, [CAT_X, LAND_CY, 2.2], 0),
                 ],
                 "girl": [
                     kf(S_TOUCH, GIRL_P, GIRL_RY, "point", "shocked"),
                     kf(B["b9"] + 36, GIRL_P, GIRL_RY, "celebrate", "laugh"),
-                    kf(B["b9b"] + 6, GIRL_P, GIRL_RY, "point", "shocked"),
+                    kf(B["b9b"], GIRL_P, GIRL_RY, "point", "smile"),
+                    kf(B["b10"] - 24, GIRL_P, GIRL_RY, "point", "shocked"),
                     kf(B["b10"], GIRL_P, GIRL_RY, "celebrate", "laugh"),
                     kf(S_LOOP, GIRL_P, GIRL_RY, "celebrate", "laugh"),
                 ],
@@ -403,8 +455,8 @@ def scenes(T):
             ], target_sec=2.5),
             "characters": {
                 "cat": [
-                    cat_kf(S_LOOP, [CAT_X, 6.9, 2.2], math.pi),
-                    cat_kf(END, [CAT_X, 6.5, 2.2], math.pi),
+                    cat_kf(S_LOOP, [CAT_X - 0.17, 6.9, 2.2], math.pi, ry=HALF - 0.34),
+                    cat_kf(END, [CAT_X - 0.17, 6.5, 2.2], math.pi, ry=HALF - 0.34),
                 ],
                 "girl": [
                     kf(S_LOOP, GIRL_P, GIRL_RY, "point", "shocked",
