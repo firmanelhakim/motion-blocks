@@ -1721,17 +1721,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
         expression: 'shocked',
         chatBubble: '412 HOURS',
       }, {
-        frame: 74,
-        position: [2.669, 0.0, -0.7995],
-        rotationY: 1.5708,
-        anim: 'walk',
-        expression: 'shocked',
-        chatBubble: '412 HOURS',
-      }, {
-        frame: 81,
+        frame: 112,
         position: [2.9, 0.0, -1.3],
         rotationY: 1.5708,
-        anim: 'point',
+        anim: 'walk',
         expression: 'shocked',
         chatBubble: '412 HOURS',
       }, {
@@ -1755,16 +1748,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
         anim: 'point',
         expression: 'shocked',
       }, {
-        frame: 83,
-        position: [0.869, 0.0, 2.9005],
-        rotationY: 1.35,
-        anim: 'walk',
-        expression: 'shocked',
-      }, {
-        frame: 90,
+        frame: 112,
         position: [1.1, 0.0, 2.4],
         rotationY: 1.35,
-        anim: 'point',
+        anim: 'walk',
         expression: 'shocked',
       }, {
         frame: 124,
@@ -1786,16 +1773,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
         anim: 'idle',
         expression: 'deadpan',
       }, {
-        frame: 92,
-        position: [-0.731, 0.0, 6.5005],
-        rotationY: 1.35,
-        anim: 'walk',
-        expression: 'deadpan',
-      }, {
-        frame: 99,
+        frame: 112,
         position: [-0.5, 0.0, 6.0],
         rotationY: 1.35,
-        anim: 'idle',
+        anim: 'walk',
         expression: 'deadpan',
       }, {
         frame: 124,
@@ -2244,17 +2225,17 @@ export const CURRENT_STORY: MotionBlocksStory = {
       }],
       q3: [{
         frame: 493,
-        position: [5.6, 0.0, 3.2],
+        position: [4.7, 0.0, 3.0],
         rotationY: -1.5708,
         anim: 'sprint',
         expression: 'panic',
         chatBubble: 'Slowest lane!',
       }, {
-        frame: 531,
-        position: [1.1, 0.0, 4.3],
+        frame: 534,
+        position: [2.2, 0.0, 3.8],
         rotationY: -1.5708,
-        anim: 'idle',
-        expression: 'laugh',
+        anim: 'sprint',
+        expression: 'panic',
       }, {
         frame: 665,
         position: [1.1, 0.0, 4.3],
@@ -2264,21 +2245,9 @@ export const CURRENT_STORY: MotionBlocksStory = {
       }],
       q4: [{
         frame: 493,
-        position: [5.4, 0.0, -2.8],
+        position: [4.9, 0.0, -2.6],
         rotationY: -1.2708,
-        anim: 'idle',
-        expression: 'shocked',
-      }, {
-        frame: 548,
-        position: [5.4, 0.0, -2.8],
-        rotationY: -1.5708,
         anim: 'sprint',
-        expression: 'shocked',
-      }, {
-        frame: 576,
-        position: [3.2, 0.0, -0.8],
-        rotationY: -1.5708,
-        anim: 'idle',
         expression: 'shocked',
       }, {
         frame: 665,
@@ -2964,22 +2933,16 @@ export const CURRENT_STORY: MotionBlocksStory = {
         anim: 'idle',
         expression: 'smile',
       }, {
-        frame: 797,
+        frame: 767,
         position: [1.8, 0.0, 2.8],
         rotationY: 1.5708,
         anim: 'walk',
         expression: 'smile',
       }, {
-        frame: 831,
-        position: [4.6, 0.0, 2.4],
-        rotationY: 1.5708,
-        anim: 'idle',
-        expression: 'smile',
-      }, {
         frame: 849,
         position: [4.6, 0.0, 2.4],
         rotationY: 1.5708,
-        anim: 'idle',
+        anim: 'walk',
         expression: 'smile',
       }],
       q2: [{
@@ -2989,22 +2952,16 @@ export const CURRENT_STORY: MotionBlocksStory = {
         anim: 'idle',
         expression: 'smile',
       }, {
-        frame: 803,
+        frame: 773,
         position: [2.2, 0.0, -2.6],
         rotationY: 1.5708,
         anim: 'walk',
         expression: 'smile',
       }, {
-        frame: 839,
-        position: [5.2, 0.0, -3.0],
-        rotationY: 1.5708,
-        anim: 'idle',
-        expression: 'smile',
-      }, {
         frame: 849,
         position: [5.2, 0.0, -3.0],
         rotationY: 1.5708,
-        anim: 'idle',
+        anim: 'walk',
         expression: 'smile',
       }],
     },
@@ -4827,17 +4784,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
         expression: 'shocked',
         chatBubble: '412 HOURS',
       }, {
-        frame: 1095,
-        position: [2.669, 0.0, -0.7995],
-        rotationY: 1.5708,
-        anim: 'walk',
-        expression: 'shocked',
-        chatBubble: '412 HOURS',
-      }, {
-        frame: 1102,
+        frame: 1138,
         position: [2.9, 0.0, -1.3],
         rotationY: 1.5708,
-        anim: 'point',
+        anim: 'walk',
         expression: 'shocked',
         chatBubble: '412 HOURS',
       }, {
@@ -4861,16 +4811,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
         anim: 'point',
         expression: 'shocked',
       }, {
-        frame: 1104,
-        position: [0.869, 0.0, 2.9005],
-        rotationY: 1.35,
-        anim: 'walk',
-        expression: 'shocked',
-      }, {
-        frame: 1111,
+        frame: 1138,
         position: [1.1, 0.0, 2.4],
         rotationY: 1.35,
-        anim: 'point',
+        anim: 'walk',
         expression: 'shocked',
       }, {
         frame: 1150,
@@ -4892,16 +4836,10 @@ export const CURRENT_STORY: MotionBlocksStory = {
         anim: 'idle',
         expression: 'deadpan',
       }, {
-        frame: 1113,
-        position: [-0.731, 0.0, 6.5005],
-        rotationY: 1.35,
-        anim: 'walk',
-        expression: 'deadpan',
-      }, {
-        frame: 1120,
+        frame: 1138,
         position: [-0.5, 0.0, 6.0],
         rotationY: 1.35,
-        anim: 'idle',
+        anim: 'walk',
         expression: 'deadpan',
       }, {
         frame: 1150,
